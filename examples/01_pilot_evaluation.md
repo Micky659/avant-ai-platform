@@ -1,6 +1,6 @@
 # Lindenfeld shared e-scooter pilot: evaluation after 18 months
 
-*Synthetic sample document written for the Agora Studio demo. All names, organisations and figures are fictional.*
+*Synthetic sample document written for the Avant AI Platform demo. All names, organisations and figures are fictional.*
 
 ## Background
 

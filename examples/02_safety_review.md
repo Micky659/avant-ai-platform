@@ -1,6 +1,6 @@
 # Rider safety and e-scooters: a review for city regulators
 
-*Synthetic sample document written for the Agora Studio demo. All names, organisations and figures are fictional.*
+*Synthetic sample document written for the Avant AI Platform demo. All names, organisations and figures are fictional.*
 
 ## Injury patterns
 

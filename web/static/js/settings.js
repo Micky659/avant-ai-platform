@@ -2,7 +2,7 @@
 // Keys live in sessionStorage only (cleared when the tab closes) and are sent per request.
 import { h, modal, field, toast, icon } from "./ui.js";
 
-const KEY = "agora.settings";
+const KEY = "avant.settings";
 const DEFAULTS = { mode: "simulation", provider: "anthropic", apiKey: "", model: "", baseUrl: "", embedProvider: "none", embedKey: "" };
 const listeners = new Set();
 

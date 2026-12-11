@@ -2,12 +2,12 @@ import time
 
 import pytest
 
-from agora.config import Limits
-from agora.guard.policy import PolicyError, enforce
-from agora.llm import BudgetExceeded, Creds, Gateway
-from agora.llm.gateway import extract_json
-from agora.schemas import CouncilRole, Plan, QuerySet, Step
-from agora.store import Store
+from avant.config import Limits
+from avant.guard.policy import PolicyError, enforce
+from avant.llm import BudgetExceeded, Creds, Gateway
+from avant.llm.gateway import extract_json
+from avant.schemas import CouncilRole, Plan, QuerySet, Step
+from avant.store import Store
 
 from .conftest import wait_job
 

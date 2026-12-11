@@ -9,7 +9,7 @@ const MODEL_CLASS = {
   balanced: "Balanced · medium effort",
   deep: "Deep · high effort, for synthesis and writing",
 };
-const ROLE_COLORS = ["#6366f1", "#0ea5e9", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6"];
+const ROLE_COLORS = ["#C8431A", "#0F766E", "#D08A1E", "#2F6F8F", "#8E3B6A", "#5B8C3A"];
 const LLM_STEPS = new Set(["queries", "themes", "council_positions", "council_rounds", "council_synthesis", "scenarios", "report"]);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
@@ -129,7 +129,7 @@ export async function planView(view, planId) {
     const inspector = h("div", { class: "card inspector" });
     const legend = h("div", { class: "legend" }, Object.entries(cat.categories).map(([k, c]) =>
       h("span", {}, h("i", { class: "cat-dot", style: { background: c.color } }), c.label)),
-    h("span", {}, h("i", { class: "cat-dot", style: { background: "#fff", border: "2px solid #f59e0b" } }), "Human gate"));
+    h("span", {}, h("i", { class: "cat-dot", style: { background: "#FFFDF8", border: "2px solid #D08A1E" } }), "Human gate"));
     const box = h("div", { class: "studio" },
       h("div", { class: "card graph-card" },
         h("div", { class: "graph-toolbar" }, legend, button("Fit", { size: "sm", onClick: () => graph?.fit(undefined, 30) })),

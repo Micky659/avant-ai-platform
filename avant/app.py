@@ -63,9 +63,9 @@ class SpecEditsIn(BaseModel):
 
 
 def create_app(settings: Settings = SETTINGS) -> FastAPI:
-    store = Store(settings.data_dir / "agora.db")
+    store = Store(settings.data_dir / "avant.db")
     runs = RunManager(store, settings)
-    app = FastAPI(title="Agora Studio", version=__version__, docs_url="/api/docs", redoc_url=None)
+    app = FastAPI(title="Avant AI Platform", version=__version__, docs_url="/api/docs", redoc_url=None)
     app.state.store, app.state.runs, app.state.settings = store, runs, settings
     hits: dict[str, deque] = defaultdict(deque)
     limits = settings.limits
@@ -90,12 +90,12 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
             if len(window) > 240:
                 return JSONResponse({"detail": "Too many requests; slow down."}, status_code=429)
             window.append(now)
-        cid = request.cookies.get("agora_cid")
+        cid = request.cookies.get("avant_cid")
         request.state.cid = cid if cid and len(cid) == 32 else secrets.token_hex(16)
         request.state.ip = hashlib.sha256(ip.encode()).hexdigest()[:24]
         response: Response = await call_next(request)
         if not cid:
-            response.set_cookie("agora_cid", request.state.cid, max_age=86400 * 30, httponly=True, samesite="lax")
+            response.set_cookie("avant_cid", request.state.cid, max_age=86400 * 30, httponly=True, samesite="lax")
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Frame-Options"] = "DENY"
@@ -108,9 +108,9 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
     # --------------------------------------------------------------- helpers
     def creds_from(request: Request, purpose: str) -> Creds:
         h = request.headers
-        provider = (h.get("x-agora-provider") or "simulation").lower()
-        embed_provider = (h.get("x-agora-embed-provider") or "").lower()
-        embed_key = h.get("x-agora-embed-key", "")
+        provider = (h.get("x-avant-provider") or "simulation").lower()
+        embed_provider = (h.get("x-avant-embed-provider") or "").lower()
+        embed_key = h.get("x-avant-embed-key", "")
         if provider == "demo":
             d = settings.demo
             if not d.enabled:
@@ -132,15 +132,15 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
                          embed_provider=embed_provider, embed_key=embed_key, via_demo=True)
         if provider not in ("simulation", "anthropic", "openai", "openrouter", "groq", "together", "custom"):
             raise HTTPException(400, "Unknown provider.")
-        base = h.get("x-agora-base-url", "").strip()
+        base = h.get("x-avant-base-url", "").strip()
         if provider == "custom":
             try:
                 check_url(base, settings.allow_private_urls)
             except UnsafeURL as exc:
                 raise HTTPException(400, f"Base URL rejected: {exc}") from exc
         if provider == "openai" and not embed_provider:
-            embed_provider, embed_key = "openai", h.get("x-agora-key", "")
-        return Creds(provider=provider, api_key=h.get("x-agora-key", ""), model=h.get("x-agora-model", ""),
+            embed_provider, embed_key = "openai", h.get("x-avant-key", "")
+        return Creds(provider=provider, api_key=h.get("x-avant-key", ""), model=h.get("x-avant-model", ""),
                      base_url=base, embed_provider=embed_provider, embed_key=embed_key)
 
     def project_or_404(pid: str) -> dict[str, Any]:
@@ -200,7 +200,7 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
         today = date.today().isoformat()
         return {
             "version": __version__,
-            "repo_url": os.getenv("AGORA_REPO_URL", "https://github.com/"),
+            "repo_url": os.getenv("AVANT_REPO_URL", "https://github.com/"),
             "demo": {"enabled": d.enabled, "provider": d.provider, "model": d.model,
                      "plans_left": max(0, d.plans_per_client - store.quota_used(request.state.cid, "plan", today)),
                      "runs_left": max(0, d.runs_per_client - store.quota_used(request.state.cid, "run", today))},
@@ -399,7 +399,7 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
             raise HTTPException(422, errors[0].message)
         plan.id = plan_id
         store.set_plan_status(plan_id, "approved")
-        provider = request.headers.get("x-agora-provider", "simulation")
+        provider = request.headers.get("x-avant-provider", "simulation")
         spec = compile_plan(plan, "Simulation (no model)" if provider == "simulation" else provider)
         return store.save_spec(spec)
 

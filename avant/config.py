@@ -75,12 +75,12 @@ class Settings:
 
 
 def load_settings() -> Settings:
-    data_dir = Path(os.getenv("AGORA_DATA_DIR", Path(__file__).resolve().parent.parent / "var"))
+    data_dir = Path(os.getenv("AVANT_DATA_DIR", Path(__file__).resolve().parent.parent / "var"))
     data_dir.mkdir(parents=True, exist_ok=True)
     limits = Limits(
-        max_llm_calls_per_run=_int("AGORA_MAX_LLM_CALLS", Limits.max_llm_calls_per_run),
-        max_run_minutes=_int("AGORA_MAX_RUN_MINUTES", Limits.max_run_minutes),
-        project_ttl_hours=_int("AGORA_PROJECT_TTL_HOURS", Limits.project_ttl_hours),
+        max_llm_calls_per_run=_int("AVANT_MAX_LLM_CALLS", Limits.max_llm_calls_per_run),
+        max_run_minutes=_int("AVANT_MAX_RUN_MINUTES", Limits.max_run_minutes),
+        project_ttl_hours=_int("AVANT_PROJECT_TTL_HOURS", Limits.project_ttl_hours),
     )
     demo = DemoKey(
         provider=os.getenv("DEMO_LLM_PROVIDER", "").strip().lower(),
@@ -95,8 +95,8 @@ def load_settings() -> Settings:
         data_dir=data_dir,
         limits=limits,
         demo=demo,
-        allow_private_urls=os.getenv("AGORA_ALLOW_PRIVATE_URLS", "0") == "1",
-        trust_proxy=os.getenv("AGORA_TRUST_PROXY", "0") == "1",
+        allow_private_urls=os.getenv("AVANT_ALLOW_PRIVATE_URLS", "0") == "1",
+        trust_proxy=os.getenv("AVANT_TRUST_PROXY", "0") == "1",
     )
 
 

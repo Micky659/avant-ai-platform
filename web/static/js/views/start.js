@@ -20,12 +20,72 @@ const EXAMPLES = [
 ];
 
 const HOW = [
-  ["Describe", "State your goal and add files or links (or the sample set)."],
-  ["Plan", "A planner agent picks the pipeline, methods, tools and a council if useful. A critic and a policy engine check it."],
-  ["Edit & approve", "Change any step, method, parameter, tool, role or guardrail. Nothing runs until you approve."],
-  ["Run with gates", "Prewritten functions and templated agents run. You review the evidence and release the report."],
-  ["Inspect & download", "Cited report, evidence, knowledge graph, council matrix, scenarios and a full trace."],
+  ["Describe", "Write the goal in plain words. Add files, links, or the sample set."],
+  ["Plan", "The planner proposes steps, methods, tools and a council. A policy engine and a critic check it."],
+  ["Shape & approve", "Swap methods, tune parameters, revoke tools, edit roles. Nothing runs until you approve."],
+  ["Run with gates", "Prewritten functions and templated agents run. You vet the evidence and release the report."],
+  ["Inspect & export", "Cited report, evidence, knowledge graph, council, scenarios and the full trace."],
 ];
+
+const FEATURES = [
+  ["spark", "Planner agent", "Reads your goal and sources, then proposes the whole pipeline: steps, methods, tool permissions, model effort, and a council if one helps. Every choice carries its reason.", ["structured output", "schema-checked"]],
+  ["edit", "Plan studio", "An interactive pipeline graph. Click a step to swap its method, tune parameters, grant or revoke tools, or ask the planner to revise in plain words. Every save is a new version.", ["versioned", "editable"]],
+  ["shield", "Policy engine & critic", "Fixed rules repair unsafe or wasteful plans on every save. A critic agent reviews coverage, cost and risk before you approve.", ["deterministic", "LLM review"]],
+  ["upload", "Ingestion & crawling", "Upload PDF, DOCX, HTML, Markdown, CSV or JSON, or give links. Same-site crawling with private and internal addresses blocked.", ["pypdf", "BeautifulSoup"]],
+  ["doc", "Chunking, four ways", "Fixed windows, sentence-aware, semantic breakpoints, or late chunking, where each chunk is embedded with its whole document as context.", ["late chunking", "semantic"]],
+  ["eye", "Hybrid retrieval", "Keyword (BM25) and dense vector search fused with Reciprocal Rank Fusion. Evidence gets stable source ids that every agent must cite.", ["BM25", "RRF", "embeddings"]],
+  ["graph", "Knowledge graph", "Term and entity co-occurrence graph with Louvain communities, PageRank, bridge terms and LLM-typed relations. Explore it interactively.", ["NetworkX", "Louvain", "PageRank"]],
+  ["users", "Stakeholder council", "Agents argue as industry, research, policy or civil society. Four protocols: independent positions with a chair, structured debate, Delphi rounds, or MAMCA scoring.", ["Delphi", "MAMCA", "debate"]],
+  ["flag", "Foresight & scenarios", "Themes, drivers and a 2×2 scenario grid on the two drivers with the highest importance × uncertainty, plus a wildcard.", ["drivers", "2×2 grid"]],
+  ["lock", "Guardrails", "Sources are fenced and screened for prompt injection, a locked guardrail block rides on every prompt, secrets are redacted, and calls, tokens and time are capped.", ["injection quarantine", "budgets"]],
+  ["check", "Citations & verification", "Every claim cites a source. Each sentence is checked against its passages; unsupported claims are struck, with an optional LLM judge.", ["sentence-level", "LLM judge"]],
+  ["gate", "Human gates & full trace", "You approve the evidence and release the report. Every prompt, response, tool call and guardrail event is logged and downloadable.", ["human-in-the-loop", "audit trail"]],
+];
+
+const PRINCIPLES = [
+  ["Plan before you spend", "Agents start only after you have seen and approved the full plan: methods, tools, budgets and roles. Changing your mind costs nothing."],
+  ["Every claim has a source", "Agents can cite only passages in the evidence pack. Claims without support are flagged or removed before you read them."],
+  ["A person holds the keys", "Two human gates sit inside every run. Your API keys stay in your browser tab and are never stored on the server."],
+];
+
+const STACK = ["Python 3.12", "FastAPI", "Pydantic", "SQLite (WAL)", "Anthropic Claude", "OpenAI-compatible APIs", "NetworkX", "Louvain", "PageRank",
+  "BM25", "Reciprocal Rank Fusion", "Late chunking", "Cytoscape.js", "Vanilla ES modules", "Docker", "pytest"];
+
+// Hero illustration: a plan sheet with lanes, a gate and an approval stamp. Static markup written here, no user data.
+const HERO_ART = `<svg class="hero-art" viewBox="0 0 520 430" role="img" aria-label="Illustration of a planned agent pipeline with a human approval gate">
+  <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E2DBCD" stroke-width="1"/></pattern></defs>
+  <rect x="8" y="8" width="504" height="414" rx="18" fill="#FFFDF8" stroke="#D3CBBC"/>
+  <rect x="9" y="52" width="502" height="369" fill="url(#g)"/>
+  <path d="M9 52H511" stroke="#D3CBBC"/>
+  <circle cx="32" cy="30" r="5" fill="#E0572B"/><circle cx="48" cy="30" r="5" fill="#D08A1E"/><circle cx="64" cy="30" r="5" fill="#0F766E"/>
+  <text x="88" y="35" font-family="IBM Plex Mono, monospace" font-size="12" fill="#66726D">plan v3 · 11 steps · council: delphi</text>
+  <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#66726D" letter-spacing="1.5">
+    <text x="30" y="90">DATA</text><text x="30" y="170">RETRIEVE</text><text x="30" y="235">GATE</text><text x="30" y="313">ANALYSE</text><text x="30" y="388">REPORT</text>
+  </g>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round">
+    <path class="flow" d="M196 100C196 130 236 130 236 150" stroke="#C8431A"/>
+    <path class="flow" d="M300 100C300 130 260 130 260 150" stroke="#C8431A"/>
+    <path class="flow" d="M248 182V214" stroke="#C8431A"/>
+    <path class="flow" d="M226 246C200 270 170 270 170 292" stroke="#0F766E"/>
+    <path class="flow" d="M270 246C300 270 340 270 340 292" stroke="#0F766E"/>
+    <path class="flow" d="M170 326C170 350 230 352 240 368" stroke="#D08A1E"/>
+    <path class="flow" d="M340 326C340 350 270 352 258 368" stroke="#D08A1E"/>
+  </g>
+  <g font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#16201D">
+    <rect x="140" y="70" width="112" height="32" rx="9" fill="#FFFDF8" stroke="#2F6F8F" stroke-width="2"/><text x="158" y="91">Ingest files</text>
+    <rect x="262" y="70" width="112" height="32" rx="9" fill="#FFFDF8" stroke="#2F6F8F" stroke-width="2"/><text x="281" y="91">Crawl links</text>
+    <rect x="176" y="150" width="144" height="32" rx="9" fill="#FFFDF8" stroke="#0F766E" stroke-width="2"/><text x="192" y="171">Late chunk + RRF</text>
+    <rect x="174" y="214" width="148" height="34" rx="9" fill="#FBF1DC" stroke="#D08A1E" stroke-width="3" stroke-dasharray="1 0"/><text x="190" y="236">◆ Evidence gate</text>
+    <rect x="104" y="292" width="132" height="34" rx="9" fill="#FFFDF8" stroke="#5B8C3A" stroke-width="2"/><text x="120" y="314">Knowledge graph</text>
+    <rect x="274" y="292" width="132" height="34" rx="9" fill="#FFFDF8" stroke="#8E3B6A" stroke-width="2"/><text x="292" y="314">Delphi council</text>
+    <rect x="182" y="368" width="134" height="32" rx="9" fill="#16201D"/><text x="197" y="389" fill="#F4F1EA">Cited report [S4]</text>
+  </g>
+  <g transform="translate(424 214) rotate(-9)"><g class="stamp">
+    <rect x="-58" y="-24" width="116" height="48" rx="8" fill="none" stroke="#C8431A" stroke-width="2.5"/>
+    <text x="0" y="-3" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#C8431A" letter-spacing="2">APPROVED</text>
+    <text x="0" y="13" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#C8431A" letter-spacing="1.5">BY A HUMAN</text>
+  </g></g>
+</svg>`;
 
 export async function startView(view, pid) {
   mount(view, loading());
@@ -178,19 +238,16 @@ export async function startView(view, pid) {
   drawMode();
   const off = settings.onChange(drawMode);
 
-  mount(view,
-    h("section", { class: "hero" },
+  const composer = h("section", { class: "composer", id: "start" },
+    h("div", { class: "sec-head" }, h("span", { class: "kicker" }, project ? "Your project" : "01 — Start"),
+      h("h2", {}, project ? "Goal and sources" : "Describe what you want to find out")),
+    h("div", { class: "composer-grid" },
       h("div", {},
-        h("h1", {}, "Plan, approve and run ", h("em", {}, "grounded"), " agent pipelines"),
-        h("p", { class: "lede" }, "Describe what you want to find out. A planner agent designs the pipeline: which methods to use (late chunking, hybrid retrieval, a knowledge graph), which tools each agent may call, and whether to convene a stakeholder council. You edit and approve every part. Then agents run it with citations, guardrails and human gates."),
-        h("div", { class: "card goal-box", style: { marginTop: "18px" } },
+        h("div", { class: "card goal-box" },
           h("label", { class: "label", for: "goal" }, "Your goal"),
           h("div", { style: { marginTop: "6px" } }, goal),
-          h("div", { class: "section-title", style: { marginTop: "12px" } }, "Try an example"),
-          h("div", { class: "examples" }, EXAMPLES.map((ex) => h("button", { class: "example", type: "button", onclick: async () => {
-            goal.value = ex.goal;
-            if (ex.sample && !(project?.sources || []).some((x) => x.kind === "sample")) await loadSample();
-          } }, ex.label))),
+          h("div", { class: "section-title", style: { marginTop: "14px" } }, "Or start from an example"),
+          h("div", { class: "examples" }, EXAMPLES.map((ex) => h("button", { class: "example", type: "button", onclick: () => useExample(ex) }, ex.label))),
         ),
         modeCard,
       ),
@@ -208,12 +265,65 @@ export async function startView(view, pid) {
         planBtn,
       ),
     ),
-    h("section", { class: "how" }, HOW.map(([t, d], i) => h("div", { class: "card" }, h("div", { class: "num" }, i + 1), h("h3", {}, t), h("p", {}, d)))),
-    recent.length ? h("section", { class: "recent" }, h("div", { class: "section-title" }, "Your recent projects"),
-      recent.slice(0, 6).map((p) => h("div", { class: "recent-item", role: "link", tabindex: "0", onclick: () => go(`#/project/${p.id}`) },
-        icon("doc"), h("span", { class: "grow", style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, p.goal),
-        h("span", { class: "tiny muted nowrap" }, fmt.ago(p.created))))) : null,
   );
+
+  async function useExample(ex) {
+    goal.value = ex.goal;
+    if (ex.sample && !(project?.sources || []).some((x) => x.kind === "sample")) await loadSample();
+  }
+
+  const recentBlock = recent.length ? h("section", { class: "recent" }, h("div", { class: "section-title" }, "Your recent projects"),
+    recent.slice(0, 6).map((p) => h("div", { class: "recent-item", role: "link", tabindex: "0", onclick: () => go(`#/project/${p.id}`) },
+      icon("doc"), h("span", { class: "grow", style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, p.goal),
+      h("span", { class: "tiny muted nowrap" }, fmt.ago(p.created))))) : null;
+
+  if (project) {
+    mount(view, composer, recentBlock);
+  } else {
+    const toStart = () => document.getElementById("start")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    mount(view,
+      h("section", { class: "landing-hero" },
+        h("div", { class: "hero-copy" },
+          h("div", { class: "eyebrow" }, h("span", { class: "pulse" }), "Agentic research workbench · open source"),
+          h("h1", {}, "Agent pipelines you plan, approve and ", h("em", {}, "audit"), "."),
+          h("p", { class: "lede" }, "Avant turns a research question into a working multi-agent pipeline. A planner designs it, you shape and approve it, and agents run it over your own documents and links, with a citation on every claim, guardrails on every prompt and a person at every gate."),
+          h("div", { class: "cta-row" },
+            button("Start a project", { kind: "primary", size: "lg", icon: "spark", onClick: () => { toStart(); setTimeout(() => goal.focus(), 400); } }),
+            button("Try the sample: no key needed", { size: "lg", icon: "play", onClick: async () => { await useExample(EXAMPLES[0]); toStart(); } })),
+          h("ul", { class: "trust" },
+            h("li", {}, icon("check", 14), "Free simulation mode"),
+            h("li", {}, icon("key", 14), "Bring your own key, kept in your browser"),
+            h("li", {}, icon("doc", 14), "MIT licensed")),
+        ),
+        h("div", { class: "hero-visual", html: HERO_ART }),
+      ),
+      h("section", { class: "facts" },
+        [["16", "prewritten pipeline functions"], ["4", "chunking methods"], ["4", "council protocols"], ["2", "human gates in every run"], ["3", "model backends: Claude, OpenAI-compatible, simulation"]]
+          .map(([n, t]) => h("div", { class: "fact" }, h("b", {}, n), h("span", {}, t)))),
+      composer,
+      h("section", { class: "block" },
+        h("div", { class: "sec-head" }, h("span", { class: "kicker" }, "02 — Inside"), h("h2", {}, "Everything a careful analyst would do, run by agents you supervise")),
+        h("div", { class: "features" }, FEATURES.map(([ic, t, d, tags], i) => h("article", { class: "feature", style: { "--i": i } },
+          h("div", { class: "f-icon" }, icon(ic, 18)), h("h3", {}, t), h("p", {}, d),
+          h("div", { class: "f-tags" }, tags.map((x) => h("span", {}, x))))))),
+      h("section", { class: "block" },
+        h("div", { class: "sec-head" }, h("span", { class: "kicker" }, "03 — Flow"), h("h2", {}, "From a sentence to a cited report in five moves")),
+        h("ol", { class: "flowline" }, HOW.map(([t, d], i) => h("li", {}, h("span", { class: "num" }, String(i + 1).padStart(2, "0")), h("h3", {}, t), h("p", {}, d))))),
+      h("section", { class: "block principles" },
+        h("div", { class: "sec-head" }, h("span", { class: "kicker" }, "04 — Principles"), h("h2", {}, "Built on three rules")),
+        h("div", { class: "principle-grid" }, PRINCIPLES.map(([t, d], i) => h("div", { class: "principle" },
+          h("span", { class: "roman" }, ["I", "II", "III"][i]), h("h3", {}, t), h("p", {}, d))))),
+      h("section", { class: "block" },
+        h("div", { class: "sec-head" }, h("span", { class: "kicker" }, "05 — Under the hood"), h("h2", {}, "Plain, inspectable engineering")),
+        h("p", { class: "muted", style: { maxWidth: "760px" } }, "No agent framework hides the control flow. The orchestrator compiles your approved plan into prewritten Python functions and prompt templates, and every model call goes through one gateway that enforces budgets, redaction and structured output. It runs on Anthropic Claude, any OpenAI-compatible endpoint, or a free deterministic simulation."),
+        h("div", { class: "stack" }, STACK.map((x) => h("span", {}, x)))),
+      recentBlock,
+      h("footer", { class: "site-foot" },
+        h("div", { class: "row" }, h("img", { src: "/static/img/logo.svg", width: 22, height: 22, alt: "" }), h("b", { class: "serif" }, "Avant AI Platform")),
+        h("span", {}, "Designed and built by Akshat Kothari · MIT licence"),
+        h("a", { href: document.getElementById("repoLink")?.href || "#", target: "_blank", rel: "noopener" }, "Source on GitHub")),
+    );
+  }
   drawSources();
 
   if (project?.plans?.length) {
@@ -222,6 +332,6 @@ export async function startView(view, pid) {
       h("div", { class: "grow" }, `This project already has plan v${last.version}. `,
         h("a", { href: `#/plan/${last.id}` }, "Open it"), " or create a new one from the current goal and sources.")), planBtn);
   }
-  goal.focus();
+  if (project) goal.focus();
   return off;
 }

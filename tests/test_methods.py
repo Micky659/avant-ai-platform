@@ -2,10 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from agora.data import kg
-from agora.data.chunking import chunk_documents
-from agora.data.index import CorpusIndex, rrf
-from agora.data.vectors import LocalEmbedder, contextual_pool
+from avant.data import kg
+from avant.data.chunking import chunk_documents
+from avant.data.index import CorpusIndex, rrf
+from avant.data.vectors import LocalEmbedder, contextual_pool
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 DOCS = [{"id": f"d{i}", "title": p.stem, "text": p.read_text(encoding="utf-8"), "url": "", "source_name": p.name}

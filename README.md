@@ -1,6 +1,6 @@
-# Agora Studio
+# Avant AI Platform
 
-**Plan, approve and run grounded agent pipelines.** You describe a research or decision goal and add files or links. A planner agent designs the pipeline: which retrieval and chunking methods to use, whether to build a knowledge graph, whether to convene a stakeholder council (and under which protocol), and which tools each agent may call. You edit and approve every part. The orchestrator then compiles the plan into prewritten functions and templated prompts and runs it with citations, guardrails and human gates.
+**Agent pipelines you plan, approve and audit.** You describe a research or decision goal and add files or links. A planner agent designs the pipeline: which retrieval and chunking methods to use, whether to build a knowledge graph, whether to convene a stakeholder council (and under which protocol), and which tools each agent may call. You edit and approve every part. The orchestrator then compiles the plan into prewritten functions and templated prompts and runs it with citations, guardrails and human gates.
 
 It runs with no key at all (simulation mode), with a hosted demo key for one trial run, or with your own Anthropic or OpenAI-compatible key.
 
@@ -52,11 +52,11 @@ flowchart LR
 
 | Layer | What it does |
 |---|---|
-| `agora/agents` | Planner, critic and all prompt templates (role, editable instructions, guardrail block) |
-| `agora/guard` | Policy engine, safety (injection, SSRF, redaction), citation verifier |
-| `agora/data` | Parsing, scraping, chunking, embeddings, BM25/RRF index, knowledge graph |
-| `agora/llm` | Provider-neutral gateway: Anthropic SDK, OpenAI-compatible APIs, simulation; JSON validation with retries; budgets; call log |
-| `agora/runtime` | Compiler (plan → spec), step functions, council protocols, run engine with gates |
+| `avant/agents` | Planner, critic and all prompt templates (role, editable instructions, guardrail block) |
+| `avant/guard` | Policy engine, safety (injection, SSRF, redaction), citation verifier |
+| `avant/data` | Parsing, scraping, chunking, embeddings, BM25/RRF index, knowledge graph |
+| `avant/llm` | Provider-neutral gateway: Anthropic SDK, OpenAI-compatible APIs, simulation; JSON validation with retries; budgets; call log |
+| `avant/runtime` | Compiler (plan → spec), step functions, council protocols, run engine with gates |
 | `web/` | No-build ES-module frontend (Cytoscape for graphs) |
 
 ## Quick start
@@ -64,7 +64,7 @@ flowchart LR
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn agora.app:app --port 8000
+uvicorn avant.app:app --port 8000
 ```
 
 Open http://localhost:8000, pick an example and click **Load sample set** (five short synthetic documents about a fictional city). Then click **Create plan**. Everything works in simulation mode. For real model output, open the mode button in the top bar and add a key.
@@ -72,8 +72,8 @@ Open http://localhost:8000, pick an example and click **Load sample set** (five 
 With Docker:
 
 ```bash
-docker build -t agora-studio .
-docker run -p 8000:8000 --env-file .env -v agora-data:/data agora-studio
+docker build -t avant-ai-platform .
+docker run -p 8000:8000 --env-file .env -v avant-data:/data avant-ai-platform
 ```
 
 ## Model keys
@@ -86,11 +86,21 @@ docker run -p 8000:8000 --env-file .env -v agora-data:/data agora-studio
 
 Keys stay in the browser tab's `sessionStorage` and travel in request headers. The server keeps them in memory for the duration of a job and never writes them to the database, traces or logs.
 
-## Deploying publicly
+## Hosting
 
-- Copy `.env.example` to `.env` and set the demo key and limits. Set `AGORA_TRUST_PROXY=1` behind a reverse proxy.
-- Run **one** worker per instance: runs, gates and quotas live in process. Mount a volume at `AGORA_DATA_DIR`.
-- Uploads are capped (6 files, 5 MB each, 12 MB total, 5 links × 4 pages). Projects are deleted after 48 h. The API is rate-limited per IP, and responses carry a strict CSP.
+The app is one container with one process: runs, gates and quotas live in memory and SQLite. Keep it to **one instance with one worker**. The container listens on `$PORT` (default 8000).
+
+**Free on Render (recommended, no server to manage).** `render.yaml` is included.
+1. Push this repository to GitHub.
+2. On render.com: **New → Blueprint**, pick the repository. Render reads `render.yaml` and builds the Dockerfile on the free plan.
+3. When asked, fill `DEMO_LLM_API_KEY` (or leave it empty to offer simulation and bring-your-own-key only) and `AVANT_REPO_URL`.
+4. Deploy and open the `onrender.com` URL.
+
+The free plan sleeps after 15 idle minutes (the next visit waits about a minute) and its disk is wiped on sleep, so projects and the daily demo counters reset. **Put a monthly spend limit on the demo key at your model provider**; that is the hard cap.
+
+**Alternatives:** Google Cloud Run (`gcloud run deploy --source . --max-instances 1`; monthly free allowance, needs a billing account) or an always-free VM such as Oracle Cloud (`docker run` behind Caddy for HTTPS; always on, persistent disk).
+
+Uploads are capped (6 files, 5 MB each, 12 MB total, 5 links × 4 pages), projects are deleted after 48 h, the API is rate-limited per IP, and responses carry a strict CSP. Set `AVANT_TRUST_PROXY=1` behind a proxy (the Docker image does).
 
 ## Tests
 

@@ -8,12 +8,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-os.environ.setdefault("AGORA_DATA_DIR", tempfile.mkdtemp(prefix="agora-test-"))
+os.environ.setdefault("AVANT_DATA_DIR", tempfile.mkdtemp(prefix="avant-test-"))
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from agora.app import create_app  # noqa: E402
-from agora.config import load_settings  # noqa: E402
+from avant.app import create_app  # noqa: E402
+from avant.config import load_settings  # noqa: E402
 
 GOAL = ("Should Lindenfeld make its shared e-scooter scheme permanent? Compare stakeholder views on the options: "
         "permanent licence; ban; extend the pilot. Map the themes in a knowledge graph and sketch scenarios for 2035.")

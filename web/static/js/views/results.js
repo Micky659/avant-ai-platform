@@ -4,14 +4,14 @@ import { h, mount, icon, fmt, loading, tabs, withCitations, citeChip, showPopove
 import { api, config } from "../api.js";
 import { ctx } from "../app.js";
 
-const COMMUNITY_COLORS = ["#6366f1", "#0ea5e9", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#ec4899", "#14b8a6", "#84cc16", "#f97316"];
+const COMMUNITY_COLORS = ["#C8431A", "#0F766E", "#D08A1E", "#2F6F8F", "#8E3B6A", "#5B8C3A", "#C2607E", "#3E8E9E", "#8C6D3F", "#5E6B66"];
 const STATUS_INFO = {
-  supported: ["#059669", "Supported by the cited passages"],
-  weak: ["#d97706", "Weakly supported"],
-  uncited: ["#94a3b8", "A claim without a citation"],
-  context: ["#cbd5e1", "Context sentence"],
-  unsupported: ["#dc2626", "Not supported by its citations"],
-  invalid_ref: ["#dc2626", "Cites a source outside the evidence pack"],
+  supported: ["#1E7A5A", "Supported by the cited passages"],
+  weak: ["#B7791F", "Weakly supported"],
+  uncited: ["#A3ADA8", "A claim without a citation"],
+  context: ["#D3CBBC", "Context sentence"],
+  unsupported: ["#B42318", "Not supported by its citations"],
+  invalid_ref: ["#B42318", "Cites a source outside the evidence pack"],
 };
 
 export async function resultsView(view, runId) {
@@ -46,8 +46,8 @@ export async function resultsView(view, runId) {
     const legend = h("div", { class: "report-legend" },
       h("label", { class: "check", style: { padding: 0 } }, h("input", { type: "checkbox", onchange: (e) => { flags = e.target.checked; doc.classList.toggle("show-flags", flags); } }), "Highlight verification"),
       h("label", { class: "check", style: { padding: 0 } }, h("input", { type: "checkbox", onchange: (e) => { removed = e.target.checked; doc.classList.toggle("show-removed", removed); } }), `Show removed (${c.counts.removed})`),
-      h("span", {}, h("i", { style: { background: "#bbf7d0" } }), "supported"), h("span", {}, h("i", { style: { background: "#fde68a" } }), "weak"),
-      h("span", {}, h("i", { style: { background: "#e2e8f0" } }), "uncited claim"), h("span", {}, h("i", { style: { background: "#fecaca" } }), "removed"));
+      h("span", {}, h("i", { style: { background: "#CDEBD9" } }), "supported"), h("span", {}, h("i", { style: { background: "#F5DFA8" } }), "weak"),
+      h("span", {}, h("i", { style: { background: "#E4DED2" } }), "uncited claim"), h("span", {}, h("i", { style: { background: "#F4C9BF" } }), "removed"));
     return h("div", { class: "results-layout" },
       h("div", { class: "card", style: { padding: "26px 30px" } }, legend, h("div", { class: "hr" }), doc),
       h("div", { class: "col", style: { position: "sticky", top: "74px" } }, qualityCard(), sourcesCard(c.sources_cited)));
@@ -60,12 +60,12 @@ export async function resultsView(view, runId) {
     const ratio = c.grounded_ratio;
     const R = 46;
     const C = 2 * Math.PI * R;
-    const svg = `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="11"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${ratio >= .7 ? "#059669" : ratio >= .45 ? "#d97706" : "#dc2626"}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C * ratio} ${C}" transform="rotate(-90 60 60)"/></svg>`;
+    const svg = `<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#E4DED2" stroke-width="11"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${ratio >= .7 ? "#1E7A5A" : ratio >= .45 ? "#B7791F" : "#B42318"}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C * ratio} ${C}" transform="rotate(-90 60 60)"/></svg>`;
     return h("div", { class: "card" }, h("h3", {}, icon("shield"), "Grounding"),
       h("div", { class: "gauge", style: { margin: "10px 0" } }, h("div", { html: svg }), h("div", { class: "num" }, fmt.pct(ratio))),
       h("p", { class: "small muted", style: { textAlign: "center" } }, "of factual sentences are supported by the passages they cite"),
       h("div", { class: "stack-bar", style: { margin: "10px 0" } },
-        [["supported", "#10b981"], ["weak", "#f59e0b"], ["uncited", "#cbd5e1"], ["unsupported", "#ef4444"], ["invalid_ref", "#7f1d1d"]].map(([k, col]) =>
+        [["supported", "#2E9A6F"], ["weak", "#D08A1E"], ["uncited", "#D3CBBC"], ["unsupported", "#D2452F"], ["invalid_ref", "#7A1F14"]].map(([k, col]) =>
           h("div", { style: { width: `${(100 * n[k]) / total}%`, background: col }, title: `${k}: ${n[k]}` }))),
       h("dl", { class: "kv" },
         h("dt", {}, "Supported"), h("dd", {}, n.supported), h("dt", {}, "Weak"), h("dd", {}, n.weak),
@@ -132,12 +132,12 @@ export async function resultsView(view, runId) {
           ...kg.edges.map((e, i) => ({ data: { id: `e${i}`, source: e.source, target: e.target, w: Math.min(6, 1 + e.weight / 2), typed: e.relations?.length ? 1 : 0, label: e.relations?.[0]?.type || "" } })),
         ],
         style: [
-          { selector: "node", style: { width: "data(size)", height: "data(size)", "background-color": "data(color)", label: "data(label)", "font-size": 11, "text-valign": "bottom", "text-margin-y": 4, color: "#1e293b", "text-outline-color": "#fff", "text-outline-width": 2, "font-family": "Inter, Segoe UI, sans-serif" } },
-          { selector: "node[bridge = 1]", style: { "border-width": 3, "border-color": "#0f172a" } },
-          { selector: "edge", style: { width: "data(w)", "line-color": "#cbd5e1", "curve-style": "haystack", opacity: 0.8 } },
-          { selector: "edge[typed = 1]", style: { "line-color": "#818cf8", label: "data(label)", "font-size": 9, color: "#4f46e5", "curve-style": "bezier" } },
+          { selector: "node", style: { width: "data(size)", height: "data(size)", "background-color": "data(color)", label: "data(label)", "font-size": 11, "text-valign": "bottom", "text-margin-y": 4, color: "#16201D", "text-outline-color": "#FFFDF8", "text-outline-width": 2, "font-family": "Inter, Segoe UI, sans-serif" } },
+          { selector: "node[bridge = 1]", style: { "border-width": 3, "border-color": "#16201D" } },
+          { selector: "edge", style: { width: "data(w)", "line-color": "#D3CBBC", "curve-style": "haystack", opacity: 0.8 } },
+          { selector: "edge[typed = 1]", style: { "line-color": "#E39A7E", label: "data(label)", "font-size": 9, color: "#C8431A", "curve-style": "bezier" } },
           { selector: ".dim", style: { opacity: 0.15 } },
-          { selector: "node:selected", style: { "border-width": 4, "border-color": "#4f46e5" } },
+          { selector: "node:selected", style: { "border-width": 4, "border-color": "#C8431A" } },
         ],
         layout: { name: "cose", animate: false, nodeRepulsion: 9000, idealEdgeLength: 90, padding: 20, randomize: false },
         wheelSensitivity: 0.25,
@@ -197,7 +197,7 @@ export async function resultsView(view, runId) {
     const convSvg = conv.length > 1 ? (() => {
       const W = 260, H = 70;
       const pts = conv.map((v, i) => `${10 + (i * (W - 20)) / (conv.length - 1)},${H - 10 - v * (H - 20)}`).join(" ");
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="#4f46e5" stroke-width="2.5"/>${conv.map((v, i) => `<circle cx="${10 + (i * (W - 20)) / (conv.length - 1)}" cy="${H - 10 - v * (H - 20)}" r="4" fill="#4f46e5"/>`).join("")}</svg>`;
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="#C8431A" stroke-width="2.5"/>${conv.map((v, i) => `<circle cx="${10 + (i * (W - 20)) / (conv.length - 1)}" cy="${H - 10 - v * (H - 20)}" r="4" fill="#C8431A"/>`).join("")}</svg>`;
     })() : null;
     const mamca = c.mamca;
     return h("div", { class: "col" },
@@ -276,7 +276,7 @@ export async function resultsView(view, runId) {
       "knowledge_graph.json": "Entities, links, communities, bridges, themes", "council.json": "Positions per round, verdicts, synthesis, tool log",
       "scenarios.json": "Drivers, axes, scenarios, wildcard", "run_spec.json": "The compiled spec that ran (prompts, tools, budget)",
       "guardrail_log.json": "Guardrail interventions", "trace.json": "Every event and model call (prompts are in the app's call view)",
-      "agora_outputs.zip": "Everything above in one archive",
+      "avant_outputs.zip": "Everything above in one archive",
     };
     if (!out.released) return h("div", { class: "card empty" }, h("h3", {}, "Not released"), h("p", {}, "Outputs are released after the run completes and you approve the release gate."));
     return h("div", { class: "card" }, h("h3", {}, icon("download"), "Downloads"), h("div", { class: "spacer" }),
@@ -308,7 +308,7 @@ export async function resultsView(view, runId) {
         run.state.simulated ? h("span", { class: "chip warn" }, "simulated output") : null),
       h("h1", {}, out.report.title)),
       h("div", { class: "row" }, h("a", { class: "btn", href: `#/run/${runId}` }, "Run trace"), h("a", { class: "btn", href: `#/plan/${spec.plan_id}` }, "Edit plan & rerun"),
-        out.released ? h("a", { class: "btn primary", href: `/api/runs/${runId}/files/agora_outputs.zip` }, icon("download"), "Download all") : null)),
+        out.released ? h("a", { class: "btn primary", href: `/api/runs/${runId}/files/avant_outputs.zip` }, icon("download"), "Download all") : null)),
     root);
   draw();
   return () => kgGraph?.destroy();

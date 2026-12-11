@@ -8,7 +8,7 @@ import { specView } from "./views/spec.js";
 import { runView } from "./views/run.js";
 import { resultsView } from "./views/results.js";
 
-const CTX_KEY = "agora.ctx";
+const CTX_KEY = "avant.ctx";
 export const ctx = {
   ...JSON.parse(sessionStorage.getItem(CTX_KEY) || "{}"),
   set(patch) {
@@ -83,8 +83,8 @@ drawMode();
 route();
 config().then((c) => {
   document.getElementById("repoLink").href = c.repo_url;
-  if (!sessionStorage.getItem("agora.welcomed") && c.demo.enabled) {
-    sessionStorage.setItem("agora.welcomed", "1");
+  if (!sessionStorage.getItem("avant.welcomed") && c.demo.enabled) {
+    sessionStorage.setItem("avant.welcomed", "1");
     toast("Tip: you can try one real run with the demo key, or use your own key, under the mode button at the top.");
   }
 }).catch(() => {});

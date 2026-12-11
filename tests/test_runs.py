@@ -41,7 +41,7 @@ def test_full_run_every_protocol(client, project, protocol):
     # the injected instruction in the sample survey was quarantined
     kinds = [g["kind"] for g in run["state"]["guardrails"]]
     assert "injection_quarantined" in kinds and "human_edit" in kinds
-    z = client.get(f"/api/runs/{rid}/files/agora_outputs.zip")
+    z = client.get(f"/api/runs/{rid}/files/avant_outputs.zip")
     assert z.status_code == 200
     names = zipfile.ZipFile(io.BytesIO(z.content)).namelist()
     assert {"report.md", "evidence.json", "trace.json", "council.json"} <= set(names)
@@ -77,5 +77,5 @@ def test_run_needs_sources(client):
 
 
 def test_demo_key_unavailable_without_config(client, project):
-    r = client.post(f"/api/projects/{project['id']}/plan", headers={"x-agora-provider": "demo"})
+    r = client.post(f"/api/projects/{project['id']}/plan", headers={"x-avant-provider": "demo"})
     assert r.status_code == 400

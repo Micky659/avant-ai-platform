@@ -4,17 +4,17 @@ import { settings } from "./settings.js";
 function headers(extra = {}) {
   const s = settings.get();
   const hd = { ...extra };
-  if (s.mode === "simulation") hd["x-agora-provider"] = "simulation";
-  else if (s.mode === "demo") hd["x-agora-provider"] = "demo";
+  if (s.mode === "simulation") hd["x-avant-provider"] = "simulation";
+  else if (s.mode === "demo") hd["x-avant-provider"] = "demo";
   else {
-    hd["x-agora-provider"] = s.provider;
-    if (s.apiKey) hd["x-agora-key"] = s.apiKey;
-    if (s.model) hd["x-agora-model"] = s.model;
-    if (s.baseUrl) hd["x-agora-base-url"] = s.baseUrl;
+    hd["x-avant-provider"] = s.provider;
+    if (s.apiKey) hd["x-avant-key"] = s.apiKey;
+    if (s.model) hd["x-avant-model"] = s.model;
+    if (s.baseUrl) hd["x-avant-base-url"] = s.baseUrl;
   }
   if (s.embedProvider && s.embedProvider !== "none") {
-    hd["x-agora-embed-provider"] = s.embedProvider;
-    if (s.embedKey) hd["x-agora-embed-key"] = s.embedKey;
+    hd["x-avant-embed-provider"] = s.embedProvider;
+    if (s.embedKey) hd["x-avant-embed-key"] = s.embedKey;
   }
   return hd;
 }

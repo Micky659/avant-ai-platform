@@ -10,7 +10,7 @@ export const PHASES = [
   ["Scenarios", ["scenarios"]],
   ["Report", ["report", "verify", "render"]],
 ];
-const STATUS_COLOR = { done: "#059669", running: "#4f46e5", awaiting_approval: "#f59e0b", failed: "#dc2626", rejected: "#dc2626" };
+const STATUS_COLOR = { done: "#1E7A5A", running: "#C8431A", awaiting_approval: "#D08A1E", failed: "#B42318", rejected: "#B42318" };
 
 function layout(steps) {
   const used = PHASES.filter(([, kinds]) => steps.some((s) => kinds.includes(s.kind)));
@@ -40,19 +40,19 @@ function elements(steps, cat, statuses) {
 
 const STYLE = [
   { selector: "node", style: {
-    shape: "round-rectangle", width: 170, height: 72, "background-color": "#fff", "border-width": 2, "border-color": "data(color)",
-    label: "data(label)", "text-wrap": "wrap", "text-max-width": 150, "font-size": 11.5, "font-weight": 600, color: "#0f172a",
+    shape: "round-rectangle", width: 170, height: 72, "background-color": "#FFFDF8", "border-width": 2, "border-color": "data(color)",
+    label: "data(label)", "text-wrap": "wrap", "text-max-width": 150, "font-size": 11.5, "font-weight": 600, color: "#16201D",
     "text-valign": "center", "text-halign": "center", "font-family": "Inter, Segoe UI, system-ui, sans-serif", "line-height": 1.3,
   } },
-  { selector: "node[gate = 1]", style: { "border-width": 3, "border-color": "#f59e0b", "border-style": "double", "background-color": "#fffbeb" } },
+  { selector: "node[gate = 1]", style: { "border-width": 3, "border-color": "#D08A1E", "border-style": "double", "background-color": "#FBF1DC" } },
   { selector: "node[faded = 1]", style: { opacity: 0.55 } },
   { selector: "node[lane = 1]", style: {
-    shape: "round-rectangle", width: 170, height: 26, "background-color": "#eef2ff", "border-width": 0, color: "#4f46e5", "font-size": 10.5,
+    shape: "round-rectangle", width: 170, height: 26, "background-color": "#FBE9DF", "border-width": 0, color: "#C8431A", "font-size": 10.5,
     "font-weight": 700, events: "no", "text-valign": "center",
   } },
-  { selector: "node:selected", style: { "overlay-color": "#6366f1", "overlay-opacity": 0.12, "overlay-padding": 6, "border-width": 3 } },
+  { selector: "node:selected", style: { "overlay-color": "#C8431A", "overlay-opacity": 0.12, "overlay-padding": 6, "border-width": 3 } },
   { selector: "edge", style: {
-    width: 2, "line-color": "#cbd5e1", "target-arrow-color": "#94a3b8", "target-arrow-shape": "triangle", "curve-style": "bezier",
+    width: 2, "line-color": "#D3CBBC", "target-arrow-color": "#A3ADA8", "target-arrow-shape": "triangle", "curve-style": "bezier",
     "arrow-scale": 0.9,
   } },
 ];
@@ -93,7 +93,7 @@ function fallback(box, steps, cat, selected, onSelect, statuses) {
       h("div", { class: "section-title" }, label),
       steps.filter((s) => kinds.includes(s.kind)).map((s) => h("button", {
         class: "method-card", style: { width: "100%", marginBottom: "8px", borderColor: STATUS_COLOR[st?.[s.id]?.status] || cat.categories[cat.steps[s.kind].category].color,
-          background: s.gate ? "#fffbeb" : "#fff" },
+          background: s.gate ? "#FBF1DC" : "#FFFDF8" },
         onclick: () => onSelect && onSelect(s.id),
       }, h("div", {}, h("div", { class: "t" }, s.title), s.gate ? h("div", { class: "d" }, "⏸ human gate") : null)))))));
   draw(statuses);

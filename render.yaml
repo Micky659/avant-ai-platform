@@ -1,0 +1,23 @@
+# Render Blueprint: New > Blueprint, pick this repository. Secrets marked sync: false are asked for once.
+services:
+  - type: web
+    name: avant-ai-platform
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: AVANT_TRUST_PROXY
+        value: "1"
+      - key: AVANT_DATA_DIR
+        value: /data
+      - key: DEMO_LLM_PROVIDER
+        value: anthropic
+      - key: DEMO_LLM_MODEL
+        value: claude-opus-5-5
+      - key: DEMO_LLM_API_KEY
+        sync: false
+      - key: DEMO_RUNS_PER_DAY
+        value: "20"
+      - key: AVANT_REPO_URL
+        sync: false

@@ -67,7 +67,7 @@ def compile_plan(plan: Plan, creds_label: str) -> dict[str, Any]:
         d = s.model_dump()
         method_info = spec.get("methods", {}).get(s.method or "", {})
         d.update(
-            function=f"agora.runtime.{spec['function']}",
+            function=f"avant.runtime.{spec['function']}",
             category=spec["category"],
             method_label=method_info.get("label", ""),
             tool_bindings=[{"name": t, **TOOLS[t]} for t in s.tools],

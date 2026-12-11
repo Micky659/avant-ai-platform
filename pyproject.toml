@@ -1,5 +1,5 @@
 [project]
-name = "agora-studio"
+name = "avant-ai-platform"
 version = "1.0.0"
 description = "Plan, approve and run grounded agent pipelines: planner agent, editable plans, stakeholder councils, knowledge graphs, citations and human gates."
 readme = "README.md"

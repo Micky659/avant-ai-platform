@@ -1,6 +1,6 @@
 # What residents think: Lindenfeld citizen survey on e-scooters
 
-*Synthetic sample document written for the Agora Studio demo. All names, organisations and figures are fictional.*
+*Synthetic sample document written for the Avant AI Platform demo. All names, organisations and figures are fictional.*
 
 ## Method
 

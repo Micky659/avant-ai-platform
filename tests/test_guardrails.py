@@ -1,7 +1,7 @@
 import pytest
 
-from agora.guard import citations
-from agora.guard.safety import UnsafeURL, check_url, fence, looks_like_injection, redact, screen_goal
+from avant.guard import citations
+from avant.guard.safety import UnsafeURL, check_url, fence, looks_like_injection, redact, screen_goal
 
 
 @pytest.mark.parametrize("url", [

@@ -1,6 +1,6 @@
 # Are shared e-scooters good for the climate? A lifecycle view
 
-*Synthetic sample document written for the Agora Studio demo. All names, organisations and figures are fictional.*
+*Synthetic sample document written for the Avant AI Platform demo. All names, organisations and figures are fictional.*
 
 ## Lifecycle emissions
 

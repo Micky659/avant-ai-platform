@@ -1,6 +1,6 @@
 # The economics of shared micromobility operators
 
-*Synthetic sample document written for the Agora Studio demo. All names, organisations and figures are fictional.*
+*Synthetic sample document written for the Avant AI Platform demo. All names, organisations and figures are fictional.*
 
 ## Business model
 

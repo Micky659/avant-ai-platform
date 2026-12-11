@@ -10,13 +10,13 @@ from __future__ import annotations
 from typing import Any
 
 CATEGORIES = {
-    "data": {"label": "Data", "color": "#0ea5e9"},
-    "retrieval": {"label": "Retrieval", "color": "#6366f1"},
-    "analysis": {"label": "Analysis", "color": "#14b8a6"},
-    "agent": {"label": "Agent", "color": "#8b5cf6"},
-    "council": {"label": "Council", "color": "#f59e0b"},
-    "guard": {"label": "Guardrail", "color": "#ef4444"},
-    "output": {"label": "Output", "color": "#64748b"},
+    "data": {"label": "Data", "color": "#2F6F8F"},
+    "retrieval": {"label": "Retrieval", "color": "#0F766E"},
+    "analysis": {"label": "Analysis", "color": "#5B8C3A"},
+    "agent": {"label": "Agent", "color": "#8E3B6A"},
+    "council": {"label": "Council", "color": "#D08A1E"},
+    "guard": {"label": "Guardrail", "color": "#C8431A"},
+    "output": {"label": "Output", "color": "#5E6B66"},
 }
 
 TOOLS: dict[str, dict[str, str]] = {

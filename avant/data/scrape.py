@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from ..guard.safety import UnsafeURL, check_url
 from .ingest import html_to_text, parse_file
 
-UA = "AgoraStudioBot/1.0 (+research prototype; respects small page budgets)"
+UA = "AvantAIBot/1.0 (+research prototype; respects small page budgets)"
 
 
 @dataclass
