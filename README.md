@@ -4,6 +4,8 @@
 
 It runs with no key at all (simulation mode), with a hosted demo key for one trial run, or with your own Anthropic or OpenAI-compatible key.
 
+Try it here: https://avant-ai-platform.onrender.com/ (It might take one minute to spin up the site)
+
 ---
 
 ## Highlights
@@ -85,22 +87,6 @@ docker run -p 8000:8000 --env-file .env -v avant-data:/data avant-ai-platform
 | Demo key | Set `DEMO_LLM_*` in `.env`. Each visitor gets a few plans and one run per day, with a global daily cap. |
 
 Keys stay in the browser tab's `sessionStorage` and travel in request headers. The server keeps them in memory for the duration of a job and never writes them to the database, traces or logs.
-
-## Hosting
-
-The app is one container with one process: runs, gates and quotas live in memory and SQLite. Keep it to **one instance with one worker**. The container listens on `$PORT` (default 8000).
-
-**Free on Render (recommended, no server to manage).** `render.yaml` is included.
-1. Push this repository to GitHub.
-2. On render.com: **New → Blueprint**, pick the repository. Render reads `render.yaml` and builds the Dockerfile on the free plan.
-3. When asked, fill `DEMO_LLM_API_KEY` (or leave it empty to offer simulation and bring-your-own-key only) and `AVANT_REPO_URL`.
-4. Deploy and open the `onrender.com` URL.
-
-The free plan sleeps after 15 idle minutes (the next visit waits about a minute) and its disk is wiped on sleep, so projects and the daily demo counters reset. **Put a monthly spend limit on the demo key at your model provider**; that is the hard cap.
-
-**Alternatives:** Google Cloud Run (`gcloud run deploy --source . --max-instances 1`; monthly free allowance, needs a billing account) or an always-free VM such as Oracle Cloud (`docker run` behind Caddy for HTTPS; always on, persistent disk).
-
-Uploads are capped (6 files, 5 MB each, 12 MB total, 5 links × 4 pages), projects are deleted after 48 h, the API is rate-limited per IP, and responses carry a strict CSP. Set `AVANT_TRUST_PROXY=1` behind a proxy (the Docker image does).
 
 ## Tests
 
