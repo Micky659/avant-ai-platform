@@ -1,0 +1,13 @@
+fastapi==0.167.0
+uvicorn==0.56.0
+pydantic==2.14.4
+python-multipart==0.0.34
+anthropic==2.20.0
+httpx==0.29.0
+beautifulsoup4==4.15.0
+pypdf==7.3.1
+python-docx==1.2.0
+Markdown==3.11.4
+numpy==2.5.5
+scipy==1.18.1
+networkx==3.7
