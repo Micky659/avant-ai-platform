@@ -1,0 +1,115 @@
+{
+ "id": "de2",
+ "lang": "de",
+ "title": "Innenstadtmaut: Erfahrungen und Argumente",
+ "split": "test",
+ "source": {
+  "file": "de2.md",
+  "title": "Innenstadtmaut",
+  "publisher": "Wikipedia",
+  "url": "https://de.wikipedia.org/wiki/Innenstadtmaut",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "In Oslo werden mit den Einnahmen keine Straßenbaumaßnahmen finanziert.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "werden finanziert",
+   "id": "de2-01"
+  },
+  {
+   "text": "Während der Hauptverkehrszeiten sollte die Gebühr deutlich niedriger sein als in der verkehrsarmen Nacht.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "höher",
+   "id": "de2-02"
+  },
+  {
+   "text": "In Europa verlangte Bergen als erste Stadt eine Gebühr für die Einfahrt in die Innenstadt.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de2-03"
+  },
+  {
+   "text": "Im Idealfall richtet sich die Höhe der Gebühr nach der aktuellen Auslastung der Straße.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de2-04"
+  },
+  {
+   "text": "Im Januar 2023 gab es in 41 europäischen Städten eine Citymaut.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "14",
+   "id": "de2-05"
+  },
+  {
+   "text": "Die weltweit erste Citymaut entstand 1975 in Singapur.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de2-06"
+  },
+  {
+   "text": "Trondheim schaffte die Maut Ende 2005 wieder ab, weil Einzelhändler in der Innenstadt Umsätze verloren hatten.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "Straßen waren ausfinanziert",
+   "id": "de2-07"
+  },
+  {
+   "text": "In Wien brachte die Verkehrsstadträtin Maria Vassilakou von der SPÖ die Citymaut 2018 wieder ins Gespräch.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Grüne",
+   "id": "de2-08"
+  },
+  {
+   "text": "Bergen führte die Gebühr für die Einfahrt in die Innenstadt im Jahr 1995 ein.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "1985",
+   "id": "de2-09"
+  },
+  {
+   "text": "Bisherige Vorhaben belegen meist die Einfahrt in einen Gebührenring mit einer Gebühr von im Schnitt zwölf Euro am Tag.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "kein Durchschnittswert",
+   "id": "de2-10"
+  },
+  {
+   "text": "Aus Sicht der neoklassischen Ökonomie ist es nicht sinnvoll, für die Nutzung überlasteter Straßen eine Maut zu erheben.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "generell sinnvoll",
+   "id": "de2-11"
+  },
+  {
+   "text": "Der ADAC sieht eine City-Maut für deutsche Städte kritisch.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de2-12"
+  },
+  {
+   "text": "Der Deutsche Städtetag beurteilt die City-Maut für deutsche Städte kritisch, während sich der ADAC für eine Erprobung ausspricht.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "umgekehrt",
+   "id": "de2-13"
+  },
+  {
+   "text": "In Deutschland wird bislang das Modell der Umweltzonen einer Innenstadtmaut vorgezogen.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de2-14"
+  },
+  {
+   "text": "Bei einer Volksbefragung im Februar 2010 lehnten die Wiener eine Citymaut ab.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de2-15"
+  }
+ ]
+}

@@ -13,6 +13,7 @@ from typing import Any
 
 import httpx
 
+from ..guard.safety import PinnedTransport, UnsafeURL
 from . import mock
 
 
@@ -92,7 +93,7 @@ class AnthropicProvider:
 class OpenAICompatibleProvider:
     name = "openai_compatible"
 
-    def __init__(self, api_key: str, model: str, base_url: str):
+    def __init__(self, api_key: str, model: str, base_url: str, pinned: bool = False, allow_private: bool = False):
         if not model:
             raise ProviderError("Name the model to use for this endpoint.")
         self.model = model
@@ -101,6 +102,8 @@ class OpenAICompatibleProvider:
         if api_key:
             self.headers["Authorization"] = f"Bearer {api_key}"
         self._json_supported = True
+        # An address typed by a visitor is resolved and checked at the moment of each connection.
+        self._transport = {"transport": PinnedTransport(allow_private)} if pinned else {}
 
     def complete(self, system: str, messages: list[dict[str, str]], max_tokens: int, effort: str,
                  json_mode: bool) -> Completion:
@@ -112,7 +115,10 @@ class OpenAICompatibleProvider:
         if json_mode and self._json_supported:
             body["response_format"] = {"type": "json_object"}
         try:
-            r = httpx.post(f"{self.base_url}/chat/completions", headers=self.headers, json=body, timeout=180)
+            with httpx.Client(timeout=180, **self._transport) as client:
+                r = client.post(f"{self.base_url}/chat/completions", headers=self.headers, json=body)
+        except UnsafeURL as exc:
+            raise ProviderError(f"Base URL rejected: {exc}") from exc
         except httpx.HTTPError as exc:
             raise ProviderError(f"Could not reach {self.base_url}.", retryable=True) from exc
         if r.status_code == 400 and "response_format" in body:

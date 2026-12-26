@@ -6,8 +6,10 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
-def _load_dotenv(path: Path = Path(__file__).resolve().parent.parent / ".env") -> None:
+
+def _load_dotenv(path: Path = ENV_FILE) -> None:
     """Minimal .env reader: KEY=value lines, '#' comments; real environment variables win."""
     if not path.is_file():
         return
@@ -29,6 +31,11 @@ def _int(name: str, default: int) -> int:
         return default
 
 
+def _one_of(name: str, options: tuple[str, ...]) -> str:
+    value = os.getenv(name, "").strip().lower()
+    return value if value in options else options[0]
+
+
 @dataclass(frozen=True)
 class Limits:
     max_files: int = 6
@@ -41,6 +48,10 @@ class Limits:
     max_chunks: int = 2_500
     max_llm_calls_per_run: int = 120
     max_run_minutes: int = 25
+    max_tokens_per_run: int = 600_000
+    max_check_sentences: int = 600
+    max_check_sources: int = 20
+    max_check_mb: float = 25.0
     max_council_roles: int = 6
     max_council_options: int = 6
     max_council_rounds: int = 3
@@ -59,6 +70,8 @@ class DemoKey:
     plans_per_client: int = 4
     runs_per_client: int = 1
     runs_per_day: int = 40
+    checks_per_client: int = 3
+    checks_per_day: int = 60
 
     @property
     def enabled(self) -> bool:
@@ -72,6 +85,9 @@ class Settings:
     demo: DemoKey = field(default_factory=DemoKey)
     allow_private_urls: bool = False
     trust_proxy: bool = False
+    uploads: str = "open"        # open | sample: a public demonstration site can refuse other people's documents
+    accounts: str = "off"        # off | optional | required
+    requests_per_minute: int = 240
 
 
 def load_settings() -> Settings:
@@ -80,6 +96,7 @@ def load_settings() -> Settings:
     limits = Limits(
         max_llm_calls_per_run=_int("AVANT_MAX_LLM_CALLS", Limits.max_llm_calls_per_run),
         max_run_minutes=_int("AVANT_MAX_RUN_MINUTES", Limits.max_run_minutes),
+        max_tokens_per_run=_int("AVANT_MAX_TOKENS", Limits.max_tokens_per_run),
         project_ttl_hours=_int("AVANT_PROJECT_TTL_HOURS", Limits.project_ttl_hours),
     )
     demo = DemoKey(
@@ -90,6 +107,8 @@ def load_settings() -> Settings:
         plans_per_client=_int("DEMO_PLANS_PER_CLIENT", 4),
         runs_per_client=_int("DEMO_RUNS_PER_CLIENT", 1),
         runs_per_day=_int("DEMO_RUNS_PER_DAY", 40),
+        checks_per_client=_int("DEMO_CHECKS_PER_CLIENT", 3),
+        checks_per_day=_int("DEMO_CHECKS_PER_DAY", 60),
     )
     return Settings(
         data_dir=data_dir,
@@ -97,7 +116,14 @@ def load_settings() -> Settings:
         demo=demo,
         allow_private_urls=os.getenv("AVANT_ALLOW_PRIVATE_URLS", "0") == "1",
         trust_proxy=os.getenv("AVANT_TRUST_PROXY", "0") == "1",
+        uploads="sample" if os.getenv("AVANT_UPLOADS", "open").strip().lower() == "sample" else "open",
+        accounts=_one_of("AVANT_ACCOUNTS", ("off", "optional", "required")),
+        requests_per_minute=_int("AVANT_REQUESTS_PER_MINUTE", 240),
     )
 
 
 SETTINGS = load_settings()
+
+
+def repo_url() -> str:
+    return os.getenv("AVANT_REPO_URL", "https://github.com/Micky659/avant-ai-platform").strip().rstrip("/").removesuffix(".git")

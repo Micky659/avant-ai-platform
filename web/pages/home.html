@@ -1,0 +1,128 @@
+<section class="hero on-petrol">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>Check a report against its sources, sentence by sentence.</h1>
+      <div>
+        <p>Drop in a finished Word file and the documents it cites. Avant shows you the sentences your sources contradict and gives you your file back with comments and corrections. The person who receives the report can draw sentences at random and test them.</p>
+        <p class="acts"><a class="btn mark big" href="/app#/sample">Open the sample check</a><a class="btn on-field big" href="/app#/checks/new">Check your own report</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap bench" id="bench">
+    <div class="paper report" id="reportSheet">
+      <header><h2>What should Lindenfeld do about shared e-scooters?</h2><p>The report. Select an underlined sentence.</p></header>
+      <div class="doc">{{sheet}}</div>
+    </div>
+    <div class="sources" id="sourceSheet" aria-live="polite">{{panels}}</div>
+  </div>
+</section>
+<p class="wrap caption">An invented options paper with seven planted mistakes, checked on {{date}} with {{model}}. It holds {{facts}} factual sentences. The sources contradict {{otherwise}} of them, {{look}} more are worth a look, and the comparison raised nothing on {{clear}}. No person has confirmed those, and red flags are still in <a href="/accuracy">beta</a>.</p>
+
+<section class="wrap how" id="how">
+  <h2>From draft to tested report</h2>
+  <ol class="stages">
+    <li>
+      <div class="say">
+        <h3>The author checks it</h3>
+        <p>One model reads the whole draft beside the sources. Code then confirms that each quotation really stands in the source and compares figures, names, negations and direction.</p>
+        <p>You decide every case: take the correction, write your own wording, keep the sentence and say why, or mark it as no factual claim. Nothing changes in your file without you.</p>
+        <p>You leave with your own Word document, comments in the margin and corrections as tracked changes.</p>
+      </div>
+      <figure class="paper word">
+        <p class="doc">After the city introduced 240 mandatory parking zones, complaints fell by <del>36</del><ins>63</ins> percent.</p>
+        <aside><b>Avant</b><p>The source says 63 percent, not 36 percent.</p><p>Lindenfeld shared e-scooter pilot, section “Parking and public space”</p></aside>
+        <figcaption>What comes back in Word</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div class="say">
+        <h3>A person seals it</h3>
+        <p>The release screen lists what is still open, what nobody checked and what changed since the last check. A sentence that a source contradicts needs a fix or a reason before the report can go out.</p>
+        <p>Then someone gives a name and says what they read. Scripts and assistants cannot press that button. The seal is a hash over the report and its record. Change one character and it no longer fits.</p>
+      </div>
+      <figure class="paper slip">
+        <dl>
+          <div><dt>Still open</dt><dd>1 contradiction kept by the author, with a reason</dd></div>
+          <div><dt>Not checked</dt><dd>8 claims, because 4 sources were not supplied</dd></div>
+          <div><dt>Read</dt><dd>The full report</dd></div>
+          <div><dt>Released by</dt><dd>M. Berger, project lead <span class="tag">typed, not verified</span></dd></div>
+          <div><dt>Seal</dt><dd class="hash">9f2c 41d7 e0b8 6a35 …</dd></div>
+        </dl>
+        <figcaption>An example of a release</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div class="say">
+        <h3>The reader tests it</h3>
+        <p>The client opens one page in a browser. It works offline, contacts nobody and needs no account. It confirms the seal, makes a random number, draws ten sentences and shows each one beside its passage.</p>
+        <p>The result says what the draw proves and what it leaves open. It shows whether sources back the sentences. It does not show whether the sources are right or the advice is wise.</p>
+        <p><a href="/reader">Open the reader page</a></p>
+      </div>
+      <figure class="draw">
+        <div class="paper"><p>Claim 4 of 10, drawn at random</p><p class="doc">A fleet cap has the support of 58 percent.</p></div>
+        <div class="paper source"><p>Lindenfeld citizen survey</p><p class="doc">… 64 percent support lower night-time speed limits, <span class="hl-soft"><mark>58 percent</mark> support a fleet cap</span> …</p></div>
+        <p class="answers" aria-hidden="true"><span>Backed</span><span>Not backed</span><span>Source does not say</span><span>Cannot open</span></p>
+        <figcaption>One drawn sentence on the reader page</figcaption>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section class="wrong" id="wrong">
+  <div class="wrap">
+    <div class="say">
+      <h2>It found {{caught}} of {{planted}} planted errors</h2>
+      <p>We put 50 errors of each kind into ten public texts and left {{honest}} sentences as they were. Each square is one planted error. The hollow ones were missed. {{false}} of the honest sentences was flagged.</p>
+      <p>All {{missed_n}} misses ended under “could not check” and none under “no problem found”. In that set seven in ten sentences are wrong, which no real draft is. Whether the flags are fair on real reports is still open.</p>
+      <p><a href="/accuracy">All results, all misses and the marks we set beforehand</a></p>
+    </div>
+    <ul class="units">{{chart}}</ul>
+  </div>
+</section>
+
+<section class="wrap together" id="together">
+  <h2>When the report has to become a decision</h2>
+  <p class="lead">Five tools for the people around the table. A model may help you prepare. It never votes, and no figure mixes people with software.</p>
+  <dl class="tools">
+    <div><dt><a href="/app#/decide/options">Weigh the options</a></dt><dd>Each party enters its own weights and scores with a reason. You see where each one stands, how firm its first choice is and which weight would turn it. Parties are never averaged.</dd></div>
+    <div><dt><a href="/app#/decide/vote">Take a vote</a></dt><dd>Fix the rule first, then send each member a link. Names and counts, no percentages.</dd></div>
+    <div><dt><a href="/app#/decide/envelope">Sealed envelope</a></dt><dd>Write down the objections you expect and seal them. Collect the real ones. Then see what you missed, beside three cheap ways of guessing.</dd></div>
+    <div><dt><a href="/app#/decide/positions">Published positions</a></dt><dd>Collect what organisations have really published on your question, quoted and linked. Where nothing was found, it says so.</dd></div>
+    <div><dt><a href="/app#/decide/challenge">Challenge round</a></dt><dd>Invite people to challenge single sentences of a sealed report. Each challenge gets a named answer before the round can close.</dd></div>
+    <div><dt><a href="/app#/drill">Practice file</a></dt><dd>Twelve sentences, some of them wrong. Find out how good you are at this yourself.</dd></div>
+  </dl>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="say">
+      <h2>The Lab: plan a research pipeline, then run it</h2>
+      <p>This part is an experiment. Describe a goal and add documents or links. A planning model proposes the steps, the method for each one and the tools it may use, with its reasons. A second pass looks for gaps. You edit all of it before the main run starts.</p>
+      <p>While it runs you see each step, each model call with its prompt and answer, and what it cost. Two review steps are on by default: one for the evidence and one for the finished report. The output is a draft from your documents, in Word, PDF and Markdown.</p>
+      <p><a class="btn" href="/app#/lab/run/recorded">Read a recorded run and its mistakes</a> <a class="btn on-field" href="/app#/lab">Open the Lab</a></p>
+    </div>
+    <ol class="flow">{{steps}}</ol>
+  </div>
+</section>
+
+<section class="wrap last">
+  <div>
+    <h2>What it refuses</h2>
+    <ul>
+      <li>It scores no tenders, suppliers or grant applications.</li>
+      <li>It never presents simulated people as public opinion.</li>
+      <li>It does not invent a position for a real organisation.</li>
+      <li>It issues no certificates.</li>
+    </ul>
+    <p><a href="/terms">Terms and limits</a></p>
+  </div>
+  <div>
+    <h2>Run it on your own machine</h2>
+    <p>Your documents stay with you. Bring a key from Anthropic, OpenAI, OpenRouter, Groq, Together or any compatible endpoint, a local one included.</p>
+    <pre tabindex="0"><code>git clone {{repo}}
+cd avant-ai-platform
+pip install -r requirements.txt
+uvicorn avant.app:app</code></pre>
+    <p><a href="{{repo}}">Read the code</a></p>
+  </div>
+</section>

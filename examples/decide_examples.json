@@ -1,0 +1,52 @@
+{
+ "options": {"title": "Shared e-scooters in Lindenfeld", "doc": {
+  "question": "What should follow the 18-month pilot?",
+  "options": [{"id": "o1", "name": "Permanent licence with a fleet cap"}, {"id": "o2", "name": "A second pilot under the current rules"}, {"id": "o3", "name": "Complete ban"}],
+  "criteria": [
+   {"id": "k1", "name": "Net cost to the city", "unit": "EUR thousand a year", "worst": 400, "best": 0},
+   {"id": "k2", "name": "Parking complaints", "unit": "complaints a month", "worst": 300, "best": 0},
+   {"id": "k3", "name": "Trips kept available", "unit": "million trips a year", "worst": 0, "best": 3}],
+  "actors": [{"id": "a1", "name": "City transport office"}, {"id": "a2", "name": "Association for Accessible Streets"}, {"id": "a3", "name": "Operators' association"}, {"id": "a4", "name": "Merchants in the old town"}],
+  "entries": {
+   "a1": {"done": true, "by": "I. Brandt", "from": "owner", "weights": {"k1": 60, "k2": 80, "k3": 100}, "cells": {
+     "o1|k1": {"low": 90, "high": 140, "reason": "Fees cover most of the staff for enforcement."}, "o2|k1": {"low": 180, "high": 260, "reason": "No licence income during a pilot."}, "o3|k1": {"low": 40, "high": 90, "reason": "One-off removal and controls in the first year."},
+     "o1|k2": {"low": 60, "high": 110, "reason": "Zones cut complaints during the pilot."}, "o2|k2": {"low": 110, "high": 170, "reason": "The present rules leave gaps outside the centre."}, "o3|k2": {"low": 5, "high": 20, "reason": "Private scooters remain."},
+     "o1|k3": {"low": 2.2, "high": 2.6, "reason": "A cap takes some vehicles off the street."}, "o2|k3": {"low": 2.6, "high": 2.9, "reason": "Same fleet as today."}, "o3|k3": {"low": 0, "high": 0, "reason": "No shared trips."}}},
+   "a2": {"done": true, "by": "R. Osei", "from": "guest link", "weights": {"k1": 10, "k2": 100, "k3": 35}, "cells": {
+     "o1|k1": {"low": 90, "high": 140, "reason": "Figures of the transport office."}, "o2|k1": {"low": 180, "high": 260, "reason": "Figures of the transport office."}, "o3|k1": {"low": 40, "high": 90, "reason": "Figures of the transport office."},
+     "o1|k2": {"low": 70, "high": 190, "reason": "Depends on whether operators pay the fines."}, "o2|k2": {"low": 170, "high": 260, "reason": "Scooters on tactile paving are a daily hazard."}, "o3|k2": {"low": 0, "high": 15, "reason": "The pavement is free again."},
+     "o1|k3": {"low": 2.2, "high": 2.6, "reason": "Figures of the transport office."}, "o2|k3": {"low": 2.6, "high": 2.9, "reason": "Figures of the transport office."}, "o3|k3": {"low": 0, "high": 0, "reason": "No shared trips."}}},
+   "a3": {"done": true, "by": "T. Keller", "from": "guest link", "weights": {"k1": 20, "k2": 40, "k3": 100}, "cells": {
+     "o1|k1": {"low": 60, "high": 110, "reason": "Operators would pay a higher fee for a five-year term."}, "o2|k1": {"low": 180, "high": 260, "reason": "Figures of the transport office."}, "o3|k1": {"low": 40, "high": 90, "reason": "Figures of the transport office."},
+     "o1|k2": {"low": 40, "high": 90, "reason": "More zones are planned."}, "o2|k2": {"low": 110, "high": 150, "reason": "No reason to invest in a short pilot."}, "o3|k2": {"low": 5, "high": 20, "reason": "Private scooters remain."},
+     "o1|k3": {"low": 1.4, "high": 2.6, "reason": "A cap below 800 vehicles would end the service."}, "o2|k3": {"low": 2.6, "high": 2.9, "reason": "Same fleet as today."}, "o3|k3": {"low": 0, "high": 0, "reason": "No shared trips."}}}}}},
+ "vote": {"title": "Adopt the permanent licence", "doc": {
+  "question": "Shall the council adopt a permanent licence with a fleet cap of 900 vehicles per operator?", "rule": "two_thirds",
+  "seats": [{"id": "s1", "name": "A. Lindqvist", "role": "Chair"}, {"id": "s2", "name": "J. Moreau", "role": "Transport"}, {"id": "s3", "name": "P. Adeyemi", "role": "Finance"}, {"id": "s4", "name": "K. Sato", "role": "Accessibility"}, {"id": "s5", "name": "H. Weiss", "role": "Old town"}],
+  "votes": {"s1": {"answer": "yes", "reason": "", "from": "guest link"}, "s2": {"answer": "yes", "reason": "", "from": "guest link"}, "s4": {"answer": "changes", "reason": "Fines for blocked tactile paving have to go to the operator, and the paper does not say so.", "from": "guest link"}, "s5": {"answer": "no", "reason": "900 vehicles are too many for the old town.", "from": "guest link"}}}},
+ "envelope": {"title": "Objections to the licence paper", "doc": {
+  "claims": [{"id": "m1", "text": "Parking zones cut complaints by 63 percent."}, {"id": "m2", "text": "Most residents want e-scooters to stay under stricter rules or as they are."}, {"id": "m3", "text": "The licence fee covers the cost of enforcement."}],
+  "own": ["The complaints fell because winter began, not because of the zones.", "Nobody has budgeted the staff who have to check the zones.", "People over 65 were hardly asked.", "A cap of 900 vehicles makes the service disappear from the outer districts.", "The survey was commissioned by the city itself."],
+  "comments": [
+   {"author": "R. Osei", "text": "The fall in complaints starts in November. That is when fewer people ride. Compare with the same months of the year before.", "about": "complaints fell by 63 percent", "match": ["The complaints fell because winter began, not because of the zones."], "answer": "accepted", "reason": "", "by": "I. Brandt", "claim": "m1", "objection": true},
+   {"author": "P. Adeyemi", "text": "Which budget line pays for the four inspectors?", "about": "", "match": ["Nobody has budgeted the staff who have to check the zones."], "answer": "open", "reason": "The treasury answers in January.", "by": "I. Brandt", "claim": "m3", "objection": true},
+   {"author": "K. Sato", "text": "Blind people do not complain through the app. Your figure leaves them out.", "about": "complaints fell by 63 percent", "match": [], "answer": "accepted", "reason": "", "by": "I. Brandt", "claim": "m1", "objection": true},
+   {"author": "H. Weiss", "text": "Delivery riders use the same parking zones. The paper does not mention them.", "about": "", "match": [], "answer": "rebutted", "reason": "Delivery bikes have had their own bays since May.", "by": "I. Brandt", "claim": "", "objection": true}]}},
+ "positions": {"title": "Who said what about the licence", "doc": {
+  "question": "Should Lindenfeld give out permanent licences with a fleet cap?", "options": [{"id": "o1", "name": "Permanent licence with a fleet cap"}, {"id": "o2", "name": "Complete ban"}],
+  "actors": [{"id": "a1", "name": "Operators' association"}, {"id": "a2", "name": "Road Safety Council"}, {"id": "a3", "name": "Merchants in the old town"}],
+  "files": [["03_operator_economics.md", "a1"], ["02_safety_review.md", "a2"]],
+  "found": {
+   "a1": {"searched": 1, "statements": [
+     {"quote": "Operators accept fleet caps in principle but argue that caps set too low reduce availability and push utilisation below break-even.", "about": "Permanent licence with a fleet cap", "stance": "with conditions", "page": null},
+     {"quote": "Operators say that predictable licence terms are needed to justify investment in such fleets.", "about": "Permanent licence with a fleet cap", "stance": "for", "page": null}]},
+   "a2": {"searched": 1, "statements": [
+     {"quote": "The Road Safety Council recommends that licences require these design features.", "about": "Permanent licence with a fleet cap", "stance": "with conditions", "page": null}]},
+   "a3": {"searched": 0, "statements": []}}}},
+ "challenge": {"title": "Challenge round on the licence paper", "doc": {
+  "claims": [{"id": "m1", "text": "After the city introduced 240 mandatory parking zones, complaints fell by 63 percent."}, {"id": "m2", "text": "In the pilot, 11 percent of trips replaced a car."}, {"id": "m3", "text": "58 percent of residents support a fleet cap."}, {"id": "m4", "text": "Lower speed limits in pedestrian zones reduce conflicts with pedestrians."}],
+  "seats": [{"id": "s1", "name": "R. Osei", "role": "Association for Accessible Streets"}, {"id": "s2", "name": "T. Keller", "role": "Operators' association"}], "closes": "",
+  "comments": [
+   {"author": "R. Osei", "seat": "s1", "claim": "m1", "text": "The fall starts in November, when fewer people ride. The paper has to compare with the same months of the year before.", "answer": "accepted", "reason": "", "by": "I. Brandt"},
+   {"author": "T. Keller", "seat": "s2", "claim": "m2", "text": "The survey asked at the end of a trip, so it misses people who would have driven part of the way.", "answer": "", "reason": "", "by": ""}]}}
+}

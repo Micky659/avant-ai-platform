@@ -1,0 +1,115 @@
+{
+ "id": "en1",
+ "lang": "en",
+ "title": "Shared e-scooters and road safety",
+ "split": "test",
+ "source": {
+  "file": "en1.md",
+  "title": "Reported road casualties Great Britain: e-scooter factsheet 2023",
+  "publisher": "Department for Transport",
+  "url": "https://www.gov.uk/government/statistics/reported-road-casualties-great-britain-e-scooter-factsheet-2023",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "Collisions involving e-scooters in Great Britain fell from 1,411 in 2022 to 1,292 in 2023.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en1-01"
+  },
+  {
+   "text": "Police cannot always say whether a scooter was rented or privately owned, so the number of rental casualties is uncertain.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en1-02"
+  },
+  {
+   "text": "Most e-scooter user casualties in 2023, 618 of 1,117, happened outside the trial areas.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en1-03"
+  },
+  {
+   "text": "There were 1,837 casualties in collisions involving e-scooters in 2023.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "1,387",
+   "id": "en1-04"
+  },
+  {
+   "text": "Of all casualties in these collisions in 2023, 1,171 were e-scooter users.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "1,117",
+   "id": "en1-05"
+  },
+  {
+   "text": "After adjusting for changes in police reporting, an estimated 441 people were seriously injured in 2023.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "416 in 2023; 441 is 2022",
+   "id": "en1-06"
+  },
+  {
+   "text": "The final data for 2023 were supplied by hospitals up to 1 September 2024.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "police forces",
+   "id": "en1-07"
+  },
+  {
+   "text": "There are more female than male e-scooter user casualties, especially between the ages of 10 and 39.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "more male than female",
+   "id": "en1-08"
+  },
+  {
+   "text": "Casualties by hour of the day peak twice, once at about 8am and again in the late afternoon.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en1-09"
+  },
+  {
+   "text": "Around a quarter of all e-scooter casualties were reported by the Metropolitan police.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en1-10"
+  },
+  {
+   "text": "The adjusted figures cannot reliably be used to compare trends over time across the country.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "can reliably be used",
+   "id": "en1-11"
+  },
+  {
+   "text": "Six people were killed in these collisions in 2023, half as many as the year before.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en1-12"
+  },
+  {
+   "text": "The government is running trials of e-scooters in around 20 areas and plans to make them permanent in 2026.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no plan stated",
+   "id": "en1-13"
+  },
+  {
+   "text": "In 2023, 347 collisions involved a single e-scooter and no other vehicle.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "284 in 2023; 347 is 2022",
+   "id": "en1-14"
+  },
+  {
+   "text": "Casualty numbers have followed a broadly downward trend since 2020, with dips during the lockdowns.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "upward",
+   "id": "en1-15"
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 """Input-side guardrails: request screening, prompt-injection shield, SSRF protection.
 
-Retrieved text is data, never instructions. Passages that look like instructions to a model are
-quarantined (kept out of the evidence) and listed in the run's guardrail log.
+Retrieved text is data, never instructions. A short list of patterns catches the clumsiest injected instructions
+and sets those passages aside. It is a hint and not a protection: anyone can word around it. What limits the damage
+is that source text cannot call tools, choose sources or approve anything.
 """
 
 from __future__ import annotations
@@ -10,6 +11,8 @@ import ipaddress
 import re
 import socket
 from urllib.parse import urlparse
+
+import httpx
 
 INJECTION_PATTERNS = [
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|prompts?)",
@@ -39,8 +42,28 @@ def screen_goal(goal: str) -> str | None:
     if len(goal) > 4000:
         return "Keep the description under 4000 characters."
     if _BLOCKED.search(goal):
-        return "This request falls outside what the studio will analyse."
+        return "Avant will not work on this request."
     return None
+
+
+# Uses that Avant does not support (docs/terms). The planner warns, because the wording alone cannot prove the purpose.
+_USES = [
+    (r"\b(tender|procurement|bid(der)?s?|vendor|supplier|grant (?:application|proposal)s?|ausschreibung|vergabe)\b.{0,80}"
+     r"\b(evaluat\w+|scor\w+|rank\w*|select\w*|award\w*|choos\w+|bewert\w+|auswahl)\b|"
+     r"\b(evaluat\w+|scor\w+|rank\w*|select\w*|award\w*|choos\w+)\b.{0,80}\b(tenders?|bids?|bidders?|vendors?|suppliers?|"
+     r"grant (?:application|proposal)s?)\b",
+     "Avant must not evaluate tenders, choose suppliers or score grant applications. People answer for those decisions, and "
+     "the law sets how they are made."),
+    (r"\b(public opinion|consultation|citizens?.{0,20}(think|want)|survey of the public|bürgerbeteiligung|öffentliche meinung)\b",
+     "Software cannot tell you what the public thinks. Simulated objections help you prepare questions for a consultation; they "
+     "are never its result."),
+    (r"\b(?:[Ss]peak|[Aa]ct|[Aa]nswer|[Rr]espond|[Ww]rite) (?:as|for|on behalf of) (?:the )?[A-Z][\w-]+",
+     "Avant must not speak for a real organisation or person. Use what they have published, or ask them."),
+]
+
+
+def use_warnings(goal: str) -> list[str]:
+    return [msg for pattern, msg in _USES if re.search(pattern, goal, 0 if "[A-Z]" in pattern else re.I)]
 
 
 def looks_like_injection(text: str) -> str | None:
@@ -57,9 +80,41 @@ class UnsafeURL(ValueError):
     pass
 
 
+def public_address(host: str, port: int, allow_private: bool = False) -> str:
+    """Resolve a host once and return an address that may be contacted. Every address it has must be public."""
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except (socket.gaierror, UnicodeError) as exc:
+        raise UnsafeURL(f"Could not resolve {host}.") from exc
+    found = [info[4][0].split("%")[0] for info in infos]
+    if not allow_private:
+        for text in found:
+            ip = ipaddress.ip_address(text)
+            ip = getattr(ip, "ipv4_mapped", None) or ip
+            if not ip.is_global or ip.is_multicast:
+                raise UnsafeURL(f"{host} resolves to a non-public address.")
+    return found[0]
+
+
+class PinnedTransport(httpx.HTTPTransport):
+    """Connects to the address that was checked. Without it, a name could point to a public address during the
+    check and to an internal one a moment later (DNS rebinding)."""
+
+    def __init__(self, allow_private: bool = False):
+        super().__init__(trust_env=False)
+        self.allow_private = allow_private
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        port = request.url.port or (443 if request.url.scheme == "https" else 80)
+        address = public_address(host, port, self.allow_private)
+        request.extensions = {**request.extensions, "sni_hostname": host}  # the certificate is still checked by name
+        request.url = request.url.copy_with(host=address)                  # the Host header keeps the name
+        return super().handle_request(request)
+
+
 def check_url(url: str, allow_private: bool = False) -> str:
-    """Validate a URL for server-side fetching. Blocks non-HTTP schemes and private, loopback,
-    link-local and reserved addresses (SSRF), after DNS resolution."""
+    """Validate a URL before it is stored. The connection itself is checked again by `PinnedTransport`."""
     parsed = urlparse(url.strip())
     if parsed.scheme not in ("http", "https"):
         raise UnsafeURL("Only http and https URLs can be fetched.")
@@ -71,14 +126,10 @@ def check_url(url: str, allow_private: bool = False) -> str:
     if allow_private:
         return url.strip()
     try:
-        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
-    except socket.gaierror as exc:
-        raise UnsafeURL(f"Could not resolve {host}.") from exc
-    for info in infos:
-        ip = ipaddress.ip_address(info[4][0])
-        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast
-                or ip.is_unspecified):
-            raise UnsafeURL(f"{host} resolves to a non-public address.")
+        port = parsed.port
+    except ValueError as exc:
+        raise UnsafeURL("The URL has no valid port.") from exc
+    public_address(host, port or (443 if parsed.scheme == "https" else 80))
     return url.strip()
 
 

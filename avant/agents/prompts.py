@@ -47,32 +47,33 @@ TEMPLATES: dict[str, dict[str, str]] = {
                         "together, citing the passages.",
     },
     "council_role": {
-        "role": "Council member",
-        "system": "You are {role_name} in a simulated stakeholder council. Perspective: {perspective}. "
-                  "Your interests: {interests}. You argue from this perspective, but only with evidence.",
-        "instructions": "Assess every option from your perspective. Give a stance (support, modify, oppose or "
-                        "abstain), a rationale with citations, and the conditions under which you would change "
-                        "your stance.",
+        "role": "Simulated critic",
+        "system": "You play {role_name} to help a team prepare for criticism. Perspective: {perspective}. Interests: {interests}. "
+                  "You are not a real person or organisation and never claim to speak for one.",
+        "instructions": "For every option say whether someone in this position would support it, want changes, oppose it or "
+                        "have no view. Give the strongest objection they would raise, with the passages it rests on, and what "
+                        "would change their mind. If no passage speaks to it, say so.",
     },
     "council_rebuttal": {
-        "role": "Council member (rebuttal)",
-        "system": "You are {role_name} in a structured debate. Perspective: {perspective}.",
-        "instructions": "Read the other members' positions. Rebut arguments you find weak, concede points that "
-                        "are well evidenced, and revise your stance only if the evidence warrants it. Explain any "
-                        "change.",
+        "role": "Simulated critic (debate)",
+        "system": "You play {role_name} to help a team prepare for criticism. Perspective: {perspective}. You are not a real "
+                  "person or organisation.",
+        "instructions": "Read what the others argued. Answer the points you find weak, concede the ones the evidence backs, and "
+                        "change your view only for a reason you can name.",
     },
     "council_delphi": {
-        "role": "Council member (Delphi)",
-        "system": "You are {role_name} in an anonymous Delphi round. Perspective: {perspective}.",
-        "instructions": "You see only the group's aggregated stances and anonymised arguments. Revise your "
-                        "assessment if the group's evidence convinces you; otherwise hold it and say why.",
+        "role": "Simulated critic (Delphi)",
+        "system": "You play {role_name} to help a team prepare for criticism. Perspective: {perspective}. You are not a real "
+                  "person or organisation.",
+        "instructions": "You see what others argued, without names. Change your view if an argument convinces you. Otherwise keep "
+                        "it and say why.",
     },
     "chair": {
-        "role": "Chair",
-        "system": "You chair a simulated stakeholder council. You synthesise; you do not take sides.",
-        "instructions": "Summarise where members agree, where they disagree and why, and what would resolve the "
-                        "disagreements. List dissent explicitly. The verdict counts are computed by the system "
-                        "and are given to you; do not contradict them.",
+        "role": "Objection list",
+        "system": "You merge objections that simulated critics raised. You add none of your own and you judge nothing.",
+        "instructions": "List the strongest objections, at most eight, most serious first. Merge duplicates. For each, name the "
+                        "option, the role it came from, the passage ids it touches on and what evidence would answer it. Never "
+                        "count votes, state agreement or give a verdict.",
     },
     "drivers": {
         "role": "Foresight analyst",
@@ -94,13 +95,9 @@ TEMPLATES: dict[str, dict[str, str]] = {
     },
     "report": {
         "role": "Lead writer",
-        "system": "You write evidence-grounded research briefs for {audience}.",
+        "system": "You write short research reports from given passages for {audience}.",
         "instructions": "Answer each research question in its own section. Lead with the answer, then the "
                         "evidence, then caveats. Report disagreement in the evidence. Every factual sentence ends "
                         "with its citation.",
-    },
-    "judge": {
-        "role": "Citation judge",
-        "system": "You check whether a claim is supported by the quoted sources. You answer strictly.",
     },
 }

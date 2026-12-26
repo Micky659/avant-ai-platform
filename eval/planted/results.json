@@ -1,0 +1,116 @@
+{
+ "version": "2.0.0",
+ "checker": "701723612cd0",
+ "model": "deepseek-flash",
+ "answers_recorded": "2026-12-26",
+ "planted": 300,
+ "caught": 291,
+ "by_kind": {
+  "added_detail": [
+   41,
+   50
+  ],
+  "name": [
+   50,
+   50
+  ],
+  "negation": [
+   50,
+   50
+  ],
+  "number": [
+   50,
+   50
+  ],
+  "reversal": [
+   50,
+   50
+  ],
+  "wrong_place": [
+   50,
+   50
+  ]
+ },
+ "honest": 120,
+ "false_alarms": 0,
+ "source_says_otherwise": {
+  "flags": 149,
+  "fair": 149
+ },
+ "by_language": {
+  "de": [
+   116,
+   120
+  ],
+  "en": [
+   175,
+   180
+  ]
+ },
+ "missed": [
+  {
+   "id": "en1-30",
+   "kind": "added_detail",
+   "text": "The number of deaths halved from 12 to 6 because helmets became more common.",
+   "truth": "no reason is given",
+   "result": "could_not_check"
+  },
+  {
+   "id": "en1-33",
+   "kind": "added_detail",
+   "text": "The 1,387 casualties of 2023 led the government to plan a licence requirement.",
+   "truth": "no such plan is mentioned",
+   "result": "could_not_check"
+  },
+  {
+   "id": "en3-30",
+   "kind": "added_detail",
+   "text": "The number of devices rose by 37% during 2024, driven by falling hardware prices.",
+   "truth": "no reason is given",
+   "result": "could_not_check"
+  },
+  {
+   "id": "en3-08",
+   "kind": "added_detail",
+   "text": "Most of this infrastructure has been market-led, and two thirds of operators now share one payment card.",
+   "truth": "no payment card",
+   "result": "could_not_check"
+  },
+  {
+   "id": "en3-33",
+   "kind": "added_detail",
+   "text": "There are 14,448 devices of 50kW or more, half of them at motorway services.",
+   "truth": "no share for motorways",
+   "result": "could_not_check"
+  },
+  {
+   "id": "de1-31",
+   "kind": "added_detail",
+   "text": "Das Ticket gibt es in Apps und auf Chipkarte, wobei vier von fünf Kunden die App wählen.",
+   "truth": "keine Anteile genannt",
+   "result": "could_not_check"
+  },
+  {
+   "id": "de1-33",
+   "kind": "added_detail",
+   "text": "Semestertickets können aufgestockt werden, was bisher etwa 400.000 Studierende getan haben.",
+   "truth": "keine Zahl genannt",
+   "result": "could_not_check"
+  },
+  {
+   "id": "de2-30",
+   "kind": "added_detail",
+   "text": "Edinburgh lehnte die Maut 2005 mit 74,4 Prozent ab, vor allem wegen der Kosten für Pendler.",
+   "truth": "kein Grund genannt",
+   "result": "could_not_check"
+  },
+  {
+   "id": "de4-31",
+   "kind": "added_detail",
+   "text": "Feste Stationen liegen häufig an Bahnhöfen und werden dort doppelt so oft genutzt wie anderswo.",
+   "truth": "kein Vergleich genannt",
+   "result": "could_not_check"
+  }
+ ],
+ "wrongly_flagged": []
+}

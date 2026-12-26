@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{{SCRIPT_HASH}}'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avant reader page: test a report you received</title>
+<meta name="description" content="Checks that a report is the sealed version and draws random sentences to compare with their sources. Works offline.">
+<link rel="icon" href="data:image/svg+xml;base64,{{ICON}}">
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<header class="top"><div>{{LOGO}}<b>Avant reader page</b><span>Works offline. Nothing leaves this computer.</span></div></header>
+<main id="main"><noscript>This page needs JavaScript. It runs on your computer only.</noscript></main>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
+<footer>Avant reader page {{VERSION}}, MIT licence. Its publisher prints its fingerprint beside it.</footer>
+<script type="application/json" id="rules">{{RULES}}</script>
+<script type="text/plain" id="sample">{{SAMPLE}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

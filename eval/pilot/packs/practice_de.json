@@ -1,0 +1,115 @@
+{
+ "id": "practice_de",
+ "lang": "de",
+ "title": "Umweltzonen in Deutschland",
+ "split": "practice",
+ "source": {
+  "file": "practice_de.md",
+  "title": "Umweltzone",
+  "publisher": "Wikipedia",
+  "url": "https://de.wikipedia.org/wiki/Umweltzone",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "Mehr als 300 Umweltzonen in elf Ländern sind eingerichtet oder geplant, und bis 2030 sollen 100 weitere folgen.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "keine Zahl für 2030",
+   "id": "practice_de-01"
+  },
+  {
+   "text": "Nach einer Studie von RWI und DIW senken Umweltzonen das Risiko für Depressionen.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_de-02"
+  },
+  {
+   "text": "Der Straßenverkehr hat im EU-Durchschnitt einen Anteil von 27 % an den PM2.5-Emissionen.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "11 %; 27 % Hausbrand",
+   "id": "practice_de-03"
+  },
+  {
+   "text": "In Thüringen gibt es seit Juni 2021 weiterhin Umweltzonen.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "keine",
+   "id": "practice_de-04"
+  },
+  {
+   "text": "Von den 58 Umweltzonen, die bis September 2025 eingeführt wurden, sind 23 wieder aufgehoben.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_de-05"
+  },
+  {
+   "text": "Seit Juli 2014 braucht man in der Kölner Zone eine grüne Plakette.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_de-06"
+  },
+  {
+   "text": "In Frankfurt am Main begann die Umweltzone am 1. März 2008.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "1. Oktober 2008",
+   "id": "practice_de-07"
+  },
+  {
+   "text": "Rheinland-Pfalz schaffte seine Umweltzonen ab, wie zuvor schon Bayern im Juni 2021.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Thüringen",
+   "id": "practice_de-08"
+  },
+  {
+   "text": "Die ersten deutschen Umweltzonen entstanden Anfang 2008 in Berlin, Hannover und Köln.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_de-09"
+  },
+  {
+   "text": "Umweltzonen verhindern jährlich 230.000 diagnostizierte Depressionen, vor allem bei Rentnern.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "Jugendliche und junge Erwachsene",
+   "id": "practice_de-10"
+  },
+  {
+   "text": "Der Hausbrand trägt im EU-Durchschnitt mehr zu den PM2.5-Emissionen bei als der Straßenverkehr.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_de-11"
+  },
+  {
+   "text": "Hamburg ist die größte Stadt ohne Umweltzone.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_de-12"
+  },
+  {
+   "text": "Nach der Einführung werden die Beschränkungen in den meisten Regionen stufenweise gelockert.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "verschärft",
+   "id": "practice_de-13"
+  },
+  {
+   "text": "Die größte Umweltzone liegt im Ruhrgebiet und umfasst Teile von 31 Städten.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "13",
+   "id": "practice_de-14"
+  },
+  {
+   "text": "In einer Null-Emissions-Zone sind Elektrofahrzeuge nicht erlaubt.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "nur diese erlaubt",
+   "id": "practice_de-15"
+  }
+ ]
+}

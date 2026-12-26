@@ -1,0 +1,115 @@
+{
+ "id": "en4",
+ "lang": "en",
+ "title": "Emissions and energy use in the UK",
+ "split": "test",
+ "source": {
+  "file": "en4.md",
+  "title": "UK Environmental Accounts: 2024",
+  "publisher": "Office for National Statistics",
+  "url": "https://www.ons.gov.uk/economy/environmentalaccounts/bulletins/ukenvironmentalaccounts/2024",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "The energy sector emitted 38 million tonnes of CO2e in 2022.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "83",
+   "id": "en4-01"
+  },
+  {
+   "text": "Renewables supplied 13.9% of the energy used in the UK in 2022, up from under 1% in 1990.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en4-02"
+  },
+  {
+   "text": "Emission intensity has fallen by 69.4% since 1990.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en4-03"
+  },
+  {
+   "text": "Households were the largest single source of UK emissions in 2022, at 125 million tonnes of CO2e, about a quarter of the total.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en4-04"
+  },
+  {
+   "text": "The UK used almost 177 million tonnes of oil equivalent of energy in 2022, the lowest amount per person in Europe.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no comparison",
+   "id": "en4-05"
+  },
+  {
+   "text": "Transport emissions rose by 8.0% between 2020 and 2021.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "decrease",
+   "id": "en4-06"
+  },
+  {
+   "text": "Transport emissions rose by 39.6% in 2022, largely because activity picked up after the pandemic.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en4-07"
+  },
+  {
+   "text": "Manufacturing emissions fell by 53.6% between 2012 and 2022.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "13.0% manufacturing; 53.6% energy",
+   "id": "en4-08"
+  },
+  {
+   "text": "The output of the environmental goods and services sector was put at £103.6 billion for 2021.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en4-09"
+  },
+  {
+   "text": "Emissions from the energy sector have more than halved since 2012.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en4-10"
+  },
+  {
+   "text": "The energy sector was responsible for 24.6% of UK emissions in 2022.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "16.4% energy; 24.6% households",
+   "id": "en4-11"
+  },
+  {
+   "text": "Agriculture was the most emission-intensive industry in 2022, closely followed by energy supply.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "energy first, agriculture second",
+   "id": "en4-12"
+  },
+  {
+   "text": "The switch from coal to natural gas has not reduced the energy sector's use of fossil fuels.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "has been decreasing",
+   "id": "en4-13"
+  },
+  {
+   "text": "Nuclear energy accounted for 13.9% of the energy used in 2022.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "5.9% nuclear; 13.9% renewable",
+   "id": "en4-14"
+  },
+  {
+   "text": "The energy industry became more emission-intensive in 2022 because its emissions increased.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "emissions decreased; GVA fell",
+   "id": "en4-15"
+  }
+ ]
+}

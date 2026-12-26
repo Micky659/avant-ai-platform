@@ -3,27 +3,25 @@ and returns a short summary for the run view. Methods and parameters come from t
 
 from __future__ import annotations
 
-import html
 import io
 import json
 import re
 import zipfile
-from pathlib import Path
 from typing import Any
 
-import markdown as md
 import numpy as np
 
+from .. import export
 from ..data import kg as kgmod
 from ..data.chunking import chunk_documents
 from ..data.index import CorpusIndex
-from ..data.ingest import parse_file
 from ..data.scrape import fetch
 from ..data.text import normalise, sentences, shorten
 from ..data.vectors import JinaEmbedder, LocalEmbedder, OpenAIEmbedder, contextual_pool, hash_vectors
 from ..guard import citations
 from ..guard.safety import UnsafeURL, looks_like_injection
-from ..schemas import DriverSet, QuerySet, RelationSet, ReportDraft, ScenarioSet, Theme, Verdict
+from ..record.seal import sha256_hex
+from ..schemas import DriverSet, QuerySet, RelationSet, ReportDraft, ScenarioSet, Theme
 from .context import RunContext
 
 
@@ -199,8 +197,8 @@ def retrieve(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
         ctx.log(step["id"], f"Q{i + 1}: {len(ctx.evidence) - before} new passages")
     docs = {e["doc_id"] for e in ctx.evidence}
     return {"evidence": len(ctx.evidence), "documents_covered": len(docs), "per_question": per_q,
-            "gate_hint": "Review the evidence pack. Exclude passages that are off-topic or unreliable; agents "
-                         "will only see what you keep."}
+            "gate_hint": "Read the passages and take out what is off topic or unreliable. The pack closes when you "
+                         "approve it. Agents cannot add anything afterwards."}
 
 
 # --------------------------------------------------------------------- graph
@@ -260,7 +258,9 @@ def _passages_for(ctx: RunContext, chunk_ids: list[str], origin: str, limit: int
         chunk = ctx.index.by_id.get(cid)
         if not chunk:
             continue
-        sid = ctx.add_evidence(chunk, origin)
+        sid = ctx._by_chunk.get(cid) if ctx.frozen else ctx.add_evidence(chunk, origin)
+        if sid is None:
+            continue  # the graph covers the whole corpus, but agents only quote the approved pack
         e = ctx.evidence_by_sid(sid)
         if not e["excluded"]:
             items.append(e)
@@ -274,11 +274,14 @@ def themes(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     comms = [c for c in ctx.kg.get("communities", []) if c["size"] >= 3][: int(step["params"]["max_themes"])]
     for c in comms:
         passages = _passages_for(ctx, c["evidence"], "theme")
-        if not passages and "search_corpus" in step["tools"]:
-            res = ctx.tool("search_corpus", step["tools"], "Theme analyst", query=" ".join(c["terms"][:5]))
-            passages = [ctx.evidence_by_sid(r["id"]) for r in res.get("results", [])[:3]]
+        if len(passages) < 2 and "search_corpus" in step["tools"]:
+            have = {e["sid"] for e in passages}
+            passages += [e for e in ctx.search_pack(" ".join(c["terms"][:5]), top_k=3) if e["sid"] not in have]
+        if not passages:
+            ctx.guard(step["id"], "not_in_pack", f"No approved passage covers the cluster “{', '.join(c['terms'][:3])}”. Skipped.")
+            continue
         user = (f"{instructions}\n\nCluster terms (most central first): {', '.join(c['terms'])}\n\n"
-                f"PASSAGES:\n{ctx.render_evidence(passages, 700)}")
+                f"PASSAGES:\n{ctx.render_evidence(passages)}")
         out = ctx.gw.structured("themes", system, user, Theme, model_class="balanced",
                                 context={"terms": c["terms"], "passages": [{"sid": e["sid"], "text": e["text"]}
                                                                            for e in passages]})
@@ -296,7 +299,7 @@ def scenarios(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     sys_d, ins_d = ctx.prompt(step, "drivers")
     theme_text = "\n".join(f"- {t['label']}: {t['summary']} (sources: {', '.join(t['sources'])})" for t in ctx.themes)
     evidence = [ctx.evidence_by_sid(s) for t in ctx.themes for s in t["sources"]]
-    user = f"{ins_d}\n\nHorizon: {horizon}\nTHEMES:\n{theme_text}\n\nEVIDENCE:\n{ctx.render_evidence(evidence, 500)}"
+    user = f"{ins_d}\n\nHorizon: {horizon}\nTHEMES:\n{theme_text}\n\nEVIDENCE:\n{ctx.render_evidence(evidence)}"
     drivers = ctx.gw.structured("drivers", sys_d, user, DriverSet, model_class="balanced",
                                 context={"themes": ctx.themes}).drivers
     ranked = sorted(drivers, key=lambda d: d.importance * d.uncertainty, reverse=True)
@@ -306,7 +309,7 @@ def scenarios(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     quadrants = [(a, b) for a in axes[0].poles for b in axes[1].poles]
     sys_s, ins_s = ctx.prompt(step, "scenarios")
     qtext = "\n".join(f"{i + 1}. {axes[0].name} = {a}; {axes[1].name} = {b}" for i, (a, b) in enumerate(quadrants))
-    user = f"{ins_s}\n\nHorizon: {horizon}\nAXES:\n{qtext}\n\nEVIDENCE:\n{ctx.render_evidence(evidence, 500)}"
+    user = f"{ins_s}\n\nHorizon: {horizon}\nAXES:\n{qtext}\n\nEVIDENCE:\n{ctx.render_evidence(evidence)}"
     scen = ctx.gw.structured("scenarios", sys_s, user, ScenarioSet, model_class="deep",
                              context={"axes": [a.model_dump() for a in axes], "quadrants": quadrants,
                                       "evidence": [{"sid": e["sid"], "text": e["text"]} for e in evidence],
@@ -320,7 +323,7 @@ def scenarios(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
         sys_w, ins_w = ctx.prompt(step, "wildcard")
         ev = [ctx.evidence_by_sid(s) for s in ta["sources"][:2] + tb["sources"][:2]]
         user = (f"{ins_w}\n\nTheme A: {ta['label']} — {ta['summary']}\nTheme B: {tb['label']} — {tb['summary']}\n"
-                f"Horizon: {horizon}\n\nEVIDENCE:\n{ctx.render_evidence(ev, 500)}")
+                f"Horizon: {horizon}\n\nEVIDENCE:\n{ctx.render_evidence(ev)}")
         out = ctx.gw.structured("wildcard", sys_w, user, ScenarioSet, model_class="balanced",
                                 context={"a": ta, "b": tb, "evidence": [{"sid": e["sid"], "text": e["text"]} for e in ev],
                                          "horizon": horizon})
@@ -329,7 +332,7 @@ def scenarios(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
         "horizon": horizon,
         "drivers": [d.model_dump() for d in drivers],
         "axes": [a.model_dump() for a in axes],
-        "quadrants": [{"poles": list(q), **s.model_dump()} for q, s in zip(quadrants, scen)],
+        "quadrants": [{"poles": list(q), **s.model_dump()} for q, s in zip(quadrants, scen, strict=False)],
         "wildcard": wildcard,
     }
     ctx.state["outputs"]["scenarios"] = ctx.scenarios
@@ -341,20 +344,18 @@ def scenarios(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
 def report(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     system, instructions = ctx.prompt(step, "report")
     p = step["params"]
-    blocks = []
+    blocks, shown = [], {}
     ev_by_q: dict[str, list[dict[str, Any]]] = {}
     for i, q in enumerate(ctx.questions):
         items = [e for e in ctx.active_evidence() if i in e["questions"]][:10]
         ev_by_q[q] = items
-        blocks.append(f"QUESTION {i + 1}: {q}\nEVIDENCE:\n{ctx.render_evidence(items, 700)}")
+        shown.update({e["sid"]: e for e in items})
+        blocks.append(f"QUESTION {i + 1}: {q}\nPassages found for it: {', '.join(e['sid'] for e in items) or 'none'}")
+    blocks.append("EVIDENCE:\n" + ctx.render_evidence(sorted(shown.values(), key=lambda e: int(e["sid"][1:]))))
     extra = []
     if ctx.themes:
         extra.append("THEMES FROM THE KNOWLEDGE GRAPH:\n" + "\n".join(
             f"- {t['label']}: {t['summary']}" for t in ctx.themes))
-    if ctx.council:
-        syn = ctx.council["synthesis"]
-        extra.append("STAKEHOLDER COUNCIL (simulated):\n" + syn["summary"] + "\nVerdicts: " + "; ".join(
-            f"{o}: {v['verdict']} ({v['counts']})" for o, v in ctx.council["verdicts"].items()))
     if ctx.scenarios:
         extra.append("SCENARIOS:\n" + "\n".join(f"- {s['name']}: {shorten(s['narrative'], 300)}"
                                                for s in ctx.scenarios["quadrants"]))
@@ -362,12 +363,12 @@ def report(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
             f"{ctx.spec.get('audience', 'researchers')}.\nObjective: {ctx.spec['objective']}\n\n" + "\n\n".join(blocks)
             + ("\n\n" + "\n\n".join(extra) if extra else "")
             + "\n\nWrite the report: a title, an executive summary, one section per question (plus a section on the "
-              "council or scenarios if given), and limitations.")
+              "scenarios if given), and limitations.")
     draft = ctx.gw.structured("report", system, user, ReportDraft, model_class=step["model_class"], max_tokens=12000,
                               context={"questions": ctx.questions,
                                        "evidence_by_q": {q: [{"sid": e["sid"], "text": e["text"]} for e in v]
                                                          for q, v in ev_by_q.items()},
-                                       "themes": ctx.themes, "council": ctx.council, "scenarios": ctx.scenarios,
+                                       "themes": ctx.themes, "scenarios": ctx.scenarios,
                                        "objective": ctx.spec["objective"]})
     ctx.report_draft = draft.model_dump()
     words = sum(len(p_.text.split()) for s in draft.sections for p_ in s.paragraphs)
@@ -376,76 +377,91 @@ def report(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
 
 def verify(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     g = ctx.guardrails
-    judge = None
-    if step["method"] == "lexical_llm":
-        system, _ = ctx.prompt(step, "judge")
-
-        def judge(claim: str, sources: list[str]) -> bool:
-            user = "CLAIM:\n" + claim + "\n\nSOURCES:\n" + "\n\n".join(
-                f"<<<SOURCE\n{shorten(s, 900)}\nSOURCE>>>" for s in sources)
-            return ctx.gw.structured("judge", system, user, Verdict, model_class="fast",
-                                     context={"claim": claim, "sources": sources}).supported
-
-    checked = citations.verify(ctx.report_draft, ctx.active_evidence() + [e for e in ctx.evidence if e["excluded"]],
-                               g["citation_policy"], float(g["min_support"]), judge,
-                               int(step["params"].get("judge_limit", 0)))
-    excluded = {e["sid"] for e in ctx.evidence if e["excluded"]}
-    for part in [checked["summary"]] + [p for s in checked["sections"] for p in s["paragraphs"]]:
-        for s in part:
-            if set(s["cites"]) & excluded and not s["removed"]:
-                s["removed"] = True
-                s["status"] = "invalid_ref"
-                checked["counts"]["removed"] += 1
-                ctx.guard(step["id"], "citation", "Removed a sentence citing an excluded passage.")
+    gw = ctx.gw if step["method"] == "checker" and not ctx.creds.simulated else None
+    pack = ctx.active_evidence()  # an excluded passage counts as unknown, so sentences that cite it are removed
+    checked = citations.verify(ctx.report_draft, pack, g["citation_policy"], float(g["min_shared"]), gw)
     for part in [checked["summary"]] + [p for s in checked["sections"] for p in s["paragraphs"]]:
         for s in part:
             if s["removed"]:
-                ctx.guard(step["id"], "claim_removed", f"{s['status']}: {shorten(s['text'], 140)}")
+                ctx.guard(step["id"], "claim_removed", f"{citations.STATUS_TEXT[s['status']]}: {shorten(s['text'], 140)}")
     ctx.checked = checked
-    title = ctx.report_draft["title"]
-    md_text = citations.to_markdown(title, checked, ctx.report_draft.get("limitations", []), ctx.evidence)
-    ctx.state["outputs"]["report"] = {"title": title, "checked": checked, "markdown": md_text,
-                                      "limitations": ctx.report_draft.get("limitations", [])}
-    ctx.state["outputs"]["evidence"] = ctx.evidence
+    put_report(ctx)
     c = checked["counts"]
-    return {"grounded_ratio": checked["grounded_ratio"], "supported": c["supported"], "weak": c["weak"],
-            "uncited": c["uncited"], "removed": c["removed"], "judged": c["judged"],
-            "gate_hint": "Read the checked report. Approve to release the outputs, or reject to stop."}
+    return {"result": citations.summary_line(checked), "removed": c["removed"], "uncited": c["uncited"],
+            "gate_hint": "Read the full report below. Approve it to release the files, or return it. Your name goes on it."}
 
 
 # -------------------------------------------------------------------- render
-HTML_SHELL = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>
-<style>body{{font:16px/1.6 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#1e293b}}
-h1{{font-size:28px}}h2{{margin-top:32px;border-bottom:1px solid #e2e8f0;padding-bottom:4px}}
-li{{margin:6px 0}}code{{background:#f1f5f9;padding:1px 4px}}em{{color:#64748b}}</style></head>
-<body>{body}<p><em>Generated by Avant AI Platform. Simulated stakeholder positions are evidence-informed simulations,
-not statements by real organisations.</em></p></body></html>"""
+def notices(ctx: RunContext) -> list[str]:
+    """Printed at the top of every output and on every page. Nothing leaves without them."""
+    out = []
+    if ctx.creds.simulated or ctx.state.get("simulated"):
+        out.append("Simulation: no language model was used. The sentences are cut from the sources and prove nothing.")
+    gates = [s.get("gate") for s in ctx.state["steps"].values() if (s.get("gate") or {}).get("approved")]
+    release = next((g for k, g in ((k, v.get("gate")) for k, v in ctx.state["steps"].items()) if k == "verify" and g), None)
+    if not release or not release.get("approved"):
+        out.append("Not reviewed by a person.")
+    elif not ctx.guardrails.get("evidence_gate", True) or len(gates) < 2:
+        out.append("The evidence behind this report was not reviewed by a person.")
+    if ctx.scenarios:
+        out.append("Scenarios are written by software. They are not forecasts.")
+    return out
+
+
+def put_report(ctx: RunContext) -> None:
+    title = ctx.report_draft["title"]
+    limits = ctx.report_draft.get("limitations", [])
+    ctx.state["outputs"]["report"] = {
+        "title": title, "checked": ctx.checked, "limitations": limits, "notices": notices(ctx),
+        "markdown": citations.to_markdown(title, ctx.checked, limits, ctx.evidence, notices(ctx))}
+    ctx.state["outputs"]["evidence"] = ctx.evidence
 
 
 def render(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
+    put_report(ctx)  # again, because the release gate has closed since
     rep = ctx.state["outputs"]["report"]
-    files = {"report.md": rep["markdown"],
-             "report.html": HTML_SHELL.format(title=html.escape(rep["title"]),
-                                              body=md.markdown(html.escape(rep["markdown"], quote=False)))}
-    files["evidence.json"] = json.dumps(ctx.evidence, indent=1, ensure_ascii=False)
+    gate = (ctx.state["steps"].get("verify") or {}).get("gate") or {}
+    released = f"Released by {gate['name']}{', ' + gate['role'] if gate.get('role') else ''} (typed, not verified)" \
+        if gate.get("name") else ""
+    files: dict[str, str | bytes] = export.report_files(rep["title"], rep["markdown"], rep["notices"], released)
+    dump = lambda x: json.dumps(x, indent=1, ensure_ascii=False)  # noqa: E731
+    files["evidence.json"] = dump(ctx.evidence)
     if ctx.kg:
-        files["knowledge_graph.json"] = json.dumps(ctx.state["outputs"]["kg"], indent=1, ensure_ascii=False)
+        files["knowledge_graph.json"] = dump(ctx.state["outputs"]["kg"])
     if ctx.council:
-        files["council.json"] = json.dumps(ctx.council, indent=1, ensure_ascii=False)
+        files["simulated_objections.json"] = dump(ctx.council)
     if ctx.scenarios:
-        files["scenarios.json"] = json.dumps(ctx.scenarios, indent=1, ensure_ascii=False)
-    files["run_spec.json"] = json.dumps(ctx.spec, indent=1, ensure_ascii=False)
-    files["guardrail_log.json"] = json.dumps(ctx.state["guardrails"], indent=1, ensure_ascii=False)
+        files["scenarios.json"] = dump(ctx.scenarios)
+    files["run_spec.json"] = dump(ctx.spec)
+    files["guardrail_log.json"] = dump(ctx.state["guardrails"])
     for name, content in files.items():
         ctx.write(name, content)
-    trace = {"usage": ctx.gw.usage(), "calls": ctx.store.calls(ctx.run_id),
-             "events": [{k: e[k] for k in ("ts", "type", "step", "data")} for e in ctx.store.events(ctx.run_id)]}
-    ctx.write("trace.json", json.dumps(trace, indent=1, default=str))
+    ctx.state["outputs"]["files"] = sorted(files)
+    return {"files": sorted(files)}
+
+
+def finish(ctx: RunContext, status: str) -> None:
+    """After the last step or a stop: the complete trace, a list of hashes, and the zip.
+
+    The full prompts and answers may hold personal data from the sources, so they go into a file of their own that
+    is not part of the zip.
+    """
+    store, rid = ctx.store, ctx.run_id
+    events = [{k: e[k] for k in ("seq", "ts", "type", "step", "data")} for e in store.all_events(rid)]
+    ctx.write("trace.json", json.dumps({"run": rid, "status": status, "usage": ctx.gw.usage(), "calls": store.calls(rid),
+                                        "events": events}, indent=1, default=str))
+    with open(ctx.out_dir / "full_calls.jsonl", "w", encoding="utf-8") as f:
+        for c in store.calls(rid):
+            f.write(json.dumps(store.call(c["id"]), ensure_ascii=False, default=str) + "\n")
+    if status != "done":
+        return
+    names = [n for n in ctx.state["outputs"]["files"] if n not in ("manifest.json", "avant_outputs.zip")]
+    names = sorted({*names, "trace.json"})
+    manifest = {n: sha256_hex((ctx.out_dir / n).read_bytes()) for n in [*names, "full_calls.jsonl"]}
+    ctx.write("manifest.json", json.dumps({"run": rid, "sha256": manifest}, indent=1))
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(Path(ctx.out_dir).iterdir()):
-            if f.suffix in (".md", ".html", ".json"):
-                z.write(f, f.name)
+        for n in [*names, "manifest.json"]:
+            z.write(ctx.out_dir / n, n)
     ctx.write("avant_outputs.zip", buf.getvalue())
-    ctx.state["outputs"]["files"] = sorted([*files, "trace.json", "avant_outputs.zip"])
-    return {"files": ctx.state["outputs"]["files"]}
+    ctx.state["outputs"]["files"] = [*names, "manifest.json", "avant_outputs.zip"]

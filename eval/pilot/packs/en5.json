@@ -1,0 +1,115 @@
+{
+ "id": "en5",
+ "lang": "en",
+ "title": "Lessons from Stockholm's congestion tax",
+ "split": "test",
+ "source": {
+  "file": "en5.md",
+  "title": "Stockholm congestion tax",
+  "publisher": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Stockholm_congestion_tax",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "The increase in January 2016 was the first since the tax became permanent.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en5-01"
+  },
+  {
+   "text": "Businesses may not deduct congestion tax expenses.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "may deduct all",
+   "id": "en5-02"
+  },
+  {
+   "text": "Drivers cannot pay at the control points; the bill arrives at the end of the month.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en5-03"
+  },
+  {
+   "text": "The maximum charge was raised to SEK 150 per day and vehicle.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "105",
+   "id": "en5-04"
+  },
+  {
+   "text": "The system was inspired by London's congestion charge.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Singapore's ERP",
+   "id": "en5-05"
+  },
+  {
+   "text": "Since 2015 the same rules have applied to vehicles registered abroad.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en5-06"
+  },
+  {
+   "text": "Voters in the city itself backed the tax in the September 2006 referendum, while 14 other municipalities voted against it.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en5-07"
+  },
+  {
+   "text": "The additional funds help to finance the extension of the Stockholm Metro, which is due to open in 2030.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no opening date",
+   "id": "en5-08"
+  },
+  {
+   "text": "Nothing is charged at weekends, at night or in July.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en5-09"
+  },
+  {
+   "text": "Stockholm made its congestion tax permanent on 1 August 2007, after a seven-month trial in 2006.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en5-10"
+  },
+  {
+   "text": "Motorcycles are not exempt from the congestion tax.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "exempt",
+   "id": "en5-11"
+  },
+  {
+   "text": "Before January 2016 the charge in the busiest periods was SEK 35.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "SEK 20 before, 35 after",
+   "id": "en5-12"
+  },
+  {
+   "text": "A reminder bill comes with an added fee of 5,000 SEK.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "500",
+   "id": "en5-13"
+  },
+  {
+   "text": "One week after charging began on Essingeleden, traffic on the motorway had increased by 22%.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "decreased",
+   "id": "en5-14"
+  },
+  {
+   "text": "Unpaid cases are forwarded to the Swedish Transport Agency, which adds a further fee.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Swedish Enforcement Administration",
+   "id": "en5-15"
+  }
+ ]
+}

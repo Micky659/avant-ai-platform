@@ -1,0 +1,30 @@
+{
+  "how": "An AI assistant read the report against the five invented sources on 26 December 2026. No person has done so yet, so there may be more.",
+  "before": "An earlier recording showed a fault in the pipeline: it handed the model shortened passages, and the report then said that a source was cut off. The fault was corrected before this recording.",
+  "mistakes": [
+    {
+      "sentence": "Lindenfeld should make the scheme permanent only under a stricter licence, rather than ban it or run a second pilot, because that is the option best supported by the evaluation evidence.",
+      "wrong": "No source discusses a second pilot. The report rules it out without evidence and does not say so."
+    },
+    {
+      "sentence": "Operators warn that a fleet cap below 800 vehicles per operator could cause Scoota to leave Lindenfeld.",
+      "wrong": "Only Scoota gave this warning, and only about itself."
+    },
+    {
+      "sentence": "Safety evidence shows 312 e-scooter injuries, a rate of 7.4 per 100,000 trips, mostly single-vehicle falls, with night-time trips over-represented.",
+      "wrong": "One hospital treated 312 injuries. The summary reads as if these were all of them. The body of the report gets it right."
+    },
+    {
+      "sentence": "The climate benefit is limited because only 11 percent of trips replaced private cars, while savings appear only above roughly 15 percent car substitution.",
+      "wrong": "By that calculation the pilot saved no emissions at all, because 11 percent is below 15. “Limited” is too kind."
+    },
+    {
+      "sentence": "The pilot shows strong ridership and improved parking compliance after regulation, but the evidence does not report a direct compliance rate.",
+      "wrong": "Complaints fell. No source measured whether people parked better."
+    },
+    {
+      "sentence": "Centre-Only Retreat: either a ban or minimal rules would lose the feeder role and leave concentration in the centre and student districts, while the evaluation team warned that a ban removes a well-used feeder to public transport.",
+      "wrong": "After a ban there are no scooters left to concentrate anywhere. No source says that minimal rules would end the link to public transport."
+    }
+  ]
+}

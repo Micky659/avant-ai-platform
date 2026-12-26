@@ -56,8 +56,8 @@ class CorpusIndex:
         self.bm25 = BM25([f"{c['doc_title']} {c['text']}" for c in chunks])
 
     def search(self, query: str, top_k: int = 6, mode: str = "hybrid", max_per_doc: int = 3,
-               exclude: set[str] | None = None) -> list[dict[str, Any]]:
-        pool = max(top_k * 6, 30)
+               exclude: set[str] | None = None, only: set[str] | None = None) -> list[dict[str, Any]]:
+        pool = len(self.chunks) if only else max(top_k * 6, 30)
         rankings: list[list[int]] = []
         kw: list[int] = []
         vec: list[int] = []
@@ -75,7 +75,7 @@ class CorpusIndex:
         hits, per_doc = [], Counter()
         for idx in order:
             c = self.chunks[int(idx)]
-            if exclude and c["id"] in exclude:
+            if (exclude and c["id"] in exclude) or (only is not None and c["id"] not in only):
                 continue
             if per_doc[c["doc_id"]] >= max_per_doc:
                 continue

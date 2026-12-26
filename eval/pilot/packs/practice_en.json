@@ -1,0 +1,115 @@
+{
+ "id": "practice_en",
+ "lang": "en",
+ "title": "Road pricing in London",
+ "split": "practice",
+ "source": {
+  "file": "practice_en.md",
+  "title": "London congestion charge",
+  "publisher": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/London_congestion_charge",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "As of 2025 the standard charge was £18.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "15 in 2025; 18 from 2026",
+   "id": "practice_en-01"
+  },
+  {
+   "text": "At weekends the charge applied from 7:00 am.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "noon at weekends; 7 am on weekdays",
+   "id": "practice_en-02"
+  },
+  {
+   "text": "The charge was inspired by a scheme in Stockholm.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Singapore",
+   "id": "practice_en-03"
+  },
+  {
+   "text": "The congestion charge began on 17 February 2003.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_en-04"
+  },
+  {
+   "text": "The Western Extension was in operation for about four years.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_en-05"
+  },
+  {
+   "text": "Transport for London is responsible for the charge and employs 300 enforcement officers.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no staff number",
+   "id": "practice_en-06"
+  },
+  {
+   "text": "Electric vehicles have had to pay the charge since January 2026.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_en-07"
+  },
+  {
+   "text": "The penalty for non-payment was between £65 and £159.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "195",
+   "id": "practice_en-08"
+  },
+  {
+   "text": "In August 2023 the Ultra Low Emission Zone was reduced to Inner London.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "expanded to Greater London",
+   "id": "practice_en-09"
+  },
+  {
+   "text": "The daily charge went up to £18 at the start of 2026.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_en-10"
+  },
+  {
+   "text": "The scheme does not run between Christmas Day and New Year's Day.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_en-11"
+  },
+  {
+   "text": "The Ultra Low Emission Zone does not apply at night.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "applies 24/7",
+   "id": "practice_en-12"
+  },
+  {
+   "text": "Enforcement relies mainly on cameras that read number plates.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "practice_en-13"
+  },
+  {
+   "text": "The system has been operated by Capita since 2009.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "IBM",
+   "id": "practice_en-14"
+  },
+  {
+   "text": "Gross revenue reached about £6.2 billion in the first ten years.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "2.6",
+   "id": "practice_en-15"
+  }
+ ]
+}

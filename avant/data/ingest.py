@@ -69,7 +69,7 @@ def parse_file(name: str, data: bytes) -> str:
         if not rows:
             return ""
         header, body = rows[0], rows[1:]
-        lines = ["; ".join(f"{h}: {v}" for h, v in zip(header, r) if v.strip()) for r in body[:5000]]
+        lines = ["; ".join(f"{h}: {v}" for h, v in zip(header, r, strict=False) if v.strip()) for r in body[:5000]]
         return normalise("\n\n".join(lines))
     if ext == ".json":
         try:

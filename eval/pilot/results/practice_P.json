@@ -1,0 +1,468 @@
+{
+ "arm": "P",
+ "split": "practice",
+ "code": "297dd3f1af21d8cd",
+ "date": "2026-12-26",
+ "model": "deepseek-flash",
+ "entailment": null,
+ "items": [
+  {
+   "id": "practice_de-01",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source mentions over 300 zones in eleven countries, but no 2030 target or 100 further zones.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "practice_de-02",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-03",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 11 % here. 27 % stands in another place: “So wurde festgestellt, dass – unter Einbeziehung der Gebiete ohne Grenzwertüberschreitung – im EU-weiten Durchschnitt der Hausbrand 27 % und der…”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-04",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says “not”; the draft does not.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-05",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-06",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-07",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "1 March 2008 applies to six Baden-Württemberg cities, not Frankfurt.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "practice_de-08",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Thüringen here, not Bayern.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-09",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-10",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source names adolescents and young adults, not pensioners, as most affected.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "practice_de-11",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-12",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-13",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says “verschärft”, the draft says “gelockert”.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-14",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 13, not 31.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-15",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-01",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has £15 here. £18 stands in another place: “The standard charge increased to £18 from 2 January 2026, with annual increases in line with public transport fares and removal of some exemptions.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-02",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Weekend charging starts at noon, not 7:00 am.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "practice_en-03",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Singapore here, not Stockholm.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-04",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-05",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-06",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source names TfL as responsible but gives no number of enforcement officers.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "practice_en-07",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-08",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says £195, not £159.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-09",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "August 2023 expansion covered all Greater London, not Inner London.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "practice_en-10",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-11",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-12",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-13",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-14",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names IBM here, not Capita.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-15",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says £2.6 billion, not £6.2 billion.",
+   "support": null,
+   "score": 0.96
+  }
+ ],
+ "packs": [
+  {
+   "id": "practice_de",
+   "seconds": 6.7,
+   "tokens_in": 3311,
+   "tokens_out": 2050,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "practice_en",
+   "seconds": 7.7,
+   "tokens_in": 2743,
+   "tokens_out": 2269,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  }
+ ]
+}

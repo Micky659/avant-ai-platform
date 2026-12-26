@@ -75,37 +75,26 @@ MODULES = {
 
 PROTOCOLS: dict[str, dict[str, Any]] = {
     "independent_chair": {
-        "label": "Independent positions + chair",
-        "description": "Each role assesses every option on its own, without seeing the others. A "
-        "chair then synthesises. The verdict per option is counted in code, so the chair cannot "
-        "manufacture consensus.",
-        "stages": ["Evidence per role", "Independent positions", "Code-computed verdict", "Chair synthesis"],
-        "when": "Fast, unbiased first read of a proposal.",
+        "label": "Separate objections",
+        "description": "Each simulated role reads the approved evidence on its own and writes down where it would push back. "
+        "A last pass merges duplicates and keeps at most eight objections.",
+        "stages": ["Evidence per role", "Separate positions", "List of objections"],
+        "when": "Preparing for a meeting or a consultation.",
         "rounds": 1,
     },
     "structured_debate": {
-        "label": "Structured debate",
-        "description": "After independent positions, each role reads the others' arguments and may "
-        "rebut or revise. Changes of stance are tracked and must be justified.",
-        "stages": ["Independent positions", "Rebuttal round(s)", "Stance-change log", "Chair synthesis"],
-        "when": "Contested proposals where arguments should meet.",
+        "label": "Debate (frozen)",
+        "description": "As above, then each role reads what the others argued and may revise. Not developed further.",
+        "stages": ["Separate positions", "Rebuttal", "List of objections"],
+        "when": "Only for comparison with earlier runs.",
         "rounds": 2,
     },
     "delphi": {
-        "label": "Delphi rounds",
-        "description": "Anonymous iterative rounds: roles see only an aggregated summary of the group "
-        "and revise. Convergence is measured each round; the process stops when stances settle.",
-        "stages": ["Round 1 positions", "Anonymous group summary", "Revision rounds", "Convergence report"],
-        "when": "Reduce anchoring and dominance; estimate where a group would converge.",
+        "label": "Delphi rounds (frozen)",
+        "description": "As above, but the roles see the others' arguments without names. Not developed further.",
+        "stages": ["Separate positions", "Revision rounds", "List of objections"],
+        "when": "Only for comparison with earlier runs.",
         "rounds": 3,
-    },
-    "mamca": {
-        "label": "Multi-actor multi-criteria (MAMCA)",
-        "description": "Each role weights shared criteria (summing to 100) and scores every option 1-5 "
-        "per criterion. Weighted scores per actor are computed in code and compared.",
-        "stages": ["Criteria weights per actor", "Option scores", "Weighted ranking per actor", "Chair synthesis"],
-        "when": "Comparing several alternatives against explicit criteria.",
-        "rounds": 1,
     },
 }
 
@@ -322,28 +311,24 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         ],
     },
     "verify": {
-        "title": "Verify citations",
+        "title": "Check the report",
         "category": "guard",
         "function": "guard.verify",
-        "description": "Checks every sentence: does each cited source exist and support it? Unsupported "
-        "claims are flagged or removed according to the citation policy.",
+        "description": "Compares every sentence with the approved passages. Sentences that a passage contradicts, or that cite "
+        "a passage outside the pack, are taken out.",
         "methods": {
-            "lexical": {"label": "Lexical support", "description": "Content-word overlap between the claim "
-                        "and its cited passages. Free and deterministic."},
-            "lexical_llm": {"label": "Lexical + LLM judge", "description": "Borderline claims go to an "
-                            "LLM judge that sees only the claim and its sources."},
+            "checker": {"label": "Claim checker", "description": "A model reads the report beside the passages; code confirms "
+                        "each quotation and compares numbers and names. One call for every 60 sentences."},
+            "words": {"label": "Word counting", "description": "Counts shared words. Free, and it says nothing about meaning."},
         },
-        "default_method": "lexical",
-        "params": [
-            {"name": "judge_limit", "type": "int", "default": 8, "min": 0, "max": 20,
-             "label": "Max judged claims", "help": "Bounded cost for the LLM judge."},
-        ],
+        "default_method": "checker",
+        "params": [],
     },
     "render": {
         "title": "Render outputs",
         "category": "output",
         "function": "steps.render",
-        "description": "Produces the report (Markdown, HTML), the evidence table, graph and council data, "
+        "description": "Produces the report (Word, PDF, HTML, Markdown), the evidence table, graph and council data, "
         "and a zip with the plan and the full trace.",
         "params": [],
     },
@@ -372,7 +357,7 @@ def estimate_calls(kind: str, plan_like: dict[str, Any]) -> int:
     if kind == "report":
         return 1
     if kind == "verify":
-        return int(params.get("judge_limit", 0)) if plan_like.get("_methods", {}).get(kind) == "lexical_llm" else 0
+        return 1 if plan_like.get("_methods", {}).get(kind) == "checker" else 0
     return 0
 
 

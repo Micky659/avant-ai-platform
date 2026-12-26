@@ -1,7 +1,18 @@
+import httpx
 import pytest
 
-from avant.guard import citations
-from avant.guard.safety import UnsafeURL, check_url, fence, looks_like_injection, redact, screen_goal
+from avant.check.ask import Doubts
+from avant.guard import citations, safety
+from avant.guard.safety import (
+    PinnedTransport,
+    UnsafeURL,
+    check_url,
+    fence,
+    looks_like_injection,
+    redact,
+    screen_goal,
+    use_warnings,
+)
 
 
 @pytest.mark.parametrize("url", [
@@ -41,25 +52,36 @@ EVIDENCE = [
 ]
 
 
-def test_citation_statuses_and_strict_removal():
-    draft = {"executive_summary": "The pilot recorded 4.2 million trips [S1]. Complaints fell by 63 percent after parking zones [S2].",
-             "sections": [{"heading": "x", "paragraphs": [
-                 {"text": "Bananas cure every known disease of the liver [S1]. Ridership doubled in 2031 [S9]. "
-                          "Riders took 4.2 million trips in total during the pilot period, a clear result."}]}]}
-    out = citations.verify(draft, EVIDENCE, policy="strict", min_support=0.18)
-    st = [s["status"] for s in out["summary"]]
-    assert st == ["supported", "supported"]
+DRAFT = {"executive_summary": "The pilot recorded 4.2 million trips [S1]. Complaints fell by 36 percent after parking zones [S2].",
+         "sections": [{"heading": "x", "paragraphs": [
+             {"text": "Bananas cure every known disease of the liver [S1]. Ridership doubled in 2031 [S9]. "
+                      "Riders took 9.9 million trips in total during the pilot period, a clear result."}]}]}
+
+
+def test_without_a_model_only_words_are_counted():
+    out = citations.verify(DRAFT, EVIDENCE)
+    assert out["method"] == "words"
+    # 36 percent is wrong, and word counting cannot see it. That is why it is never called support.
+    assert [s["status"] for s in out["summary"]] == ["shares_words", "shares_words"]
     para = out["sections"][0]["paragraphs"][0]
-    assert [s["status"] for s in para] == ["unsupported", "invalid_ref", "uncited"]
-    assert [s["removed"] for s in para] == [True, True, False]
-    assert out["counts"]["removed"] == 2
+    assert [s["status"] for s in para] == ["few_shared_words", "invalid_ref", "uncited"]
+    assert [s["removed"] for s in para] == [False, True, False]
     assert out["sources_cited"] == ["S1", "S2"]
 
 
-def test_flag_policy_keeps_unsupported():
-    draft = {"executive_summary": "Bananas cure every known disease of the liver [S1].", "sections": [{"heading": "x", "paragraphs": [{"text": "ok"}]}]}
-    out = citations.verify(draft, EVIDENCE, policy="flag")
-    assert out["summary"][0]["status"] == "unsupported" and not out["summary"][0]["removed"]
+def test_with_a_model_a_contradicted_sentence_is_removed():
+    class Stub:
+        def structured(self, task, *_, **kw):
+            assert task == "check_draft"
+            return Doubts.model_validate({"doubtful": [
+                {"id": "c002", "problem": "contradicted", "source": "S2", "quote": "Complaints fell by 63 percent",
+                 "source_value": "63 percent", "draft_value": "36 percent"}]})
+    out = citations.verify(DRAFT, EVIDENCE, gw=Stub())
+    assert [s["status"] for s in out["summary"]] == ["no_problem_found", "source_says_otherwise"]
+    assert out["summary"][1]["removed"]
+    kept = citations.verify(DRAFT, EVIDENCE, policy="flag", gw=Stub())
+    assert not kept["summary"][1]["removed"]
+    assert "36 percent" not in citations.to_markdown("T", out, [], EVIDENCE)
 
 
 def test_markers_after_full_stop_attach_to_their_claim():
@@ -67,7 +89,36 @@ def test_markers_after_full_stop_attach_to_their_claim():
         "Claim one. [S1]", "Claim two [S2]. [S3, S4]", "End."]
 
 
-def test_llm_judge_can_rescue_weak_claims():
-    draft = {"executive_summary": "Parking complaints dropped markedly once zones existed [S2].", "sections": [{"heading": "x", "paragraphs": [{"text": "ok"}]}]}
-    out = citations.verify(draft, EVIDENCE, policy="strict", min_support=0.9, judge=lambda c, s: True, judge_limit=5)
-    assert out["summary"][0]["status"] == "supported" and out["summary"][0]["judge"] == "supported"
+def test_the_connection_goes_to_the_address_that_was_checked(monkeypatch):
+    """Fault 14: a name that points to a public address first and to an internal one later must not get through."""
+    answers = iter(["93.184.216.34", "127.0.0.1"])
+    monkeypatch.setattr(safety.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", (next(answers), 80))])
+    check_url("http://rebind.example/")
+    with httpx.Client(transport=PinnedTransport()) as c, pytest.raises(UnsafeURL):
+        c.get("http://rebind.example/")
+
+
+def test_the_host_name_is_kept_for_the_server_and_its_certificate(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(safety.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 443))])
+
+    def fake(self, request):
+        seen.update(host=request.url.host, header=request.headers["host"], sni=request.extensions["sni_hostname"])
+        return httpx.Response(200)
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", fake)
+    with httpx.Client(transport=PinnedTransport()) as c:
+        c.get("https://example.org/x")
+    assert seen == {"host": "93.184.216.34", "header": "example.org", "sni": "example.org"}
+
+
+@pytest.mark.parametrize("goal,word", [
+    ("Rank the bids for the new tram depot and pick a vendor", "tenders"),
+    ("What does public opinion say about the ban on scooters?", "public"),
+    ("Write as the Chamber of Commerce and reject the plan", "real organisation"),
+])
+def test_unsupported_uses_get_a_warning(goal, word):
+    assert any(word in m for m in use_warnings(goal))
+
+
+def test_ordinary_goals_get_no_warning():
+    assert use_warnings("Which options does the city have for its scooter scheme, and what do they cost?") == []

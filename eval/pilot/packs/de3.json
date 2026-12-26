@@ -1,0 +1,115 @@
+{
+ "id": "de3",
+ "lang": "de",
+ "title": "Balkonkraftwerke in Deutschland",
+ "split": "test",
+ "source": {
+  "file": "de3.md",
+  "title": "Balkonkraftwerk",
+  "publisher": "Wikipedia",
+  "url": "https://de.wikipedia.org/wiki/Balkonkraftwerk",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "Eine Marktstudie der TU München ermittelte 2022 erstmals die Verkaufszahlen in Deutschland.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "HTW Berlin",
+   "id": "de3-01"
+  },
+  {
+   "text": "Die niederländische Installationsnorm von 2007 erlaubte den Anschluss über einen normalen Stecker nicht.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "erlaubte ausdrücklich",
+   "id": "de3-02"
+  },
+  {
+   "text": "Die große Mehrheit der Anlagen war 2021 nicht gemeldet.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de3-03"
+  },
+  {
+   "text": "Wer mehr Solarleistung einkoppeln will, benötigt keine Energiesteckvorrichtung und kein Sicherheitssystem.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "erforderlich",
+   "id": "de3-04"
+  },
+  {
+   "text": "Bis Ende 2021 wurden in Deutschland schätzungsweise 140.000 bis 190.000 Steckersolargeräte verkauft.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de3-05"
+  },
+  {
+   "text": "Die Schweiz vereinfachte 2014 den Anschluss steckbarer Photovoltaikanlagen bis 600 Watt.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de3-06"
+  },
+  {
+   "text": "Das Bayerische Staatsministerium für Wirtschaft stufte steckbare Solargeräte 2013 als zulässig ein.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "unzulässig",
+   "id": "de3-07"
+  },
+  {
+   "text": "Die neue Produktnorm lässt normale Haushaltssteckdosen zu, begrenzt die Wechselrichterleistung aber auf 800 Watt.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de3-08"
+  },
+  {
+   "text": "Die Modulleistung ist nach der Produktnorm auf 690 Wp begrenzt.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "960",
+   "id": "de3-09"
+  },
+  {
+   "text": "Der im Oktober 2024 gegründete Bundesverband Steckersolar hat inzwischen über 2.000 Mitglieder.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "keine Mitgliederzahl",
+   "id": "de3-10"
+  },
+  {
+   "text": "Die AG PVplug erhielt 2018 den mit 50.000 Euro dotierten Georg-Salvamoser-Preis.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "keine Dotierung genannt",
+   "id": "de3-11"
+  },
+  {
+   "text": "Im Jahr 2020 halbierten sich die Verkaufszahlen gegenüber dem Vorjahr.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "verdoppelt",
+   "id": "de3-12"
+  },
+  {
+   "text": "Der Anteil nicht gemeldeter Anlagen lag 2021 bei 77 Prozent.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "86 Prozent; 77 Prozent Schuko",
+   "id": "de3-13"
+  },
+  {
+   "text": "Ungenutzter Strom eines Balkonkraftwerks fließt ohne Vergütung ins öffentliche Netz.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de3-14"
+  },
+  {
+   "text": "Eine Studie des Fraunhofer ISE hielt den Betrieb unter bestimmten technischen Voraussetzungen für unproblematisch.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de3-15"
+  }
+ ]
+}

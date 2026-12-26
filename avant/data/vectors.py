@@ -16,7 +16,7 @@ from .text import content_words
 def _features(text: str) -> Counter:
     toks = content_words(text)
     feats = Counter(toks)
-    feats.update(f"{a}_{b}" for a, b in zip(toks, toks[1:]))
+    feats.update(f"{a}_{b}" for a, b in zip(toks, toks[1:], strict=False))
     return feats
 
 
@@ -141,7 +141,7 @@ class JinaEmbedder:
             for i in idx + [-1]:
                 n = len(chunks[i]["text"].split()) if i >= 0 else 0
                 if window and (i < 0 or words_in + n > 5000):  # stay inside the 8k-token window
-                    for k, v in zip(window, self._post([chunks[k]["text"] for k in window], "retrieval.passage", True)):
+                    for k, v in zip(window, self._post([chunks[k]["text"] for k in window], "retrieval.passage", True), strict=False):
                         out[k] = v
                     window, words_in = [], 0
                 if i >= 0:

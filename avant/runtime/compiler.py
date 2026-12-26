@@ -52,8 +52,6 @@ def step_prompts(step: dict[str, Any], plan: Plan) -> dict[str, dict[str, str]]:
         out["wildcard"] = _prompt("wildcard")
     elif kind == "report":
         out["report"] = _prompt("report", audience=plan.audience)
-    elif kind == "verify" and step.get("method") == "lexical_llm":
-        out["judge"] = _prompt("judge")
     return out
 
 
@@ -90,6 +88,7 @@ def compile_plan(plan: Plan, creds_label: str) -> dict[str, Any]:
         "council": council,
         "guardrails": plan.guardrails.model_dump(),
         "budget": {"max_llm_calls": plan.guardrails.max_llm_calls, "max_minutes": plan.guardrails.max_minutes,
+                   "max_tokens": plan.guardrails.max_tokens,
                    "estimated_calls": plan.estimates.llm_calls},
         "model": creds_label,
         "steps": steps,

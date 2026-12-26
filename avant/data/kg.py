@@ -34,7 +34,7 @@ def _candidates(text: str) -> list[str]:
         found.append(phrase)
     # noun-like phrases: adjacent content words in the original text (no bridging over stopwords)
     toks = re.findall(r"[A-Za-z][A-Za-z\-]+", text.lower())
-    for a, b in zip(toks, toks[1:]):
+    for a, b in zip(toks, toks[1:], strict=False):
         if _termish(a, 4) and _termish(b, 4) and not b.endswith("ing"):
             found.append(f"{a} {b}")
     found.extend(w for w in content_words(text) if _termish(w, 6))
@@ -46,8 +46,7 @@ _VERBISH = {"reduce", "reduces", "increase", "increases", "include", "includes",
             "likely", "unlikely", "based", "using", "making", "become", "becomes", "remain", "remains", "number",
             "percent", "per", "least", "most", "more", "less", "other", "others", "first", "second", "third", "often",
             "already", "really", "given", "found", "shows", "show", "argue", "argues", "calls", "asked", "reports",
-            "report", "reported", "estimate", "estimates", "suggest", "suggests", "require", "requires", "require",
-            "across", "towards", "toward", "whether", "because", "although", "though", "therefore", "thus", "while"}
+            "report", "reported", "estimate", "estimates", "suggest", "suggests", "require", "requires", "across", "towards", "toward", "whether", "because", "although", "though", "therefore", "thus", "while"}
 
 
 def _termish(w: str, min_len: int) -> bool:
@@ -120,7 +119,7 @@ def build_graph(chunks: list[dict[str, Any]], max_terms: int = 80, min_cooc: int
     df = Counter(t for s in per_chunk for t in s)
     pairs: Counter = Counter()
     evidence: dict[tuple[str, str], list[str]] = defaultdict(list)
-    for c, terms in zip(chunks, per_chunk):
+    for c, terms in zip(chunks, per_chunk, strict=False):
         for a, b in combinations(sorted(terms), 2):
             if a in b or b in a:
                 continue

@@ -4,9 +4,8 @@ critic reviews it. The human then edits and approves."""
 
 from __future__ import annotations
 
-import re
-
 import json
+import re
 from typing import Any
 
 from ..catalog import MODULES, PROTOCOLS, ROLE_LIBRARY, STEP_KINDS, param_defaults
@@ -18,8 +17,8 @@ from .prompts import TEMPLATES
 RATIONALE = {
     "ingest": "Brings your uploads and the pages behind your links into one document set, so every later step "
               "works from the same material.",
-    "clean": "Duplicate articles would make a claim look better supported than it is, and injected instructions "
-             "in web pages could hijack agents; both are removed before anything is indexed.",
+    "clean": "Duplicate articles would make a claim look better supported than it is. Lines that look like "
+             "instructions to a model are taken out where the filter recognises them.",
     "index": "Keyword and vector indexes fail differently (exact names versus paraphrases), so both are built and "
              "fused at query time.",
     "queries": "Research questions are rarely good search queries; an agent expands each one, including a query "
@@ -30,18 +29,17 @@ RATIONALE = {
                   "concepts that connect themes; all computed in code, reproducibly.",
     "themes": "Graph clusters are lists of words; an agent names and explains them from the passages behind "
               "their edges.",
-    "council_positions": "Each role researches separately with its own tools before taking a position, which "
-                         "keeps perspectives distinct instead of converging on the first answer.",
-    "council_rounds": "Members meet each other's arguments; every change of stance is logged with its reason.",
-    "council_synthesis": "Counts and agreement are computed in code so the chair cannot overstate consensus; the "
-                         "chair explains them and must list dissent.",
+    "council_positions": "Each simulated critic reads the approved passages on its own before writing. Nobody is consulted.",
+    "council_rounds": "The critics read each other's arguments and may change what they wrote. Every change is logged.",
+    "council_synthesis": "At most eight objections, so that you can prepare answers. No votes and no agreement figures, "
+                         "because counting invented opinions says nothing.",
     "scenarios": "Drivers come from the themes; the two most important and uncertain become the axes, chosen in "
                  "code, and a wildcard bridges the two themes the graph keeps furthest apart.",
-    "report": "One writer composes the deliverable from the evidence pack and earlier results, citing every "
-              "factual sentence.",
-    "verify": "Every sentence is checked against the sources it cites before anyone reads it. You approve the "
-              "checked report before it is released.",
-    "render": "Produces readable and machine-readable outputs, plus the full plan and trace for reproducibility.",
+    "report": "One writer composes the draft from the approved evidence and is told to cite a passage for every fact. "
+              "The next step checks whether it did.",
+    "verify": "Software compares every sentence with the sources. You decide what happens with each conflict, and a "
+              "named person releases the report.",
+    "render": "Writes the report as Word, PDF, HTML and Markdown, with the plan and the full log beside it.",
 }
 
 CHUNK_WHY = {
@@ -72,9 +70,13 @@ def make_step(kind: str, plan: Plan) -> Step:
         if kind == "council_positions":
             rationale = plan.council.why + " " + rationale
     gate = kind in ("retrieve", "verify")
+    params = param_defaults(kind)
+    year = re.search(r"\b(20[3-9]\d)\b", plan.objective) if kind == "scenarios" else None
+    if year:  # a year named in the goal wins over the default
+        params["horizon"] = int(year.group(1))
     return Step(
         id=kind, kind=kind, title=spec["title"], description=spec["description"], rationale=rationale.strip(),
-        method=method, params=param_defaults(kind), tools=list(spec.get("tools", [])), agent=spec.get("agent"),
+        method=method, params=params, tools=list(spec.get("tools", [])), agent=spec.get("agent"),
         model_class="deep" if kind in ("report", "council_synthesis") else "balanced", gate=gate,
     )
 
@@ -112,7 +114,7 @@ def _draft_prompt(goal: str, sources: list[dict[str, Any]], limits: Limits, prev
         "Decide: 2-5 research questions answerable from the documents; whether a knowledge graph, a council and "
         "scenarios are needed (use a module only when it serves the goal, and say why); the chunking and retrieval "
         "methods with reasons. If you use a council: the motion, 2-5 concrete options to assess, the protocol, "
-        "3-5 distinct roles with conflicting interests, and criteria if the protocol is mamca.",
+        "3-5 distinct roles with conflicting interests.",
     ]
     if previous is not None:
         prev = {
@@ -125,7 +127,7 @@ def _draft_prompt(goal: str, sources: list[dict[str, Any]], limits: Limits, prev
     return "\n\n".join(parts)
 
 
-def expand(draft: PlanDraft, goal: str, creds_embed: str, guardrails: Guardrails | None = None) -> Plan:
+def expand(draft: PlanDraft, goal: str, creds_embed: str, previous: Plan | None = None) -> Plan:
     chunking = draft.chunking if draft.chunking in STEP_KINDS["chunk"]["methods"] else "sentence"
     retrieval = draft.retrieval if draft.retrieval in STEP_KINDS["retrieve"]["methods"] else "hybrid"
     kg_method = draft.kg_method if draft.kg_method in STEP_KINDS["kg_build"]["methods"] else "cooccurrence"
@@ -146,9 +148,11 @@ def expand(draft: PlanDraft, goal: str, creds_embed: str, guardrails: Guardrails
         "embedding": Decision(choice=embedding, why=embed_why,
                               alternatives=[m for m in STEP_KINDS["index"]["methods"] if m != embedding]),
     }
-    modules = {"evidence": True, "knowledge_graph": draft.use_knowledge_graph or draft.use_scenarios,
-               "council": draft.use_council, "scenarios": draft.use_scenarios}
-    reasons = {"evidence": "Every result must cite the passages it rests on.",
+    # Frozen parts: the planner may say that they would fit, but only a person switches them on.
+    modules = {"evidence": True, "knowledge_graph": False, "council": False, "scenarios": False}
+    if previous:
+        modules = {**modules, **{k: bool(v) for k, v in previous.modules.items() if k in modules}, "evidence": True}
+    reasons = {"evidence": "Every sentence must cite the passage it rests on.",
                "knowledge_graph": draft.knowledge_graph_reason or ("Scenarios need graph themes." if draft.use_scenarios else ""),
                "council": draft.council_reason, "scenarios": draft.scenarios_reason}
     if modules["knowledge_graph"]:
@@ -156,22 +160,19 @@ def expand(draft: PlanDraft, goal: str, creds_embed: str, guardrails: Guardrails
             choice=kg_method, why=draft.knowledge_graph_reason or STEP_KINDS["kg_build"]["methods"][kg_method]["description"],
             alternatives=[m for m in STEP_KINDS["kg_build"]["methods"] if m != kg_method])
     council = CouncilPlan()
-    if draft.use_council:
+    if draft.council_roles or draft.use_council:
         protocol = draft.council_protocol if draft.council_protocol in PROTOCOLS else "independent_chair"
         council = CouncilPlan(
-            enabled=True, why=draft.council_reason, motion=draft.council_motion or goal[:200],
+            enabled=modules["council"], why=draft.council_reason, motion=draft.council_motion or goal[:200],
             options=draft.council_options, criteria=draft.council_criteria, protocol=protocol,
             rounds=PROTOCOLS[protocol]["rounds"],
             roles=[CouncilRole(id=f"role{i + 1}", name=r.name, perspective=r.perspective, interests=r.interests)
                    for i, r in enumerate(draft.council_roles)],
         )
-        decisions["council_protocol"] = Decision(
-            choice=protocol, why=draft.council_protocol_reason or PROTOCOLS[protocol]["when"],
-            alternatives=[p for p in PROTOCOLS if p != protocol])
     plan = Plan(title=draft.title, objective=goal, interpretation=draft.interpretation, audience=draft.audience,
-                deliverables=draft.deliverables or ["Evidence-grounded report"], questions=draft.questions,
+                deliverables=draft.deliverables or ["Report with citations"], questions=draft.questions,
                 modules=modules, module_reasons=reasons, decisions=decisions, council=council,
-                guardrails=guardrails or Guardrails())
+                guardrails=previous.guardrails if previous else Guardrails())
     kinds = ["ingest", "clean", "chunk", "index", "queries", "retrieve"]
     if modules["knowledge_graph"]:
         kinds += ["kg_build", "kg_analyze", "themes"]
@@ -184,10 +185,6 @@ def expand(draft: PlanDraft, goal: str, creds_embed: str, guardrails: Guardrails
         kinds += ["scenarios"]
     kinds += ["report", "verify", "render"]
     plan.steps = [make_step(k, plan) for k in kinds]
-    year = re.search(r"\b(20[3-9]\d)\b", goal)
-    for s in plan.steps:  # a horizon named in the goal wins over the default
-        if s.kind == "scenarios" and year:
-            s.params["horizon"] = int(year.group(1))
     for i, s in enumerate(plan.steps[1:], start=1):
         s.depends_on = [plan.steps[i - 1].id]
     return plan

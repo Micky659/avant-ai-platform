@@ -11,3 +11,9 @@ Markdown==3.11.4
 numpy==2.5.5
 scipy==1.18.1
 networkx==3.7
+openpyxl==3.1.5
+pypdfium2==5.15.2
+lxml==6.2.1
+nh3==0.3.8
+pillow==13.0.0
+reportlab==5.2.0

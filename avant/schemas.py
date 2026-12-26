@@ -30,7 +30,7 @@ class CouncilRole(BaseModel):
 
 
 class CouncilPlan(BaseModel):
-    enabled: bool = False
+    enabled: bool = False                # kept in step with modules["council"] by the policy
     why: str = ""
     motion: str = ""
     options: list[str] = Field(default_factory=list)
@@ -38,16 +38,18 @@ class CouncilPlan(BaseModel):
     protocol: str = "independent_chair"
     rounds: int = 1
     roles: list[CouncilRole] = Field(default_factory=list)
-    chair_brief: str = "Summarise agreement and dissent faithfully; never invent consensus."
+    chair_brief: str = "Collect the strongest objections. Do not weigh, count or total anything."
 
 
 class Guardrails(BaseModel):
     citation_policy: Literal["strict", "flag", "off"] = "strict"
-    min_support: float = 0.18
+    min_shared: float = 0.18            # only used without a model: share of words found in the cited passage
     injection_shield: bool = True
     max_llm_calls: int = 80
-    max_minutes: int = 20
+    max_minutes: int = 20               # waiting for a person does not count
+    max_tokens: int = 300_000
     tool_whitelist_enforced: bool = True
+    evidence_gate: bool = True
     release_gate: bool = True
 
 
@@ -178,20 +180,25 @@ class OptionAssessment(BaseModel):
     stance: Stance
     rationale: str
     conditions: list[str] = Field(default_factory=list)
-    scores: dict[str, int] = Field(default_factory=dict)
 
 
 class RolePosition(BaseModel):
     summary: str
     assessments: list[OptionAssessment]
-    criteria_weights: dict[str, int] = Field(default_factory=dict)
 
 
-class ChairSynthesis(BaseModel):
-    summary: str
-    agreements: list[str] = Field(default_factory=list)
-    disagreements: list[str] = Field(default_factory=list)
-    recommendations: list[str] = Field(default_factory=list)
+class Objection(BaseModel):
+    """Something a real person might say. It is a question to prepare for, never a finding."""
+
+    option: str
+    objection: str = Field(description="One sentence, as a critic would put it")
+    raised_by: str = Field(description="The simulated role it came from")
+    sources: list[str] = Field(default_factory=list, description="Passage ids such as S3, if any passage touches on it")
+    answer_with: str = Field("", description="What evidence would answer it")
+
+
+class Objections(BaseModel):
+    objections: list[Objection] = Field(max_length=12)
 
 
 class ToolCall(BaseModel):
@@ -240,8 +247,3 @@ class Scenario(BaseModel):
 
 class ScenarioSet(BaseModel):
     scenarios: list[Scenario] = Field(min_length=1, max_length=5)
-
-
-class Verdict(BaseModel):
-    supported: bool
-    reason: str = ""

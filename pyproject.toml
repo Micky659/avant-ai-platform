@@ -1,7 +1,7 @@
 [project]
 name = "avant-ai-platform"
-version = "1.0.0"
-description = "Plan, approve and run grounded agent pipelines: planner agent, editable plans, stakeholder councils, knowledge graphs, citations and human gates."
+version = "2.0.0"
+description = "Checks every sentence of a report against its sources, lets a named person release it, and gives the reader a random draw to test it."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Akshat Kothari" }]
@@ -20,10 +20,20 @@ dependencies = [
   "numpy>=1.26",
   "scipy>=1.11",
   "networkx>=3.2",
+  "openpyxl>=3.1",
+  "pypdfium2>=5",
+  "lxml>=5",
+  "nh3>=0.2.18",
+  "pillow>=10",
+  "reportlab>=4",
 ]
+
+[project.scripts]
+avant = "avant.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
+eval = ["calibragate>=0.5"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -35,3 +45,12 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File"]
+
+[tool.setuptools.packages.find]
+include = ["avant*"]
+
+[tool.setuptools.package-data]
+avant = ["fonts/*", "record/*.json"]

@@ -1,0 +1,115 @@
+{
+ "id": "de4",
+ "lang": "de",
+ "title": "Carsharing: Nutzung und Umweltwirkung",
+ "split": "test",
+ "source": {
+  "file": "de4.md",
+  "title": "Carsharing",
+  "publisher": "Wikipedia",
+  "url": "https://de.wikipedia.org/wiki/Carsharing",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "Das Projekt Witkar mit kleinen Elektrofahrzeugen stammte aus Kopenhagen.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Amsterdam",
+   "id": "de4-01"
+  },
+  {
+   "text": "Der CO2-Ausstoß pro Kilometer liegt bei Carsharing-Fahrzeugen 16 Prozent über dem von Privatfahrzeugen.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "unterhalb",
+   "id": "de4-02"
+  },
+  {
+   "text": "Öko-Institut und ISOE fanden dagegen keinen positiven Einfluss des stationsunabhängigen Carsharings auf die Umwelt.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de4-03"
+  },
+  {
+   "text": "Citeecar musste nach eigenen Angaben keinen Insolvenzantrag stellen.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "musste stellen",
+   "id": "de4-04"
+  },
+  {
+   "text": "Anfang 2024 waren in Deutschland rund 5,5 Millionen Menschen bei einem Carsharing-Anbieter angemeldet.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de4-05"
+  },
+  {
+   "text": "1988 wurde StattAuto Berlin mit 500 Mitgliedern als älteste Carsharing-Organisation Deutschlands gegründet.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "keine Mitgliederzahl",
+   "id": "de4-06"
+  },
+  {
+   "text": "Kunden können ein Fahrzeug üblicherweise höchstens 15 Minuten reservieren, danach werden zwei Euro fällig.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "keine Gebühr genannt",
+   "id": "de4-07"
+  },
+  {
+   "text": "Für einen eigenen Wagen kam die Stiftung Warentest auf Kosten von 260 Euro pro Monat.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "206",
+   "id": "de4-08"
+  },
+  {
+   "text": "In 1.385 Orten sind ausschließlich stationsbasierte Anbieter aktiv.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de4-09"
+  },
+  {
+   "text": "Im Jahr 2025 waren 279 Carsharing-Anbieter in Deutschland aktiv.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "297",
+   "id": "de4-10"
+  },
+  {
+   "text": "Nach Angaben des Bundesverbands ersetzt ein Carsharing-Fahrzeug im Schnitt vier bis acht Pkw.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de4-11"
+  },
+  {
+   "text": "Auf das stationsbasierte Carsharing entfallen mehr angemeldete Nutzer als auf das stationsunabhängige.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "1 gegen 4,5 Millionen",
+   "id": "de4-12"
+  },
+  {
+   "text": "Nach einer Modellrechnung der Stiftung Warentest ist Carsharing bei 5.000 Kilometern im Jahr günstiger als ein eigener Wagen.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de4-13"
+  },
+  {
+   "text": "Die erste dokumentierte Carsharing-Organisation entstand 1948 in Bern.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Zürich",
+   "id": "de4-14"
+  },
+  {
+   "text": "Die ersten größeren Projekte gab es Anfang der 1970er Jahre.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "de4-15"
+  }
+ ]
+}

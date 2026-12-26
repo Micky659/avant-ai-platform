@@ -1,0 +1,53 @@
+<article class="reading wide">
+  <h1>How often Avant is wrong</h1>
+  <p class="lead">Results belong to one version: Avant {{check_version}}, checker {{checker}}, {{check_model}}, recorded on {{check_date}}. A new model or a changed prompt starts again from “not measured”.</p>
+
+  <h2 id="planted">Planted errors</h2>
+  <p>Ten public texts, five English and five German or mixed. We wrote {{planted}} sentences with an error in them, 50 of each kind, and {{honest}} honest ones. The checker saw them as one draft.</p>
+  <div class="scroll-x" tabindex="0" role="region" aria-label="Results by kind of error"><table>
+    <thead><tr><th scope="col">Kind of error</th><th scope="col">Found</th><th scope="col">Missed</th></tr></thead>
+    <tbody>{{rows}}</tbody>
+    <tfoot><tr><th scope="row">All</th><td>{{caught}} of {{planted}}</td><td>{{missed_n}}</td></tr></tfoot>
+  </table></div>
+  <ul class="facts">
+    <li><b>{{false}} of the {{honest}} honest sentences</b> was flagged.</li>
+    <li><b>{{strong}} flags on the strong list</b> (“source says otherwise”) were fair.</li>
+    <li><b>{{en}} in English, {{de}} in German.</b></li>
+    <li><b>{{hidden_misses}} of the misses</b> ended in the pile “no problem found”. That is the pile nobody looks at again.</li>
+  </ul>
+  <h3>All {{missed_n}} misses</h3>
+  <div class="scroll-x" tabindex="0" role="region" aria-label="Missed errors"><table class="misses">
+    <thead><tr><th scope="col">Sentence</th><th scope="col">What is wrong</th><th scope="col">Avant said</th></tr></thead>
+    <tbody>{{missed}}</tbody>
+  </table></div>
+
+  <h2 id="read">What it let pass in a longer report</h2>
+  <p>A model wrote a report of 57 sentences from five invented sources, and an AI assistant then read it against them. The check had passed three sentences that are wrong:</p>
+  <ul>
+    <li><b>One became all.</b> A single operator gave a warning. The report says “operators warn”.</li>
+    <li><b>A part became the whole.</b> One hospital treated 312 injuries. The report says there were 312.</li>
+    <li><b>The figures are right, the word is not.</b> By the report’s own figures there was no climate benefit. It calls the benefit “limited”.</li>
+  </ul>
+  <p>The check compares figures, names and wording. It is weaker where a sentence quietly widens what a source said. <a href="/app#/lab/run/recorded">Read the report and all its mistakes</a></p>
+
+  <h2 id="limits">What this does not show</h2>
+  <p>Seven in ten sentences in this set are wrong. In a real draft perhaps one in ten is. The set shows which kinds of error the checker can see. It says little about how many flags are fair in daily use, and it was written by the same person who wrote the checker.</p>
+  <p>Three marks are therefore still open, and until they are met every red flag carries the word “beta”:</p>
+  <ul>
+    <li>“Source says otherwise” is fair in at least 122 of 150 flags, judged by two people on ten real reports.</li>
+    <li>Every second “worth a look” is worth the interruption.</li>
+    <li>At most 4 of 100 random sentences from “no problem found” are really bad.</li>
+  </ul>
+  <p>We wrote the marks down before the first run: <a href="{{repo}}/blob/master/eval/MARKS.md">MARKS.md</a>.</p>
+
+  <h2 id="pilot">Why the simplest checker runs</h2>
+  <p>We built three and compared them on 90 planted errors and 60 honest sentences. The plan was committed before the test. The plain prompt won, so that is what runs. Code around it confirms quotations and compares figures, and it can overrule the model.</p>
+  <div class="scroll-x" tabindex="0" role="region" aria-label="Three checkers"><table>
+    <thead><tr><th scope="col">Checker</th><th scope="col">Errors found</th><th scope="col">False alarms</th></tr></thead>
+    <tbody>{{pilot}}</tbody>
+  </table></div>
+
+  <h2 id="again">Run it again</h2>
+  <p>The answers of the model are recorded in the repository, so this is free and needs no key. The same command runs on every change to the code.</p>
+  <pre tabindex="0"><code>python eval/planted/run.py</code></pre>
+</article>

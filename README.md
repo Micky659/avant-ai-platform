@@ -1,108 +1,116 @@
 # Avant AI Platform
 
-**Agent pipelines you plan, approve and audit.** You describe a research or decision goal and add files or links. A planner agent designs the pipeline: which retrieval and chunking methods to use, whether to build a knowledge graph, whether to convene a stakeholder council (and under which protocol), and which tools each agent may call. You edit and approve every part. The orchestrator then compiles the plan into prewritten functions and templated prompts and runs it with citations, guardrails and human gates.
+**Check a report against its sources, sentence by sentence. Release it under a name. Let the reader test it.**
 
-It runs with no key at all (simulation mode), with a hosted demo key for one trial run, or with your own Anthropic or OpenAI-compatible key.
+Research firms, consultancies and public bodies send reports in which a sentence says something its source does not. Avant finds those sentences before the report goes out. It then gives the person who receives the report a way to test it, with sentences that chance picks and not the author.
 
-Try it here: https://avant-ai-platform.onrender.com/ (It might take one minute to spin up the site)
+[Open the site](https://avant-ai-platform.onrender.com/) (it sleeps when nobody uses it, so the first visit can take a minute) · [How often it is wrong](https://avant-ai-platform.onrender.com/accuracy) · [The reader page](web/reader)
 
----
+![A sentence of a report beside the passage it rests on](docs/img/check.png)
 
-## Highlights
+## What it does
 
-- **Planner → critic → policy engine.** The planner proposes. A critic agent reviews. A deterministic policy engine repairs and validates on every save: steps from the catalogue only, tools on the whitelist, parameters clamped, dependencies valid, at least one human gate.
-- **Interactive plan studio.** A pipeline graph laid out in phase lanes. Each step has an inspector with its description, the planner's reasoning, method cards, parameter sliders, tool permissions, model effort and a gate toggle. Tabs cover questions, modules, the council, guardrails, the critic and the JSON. You can also say "Revise with AI" in plain language.
-- **Compiled, inspectable run spec.** Every step is bound to a function and every agent prompt is rendered from a template. A locked guardrail block is appended to each prompt. Agent instructions can be edited; role prompts and guardrails cannot.
-- **Methods the planner chooses from:**
-  - Chunking: fixed, sentence-aware, semantic, or late chunking (true Jina v3 late chunking with a Jina key, local contextual pooling otherwise).
-  - Retrieval: BM25 + dense vectors fused with Reciprocal Rank Fusion, with a per-document diversity cap.
-  - Knowledge graph: PMI co-occurrence, disparity-filter backbone, Louvain themes, PageRank, bridges and structural holes, plus optional LLM relation extraction.
-  - Scenarios: a 2×2 driver matrix and a wildcard drawn from a structural hole.
-- **Stakeholder council** with four protocols: independent positions + chair, structured debate, Delphi, and MAMCA (multi-actor multi-criteria analysis).
-  - Each role researches with its own permitted tools in a bounded tool loop.
-  - Verdicts, agreement, convergence, stance changes and MAMCA weighted scores are **computed in code**, so the chair narrates and cannot invent consensus.
-- **Guardrails:**
-  - Goal screening.
-  - Prompt-injection quarantine; source text is always fenced as data.
-  - SSRF-safe fetching: every redirect hop is checked and private addresses are blocked.
-  - Per-step tool whitelist.
-  - Call, time and token budgets.
-  - A sentence-level citation verifier: supported / weak / unsupported / invalid reference / uncited, with optional LLM-judge escalation and strict removal.
-  - Two human gates: evidence review (exclude passages before agents see them) and a release gate.
-- **Full trace.** Every model call (prompt, response, tokens, latency), every guardrail intervention and every gate decision. Downloads: report (Markdown and HTML), evidence, graph, council, scenarios, spec, trace, and a single zip.
+1. **Check.** Drop in a finished report (Word, PDF, Markdown) and its sources. Every sentence is compared with the passages it rests on. You see both side by side and decide: correct it, reword it, or keep it with a reason. Your Word file comes back with comments and tracked changes.
+2. **Release.** A named person reads the open points and seals the report. The seal is a SHA-256 over the final file, the list of all its claims and the hashes of the sources. No script or assistant can press that button.
+3. **Test.** The reader opens [one offline HTML file](web/reader). It confirms that the file is the sealed one, cuts the report into sentences itself, and draws ten of them with a random number that did not exist when the author sealed. The reader compares each with its source and gets a sentence that says what the result proves.
 
-## How it works
+![The reader compares a drawn sentence with its source](docs/img/reader.png)
+
+Nothing here says "verified". If software found nothing, the label is "No problem found (by software only)".
+
+## How often it is wrong
+
+| Test | Result |
+| --- | --- |
+| 300 planted errors in ten public texts, English and German | 291 found |
+| 120 honest sentences in the same texts | 0 flagged |
+| One prompt over the whole draft, against sentence-by-sentence checking (90 errors, 60 honest) | 88 found and 0 false flags, against 78 and 8 |
+| Flags on real reports, judged by two people | **Not done yet.** Red flags therefore carry the word "beta" |
+
+Measured with deepseek-flash. The marks were [written down first](eval/MARKS.md), and the recorded answers are in the repository, so `python eval/planted/run.py` repeats the first two rows for free. Seven in ten sentences of that set are wrong, which is far more than in a real draft, so it says little about how many flags are fair in daily use. More in [eval/](eval).
+
+## What else is inside
+
+| Tool | What comes out |
+| --- | --- |
+| **Options** | Options against criteria, entered by each party with its own weights and reasons. Shows what would change each one's mind. Parties are never averaged |
+| **Votes** | Fix the rule first, then send each member a personal link. The result is names and counts |
+| **Sealed envelopes** | Write down the objections you expect and seal them. Compare them later with the real ones |
+| **Published positions** | What an organisation has really published on a question, word for word and linked. Where nothing is found, it says so |
+| **Challenge rounds** | People challenge single sentences of a sealed report. Every challenge gets an answer with a name before the round closes |
+| **Practice file** | Train the one question a reader has to answer: does this passage back this sentence? |
+| **Research pipelines** (experiment) | A planner proposes steps, methods and tools for a question. You edit and approve the plan, then agents retrieve, map themes, draft and check. A person approves the passages and the report. One [recorded run](https://avant-ai-platform.onrender.com/app#/lab/run/recorded) with a real model is published with its mistakes |
+
+Simulated critics are off by default, are marked as simulated, and never appear in a delivered report. They are not evidence of what anyone thinks.
+
+## Start it
+
+```bash
+git clone https://github.com/Micky659/avant-ai-platform.git
+cd avant-ai-platform
+python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -e .
+avant serve
+```
+
+Open http://127.0.0.1:8000 and choose the sample. It needs no key, because its result was recorded with a real model. For your own reports, add a key in Settings: Anthropic, OpenAI, or any address that speaks the OpenAI format, including a model on your own computer. The key stays in the browser tab and is never written to disk.
+
+From the command line:
+
+```bash
+avant check report.docx --sources sources/*.pdf --word checked.docx
+avant hint report.docx --sources sources/*.pdf          # numbers and names only, no key
+avant draw verify claim-record.json result.json         # recompute what a reader sent back
+```
+
+With Docker: `docker build -t avant . && docker run -p 8000:8000 --env-file .env -v avant-data:/data avant`
+
+Settings are listed in [.env.example](.env.example). On a public site, set `AVANT_UPLOADS=sample`, so that nobody uploads a confidential draft. For an always-on server with HTTPS, see [deploy/vm](deploy/vm).
+
+## How it is built
 
 ```mermaid
 flowchart LR
-  A[Goal + files / links] --> B[Planner agent]
-  B --> C[Policy engine]
-  C --> D[Critic agent]
-  D --> E{Plan studio<br/>edit · revise · approve}
-  E -->|approve| F[Orchestrator<br/>compile to functions + templates]
-  F --> G[Ingest · clean · chunk · index]
-  G --> H[Retrieve evidence pack S1…Sn]
-  H --> I{{Human gate:<br/>review evidence}}
-  I --> J[Knowledge graph · themes]
-  I --> K[Council: roles with tools → verdicts in code → chair]
-  J --> L[Scenarios]
-  J & K & L --> M[Report writer]
-  M --> N[Citation verifier]
-  N --> O{{Human gate:<br/>release}}
-  O --> P[Report · graph · council · trace · downloads]
+  R[Report] --> S[Split into sentences<br/>with place and page]
+  Q[Sources] --> P[Passages]
+  S & P --> M[One model call<br/>over the whole draft]
+  M --> C{Code checks the answer:<br/>quotation really there?<br/>numbers, names, negation, direction}
+  C --> D[A person decides<br/>on each sentence]
+  D --> N[Name and seal]
+  N --> Z[Report, claim record, sources]
+  Z --> O[Reader page, offline:<br/>random draw]
+  O --> B[Result file,<br/>recomputed by the author]
 ```
 
-| Layer | What it does |
-|---|---|
-| `avant/agents` | Planner, critic and all prompt templates (role, editable instructions, guardrail block) |
-| `avant/guard` | Policy engine, safety (injection, SSRF, redaction), citation verifier |
-| `avant/data` | Parsing, scraping, chunking, embeddings, BM25/RRF index, knowledge graph |
-| `avant/llm` | Provider-neutral gateway: Anthropic SDK, OpenAI-compatible APIs, simulation; JSON validation with retries; budgets; call log |
-| `avant/runtime` | Compiler (plan → spec), step functions, council protocols, run engine with gates |
-| `web/` | No-build ES-module frontend (Cytoscape for graphs) |
+| Folder | What is in it |
+| --- | --- |
+| `avant/check` | Splitting, finding passages, the one prompt, the comparison code, Word comments and tracked changes |
+| `avant/record` | Claim record ([format](docs/claim-record.md)), seal, draw, limits, change sheet |
+| `avant/decide` | Options, votes, envelopes, positions, challenge rounds |
+| `avant/agents`, `runtime`, `data`, `guard` | The research pipelines: planner, policy rules, steps, retrieval, graph, limits |
+| `web` | The site, without a build step |
+| `web/reader` | The reader page and its sources. The same code in Python and JavaScript, tested against each other |
+| `eval` | Every test of accuracy, with recorded answers |
 
-## Quick start
+Python with FastAPI and SQLite, plain JavaScript modules, no framework and no tracker.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn avant.app:app --port 8000
+pip install -e ".[dev,eval]"
+ruff check avant tests scripts eval && pytest -q
+python eval/planted/run.py           # the marks, from recorded answers
+python scripts/build_reader.py       # after a change to web/reader/src
 ```
 
-Open http://localhost:8000, pick an example and click **Load sample set** (five short synthetic documents about a fictional city). Then click **Create plan**. Everything works in simulation mode. For real model output, open the mode button in the top bar and add a key.
+## Limits you should know
 
-With Docker:
+- A check compares a sentence with the documents you supply. A source can itself be wrong, out of date or badly chosen.
+- A clean draw is a floor, not a guarantee. A long report in which one sentence in ten is unbacked still passes a draw of ten in 48 of 100 cases. The reader page says so.
+- Names on a release are typed, not verified.
+- Text you check goes to the model provider you choose. For confidential drafts, run Avant yourself with a local model.
+- The injection filter flags some common phrases and will miss others. Documents reach the model as data, and a model's answer only counts if code finds the quotation in the source.
+- Once a report is disputed, its records can be demanded. The release screen says that before anybody seals.
+- It is made for reports. Do not use it to award tenders, score applications or judge people. See the [terms](docs/terms.md).
 
-```bash
-docker build -t avant-ai-platform .
-docker run -p 8000:8000 --env-file .env -v avant-data:/data avant-ai-platform
-```
+## Licence
 
-## Model keys
-
-| Mode | How |
-|---|---|
-| Simulation | Default. A deterministic, extractive stand-in answers every agent from your own sources. Free, and labelled as simulated. |
-| Your key | Anthropic (official SDK; effort levels per step; server-side refusal fallback on current models), OpenAI, OpenRouter, Groq, Together, or any OpenAI-compatible URL. Optional embedding key for OpenAI or Jina. |
-| Demo key | Set `DEMO_LLM_*` in `.env`. Each visitor gets a few plans and one run per day, with a global daily cap. |
-
-Keys stay in the browser tab's `sessionStorage` and travel in request headers. The server keeps them in memory for the duration of a job and never writes them to the database, traces or logs.
-
-## Tests
-
-```bash
-pip install pytest && pytest -q
-```
-
-46 tests cover the policy engine, the SSRF and injection guards, redaction, the citation verifier, every chunking and retrieval mode, the knowledge graph, the plan → edit → revise → approve flow, and full runs under all four council protocols, including gate rejection and the release lock.
-
-## Limitations
-
-- Simulation mode shows the workflow, not model quality: its text is extracted from your sources.
-- The local late-chunking option approximates late chunking by pooling document context into chunk vectors. True late chunking needs a Jina key.
-- Lexical citation support is a screening signal, not proof. Choose the "Lexical + LLM judge" verification method for stricter checks.
-- Council members are simulations informed by your sources, not statements of real organisations.
-
-## License
-
-MIT © Akshat Kothari
+MIT, Akshat Kothari. Fonts: Atkinson Hyperlegible Next and STIX Two, SIL Open Font License.

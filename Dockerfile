@@ -10,6 +10,9 @@ RUN pip install -r requirements.txt
 COPY avant ./avant
 COPY web ./web
 COPY examples ./examples
+COPY docs ./docs
+COPY eval/planted/results.json ./eval/planted/results.json
+COPY eval/pilot/results/summary.json ./eval/pilot/results/summary.json
 
 RUN useradd --create-home --uid 10001 avant && mkdir -p /data && chown avant /data
 USER avant

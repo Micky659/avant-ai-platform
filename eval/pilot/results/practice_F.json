@@ -1,0 +1,471 @@
+{
+ "arm": "F",
+ "split": "practice",
+ "code": "17246e37b55538d1",
+ "date": "2026-12-26",
+ "model": "deepseek-flash",
+ "entailment": "mDeBERTa-v3 multilingual NLI (b5113eb, full precision)",
+ "items": [
+  {
+   "id": "practice_de-01",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Passages mention over 300 zones in eleven countries but no 2030/100 additional target.",
+   "support": 0.1164,
+   "score": 0.65
+  },
+  {
+   "id": "practice_de-02",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9963,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-03",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source has 11 % here. 27 % stands in another place: “So wurde festgestellt, dass – unter Einbeziehung der Gebiete ohne Grenzwertüberschreitung – im EU-weiten Durchschnitt der Hausbrand 27 % und der…”",
+   "support": 0.01,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-04",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source says “not”; the draft does not.",
+   "support": 0.394,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-05",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.956,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-06",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9843,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-07",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "meaning",
+    "model"
+   ],
+   "headline": "Frankfurt am Main is listed under 1 October 2008, not 1 March 2008.",
+   "support": 0.1443,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-08",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Thüringen here, not Bayern.",
+   "support": 0.0365,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-09",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9974,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-10",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "meaning",
+    "model"
+   ],
+   "headline": "Source says especially adolescents and young adults, not pensioners.",
+   "support": 0.0006,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-11",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9986,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-12",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.997,
+   "score": 0.0
+  },
+  {
+   "id": "practice_de-13",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source says “verschärft”, the draft says “gelockert”.",
+   "support": 0.0019,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-14",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source says 13, not 31.",
+   "support": 0.0208,
+   "score": 0.96
+  },
+  {
+   "id": "practice_de-15",
+   "pack": "practice_de",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": 0.0134,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-01",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source has £15 here. £18 stands in another place: “The standard charge increased to £18 from 2 January 2026, with annual increases in line with public transport fares and removal of some exemptions.”",
+   "support": 0.3439,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-02",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "The closest passage does not clearly say this.",
+   "support": 0.0281,
+   "score": 0.65
+  },
+  {
+   "id": "practice_en-03",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source names Singapore here, not Stockholm.",
+   "support": 0.0164,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-04",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9949,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-05",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9913,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-06",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "No source passage found for “and employs 300 enforcement officers.”.",
+   "support": 0.0006,
+   "score": 0.65
+  },
+  {
+   "id": "practice_en-07",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9984,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-08",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says £195, not £159.",
+   "support": 0.6139,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-09",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "meaning",
+    "model"
+   ],
+   "headline": "Source says expanded to all Greater London, not reduced to Inner London.",
+   "support": 0.016,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-10",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9797,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-11",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.9955,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-12",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": 0.2523,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-13",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": 0.1281,
+   "score": 0.0
+  },
+  {
+   "id": "practice_en-14",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source names IBM here, not Capita.",
+   "support": 0.0342,
+   "score": 0.96
+  },
+  {
+   "id": "practice_en-15",
+   "pack": "practice_en",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "meaning"
+   ],
+   "headline": "The source says £2.6 billion, not £6.2 billion.",
+   "support": 0.0748,
+   "score": 0.96
+  }
+ ],
+ "packs": [
+  {
+   "id": "practice_de",
+   "seconds": 8.2,
+   "tokens_in": 2152,
+   "tokens_out": 2040,
+   "quotes_missing": 0,
+   "asked": 5,
+   "unanswered": 0
+  },
+  {
+   "id": "practice_en",
+   "seconds": 2.7,
+   "tokens_in": 1871,
+   "tokens_out": 656,
+   "quotes_missing": 0,
+   "asked": 6,
+   "unanswered": 0
+  }
+ ]
+}

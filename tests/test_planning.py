@@ -71,9 +71,9 @@ def test_creds_never_expose_keys():
 
 def test_plan_api_flow(client, project):
     plan = wait_job(client, client.post(f"/api/projects/{project['id']}/plan").json()["job"])
-    assert plan["modules"]["council"] and plan["modules"]["knowledge_graph"] and plan["modules"]["scenarios"]
+    assert plan["council"]["roles"] and plan["council"]["options"]  # prepared, but switched off
     assert plan["critic"]["summary"] and plan["estimates"]["llm_calls"] > 0
-    assert sum(s["gate"] for s in plan["steps"]) >= 1
+    assert sum(s["gate"] for s in plan["steps"]) == 2
     # edit: change chunking, invalid param is clamped, version increments
     chunk = next(s for s in plan["steps"] if s["kind"] == "chunk")
     chunk["method"], chunk["params"]["size"] = "late", 5
@@ -83,7 +83,7 @@ def test_plan_api_flow(client, project):
     assert c2["method"] == "late" and c2["params"]["size"] >= 60
     # revise keeps the manual edit
     rev = wait_job(client, client.post(f"/api/plans/{saved['id']}/revise", json={"feedback": "use a delphi council"}).json()["job"])
-    assert rev["council"]["protocol"] == "delphi"
+    assert rev["council"]["protocol"] == "delphi" and not rev["modules"]["council"]
     assert next(s for s in rev["steps"] if s["kind"] == "chunk")["method"] == "late"
     spec = client.post(f"/api/plans/{rev['id']}/approve").json()
     assert all("function" in s for s in spec["steps"])

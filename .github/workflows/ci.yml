@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - uses: actions/setup-node@v4        # the reader page and the server must split and seal text the same way
+        with:
+          node-version: "22"
+      - run: pip install -e ".[dev,eval]"
+      - run: ruff check avant tests scripts eval
+      - run: pytest -q
+        env:
+          AVANT_NODE_REQUIRED: "1"
+
+  marks:
+    # The planted errors, scored again with the recorded answers of the model. Free, and fails if a mark is missed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - run: python eval/planted/run.py
+      - run: python scripts/build_reader.py --check
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t avant .
+      - run: |
+          docker run -d --name avant -p 8000:8000 avant
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8000/ | grep -q "Avant"
+          curl -fsS http://127.0.0.1:8000/reader | sha256sum | grep -q "$(sha256sum web/reader/avant-reader.html | cut -d' ' -f1)"
+          curl -fsS http://127.0.0.1:8000/accuracy > /dev/null

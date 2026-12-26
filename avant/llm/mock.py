@@ -58,19 +58,19 @@ def planner(ctx: dict[str, Any]) -> dict[str, Any]:
             council, kg, scen = (True, kg, scen) if flag == "council" else (council, True, scen) if flag == "kg" else (council, kg, True)
         if re.search(rf"(remove|drop|without|no)\b[^.]*\b{word}", feedback):
             council, kg, scen = (False, kg, scen) if flag == "council" else (council, False, scen) if flag == "kg" else (council, kg, False)
-    topic = shorten(re.sub(r"\s+", " ", re.split(r"(?<=[?.!])\s", goal.strip())[0].rstrip("?.")), 90)
-    first = re.split(r"(?<=[?.!])\s", goal.strip())[0].strip()
-    lead = first if first.endswith("?") else f"What do the sources say about {shorten(first.rstrip('.'), 80).lower()}?"
+    first = re.split(r"(?<=[?.!])\s", " ".join(goal.split()))[0].strip()
+    head = first.rstrip("?.! ")
+    clause = head.split(",")[0] if len(head) > 72 and 18 <= len(head.split(",")[0]) <= 90 else shorten(head, 90)
+    asks = first.endswith("?")
+    topic = clause + ("?" if asks and clause == head else "")
+    lead = first if asks else f"What do the sources say that helps with this: {clause[0].lower() + clause[1:]}?"
     questions = [
         lead,
         "Which actors, drivers and barriers matter most, and how do they interact?",
         "Where does the evidence disagree, and what remains uncertain?",
     ]
-    if council:
-        questions.append("How would the main stakeholder groups assess the options, and why?")
     protocol = "structured_debate" if "debate" in g or "debate" in feedback else \
-        "delphi" if "delphi" in g or "delphi" in feedback else \
-        "mamca" if re.search(r"criteria|compare|rank", g + feedback) else "independent_chair"
+        "delphi" if "delphi" in g or "delphi" in feedback else "independent_chair"
     options = re.findall(r"(?:option|alternative)s?\s*[:\-]\s*([^.\n)]+)", goal, re.I)
     opts = [o.strip() for o in re.split(r";|,| or ", options[0])] if options else []
     opts = [o.strip(' .') for o in opts if len(o.strip(' .')) >= 3][:5] or ["Proceed as proposed", "Proceed with safeguards and a pilot",
@@ -88,32 +88,31 @@ def planner(ctx: dict[str, Any]) -> dict[str, Any]:
     if prev_chunk and "chunk" not in feedback:
         chunking = prev_chunk
     return {
-        "title": shorten(re.split(r"(?<=[?.!])\s", goal.strip())[0], 90),
-        "interpretation": f"You want an evidence-grounded answer to: {topic}. The plan retrieves passages from your "
-                          "sources for each research question" + (", maps how concepts connect" if kg else "")
-                          + (", simulates how stakeholder groups would judge the options" if council else "")
+        "title": topic,
+        "interpretation": "The plan searches your sources for each question" + (", maps how concepts connect" if kg else "")
+                          + (", lists objections that critics might raise" if council else "")
                           + (", and sketches contrasting futures" if scen else "") + ", then writes a cited report.",
         "audience": "Researchers and decision makers",
         "deliverables": ["Cited research brief", "Evidence table"] + (["Knowledge graph"] if kg else [])
-                        + (["Council matrix and synthesis"] if council else []) + (["Scenario set"] if scen else []),
+                        + (["Simulated objections"] if council else []) + (["Scenario set"] if scen else []),
         "questions": questions,
         "use_knowledge_graph": kg or scen,
         "knowledge_graph_reason": "The goal asks how actors and concepts connect, which a graph shows directly." if kg
         else ("Scenarios need themes from the graph." if scen else ""),
         "use_council": council,
-        "council_reason": "The goal involves a decision on which stakeholder groups would disagree." if council else "",
+        "council_reason": "People will argue about this decision. Simulated objections help you prepare." if council else "",
         "use_scenarios": scen,
         "scenarios_reason": "The goal looks ahead, so contrasting futures help test robustness." if scen else "",
         "chunking": chunking,
         "chunking_reason": "",
         "retrieval": "hybrid",
-        "retrieval_reason": "Your sources mix names, numbers and paraphrase; hybrid search covers both.",
+        "retrieval_reason": "Your sources mix names, numbers and paraphrase; the search covers both.",
         "kg_method": "hybrid" if "relation" in g else "cooccurrence",
         "council_protocol": protocol,
         "council_protocol_reason": "",
         "council_motion": topic if council else "",
         "council_options": opts if council else [],
-        "council_criteria": ["Effectiveness", "Cost", "Fairness", "Feasibility"] if protocol == "mamca" else [],
+        "council_criteria": [],
         "council_roles": roles if council else [],
     }
 
@@ -150,7 +149,7 @@ def relations(ctx: dict[str, Any]) -> dict[str, Any]:
     for p in ctx["passages"]:
         caps = re.findall(r"\b[A-Z][a-zA-Z]{3,}(?:\s+[A-Z][a-zA-Z]{3,})?", p["text"])
         uniq = list(dict.fromkeys(c for c in caps if c.lower() not in ("the", "this", "however")))
-        for a, b in zip(uniq, uniq[1:3]):
+        for a, b in zip(uniq, uniq[1:3], strict=False):
             rels.append({"subject": a, "relation": "related_to", "object": b, "source": p["sid"]})
     return {"relations": rels[:8]}
 
@@ -177,58 +176,31 @@ def council_tool(ctx: dict[str, Any]) -> dict[str, Any]:
     return {"action": "final", "note": "Enough evidence to take a position."}
 
 
-def _assess(role: dict[str, Any], option: str, evidence: list[dict[str, Any]], criteria: list[str],
-            shift: int = 0) -> dict[str, Any]:
-    stances = ["support", "modify", "oppose", "modify", "support"]
-    lean = {"industry": 0, "research": 1, "policy maker": 3, "civil society": 2, "operator": 1, "finance": 2}
-    idx = (lean.get(role["name"].lower(), _h(role["name"]) % 5) + _h(option) % 3 + shift) % 5
-    stance = stances[idx]
-    ev = sorted(evidence, key=lambda e: -len(set(content_words(option + " " + " ".join(role["interests"])))
-                                                & set(content_words(e["text"]))))[:2]
-    because = " ".join(_cite(_best_sentence(e["text"], option), e["sid"]) for e in ev) or \
-        "The available evidence is thin on this option."
-    verb = {"support": "supports", "modify": "would accept, with changes,", "oppose": "opposes"}[stance]
-    return {
-        "option": option, "stance": stance,
-        "rationale": f"From the {role['name'].lower()} perspective ({', '.join(role['interests'][:2])}), this role "
-                     f"{verb} the option. {because}",
-        "conditions": [f"Clear evidence on {role['interests'][0] if role['interests'] else 'impacts'}",
-                       "A review point after an initial pilot"],
-        "scores": {c: 1 + (_h(role["name"], option, c) % 5) for c in criteria},
-    }
-
-
-def council_position(ctx: dict[str, Any], shift: int = 0) -> dict[str, Any]:
-    role, crit = ctx["role"], ctx.get("criteria", [])
-    assessments = [_assess(role, o, ctx["evidence"], crit, shift) for o in ctx["options"]]
-    weights = {}
-    if crit:
-        raw = [1 + _h(role["name"], c) % 6 for c in crit]
-        weights = {c: round(100 * r / sum(raw)) for c, r in zip(crit, raw)}
-    return {"summary": f"As {role['name']}, the priority is {', '.join(role['interests'][:2]) or 'the public interest'}.",
-            "assessments": assessments, "criteria_weights": weights}
-
-
-def council_revision(ctx: dict[str, Any]) -> dict[str, Any]:
-    prev = ctx["previous"]
-    out = council_position(ctx)
-    for a, old in zip(out["assessments"], prev["assessments"]):
-        a["stance"] = old["stance"]
-        if old["stance"] == "oppose" and _h(ctx["role"]["name"], a["option"], "r") % 3 == 0:
-            a["stance"] = "modify"
-            a["rationale"] = "After reading the other members' evidence, this role accepts the option with conditions. " \
-                             + old["rationale"]
-    return out
+def council_position(ctx: dict[str, Any]) -> dict[str, Any]:
+    """No model, no opinion. The simulation shows where a position would stand and quotes the closest passage."""
+    role, out = ctx["role"], []
+    for option in ctx["options"]:
+        want = set(content_words(option + " " + " ".join(role["interests"])))
+        e = max(ctx["evidence"], key=lambda e, w=want: len(w & set(content_words(e["text"]))), default=None)
+        near = f" Closest passage: {_cite(_best_sentence(e['text'], option), e['sid'])}" if e else ""
+        out.append({"option": option, "stance": "abstain", "conditions": [],
+                    "rationale": f"Simulation mode takes no position.{near}"})
+    return {"summary": f"{role['name']}: a model would write this role's objections here.", "assessments": out}
 
 
 def chair(ctx: dict[str, Any]) -> dict[str, Any]:
-    v = ctx["verdicts"]
-    agree = [f"{o}: {x['verdict']} (agreement {int(x['agreement'] * 100)}%)" for o, x in v.items() if x["agreement"] >= 0.6]
-    disagree = [f"{o}: positions split {x['counts']}" for o, x in v.items() if x["agreement"] < 0.6]
-    return {"summary": f"The council assessed {len(v)} option(s). " + (
-        f"Members broadly agree on {len(agree)} and remain divided on {len(disagree)}." if v else ""),
-            "agreements": agree, "disagreements": disagree,
-            "recommendations": ["Pilot the most supported option and revisit contested ones with better evidence."]}
+    out = []
+    for p in ctx["positions"].values():
+        for a in p["assessments"][:1]:
+            out.append({"option": a["option"], "raised_by": p["role"], "sources": re.findall(r"S\d+", a["rationale"])[:2],
+                        "objection": f"Placeholder: with a model, an objection by {p['role'].lower()} would stand here.",
+                        "answer_with": "Run with a model to see what evidence would answer it."})
+    return {"objections": out[:8]}
+
+
+# ------------------------------------------------------------------- checker
+def needs_model(ctx: dict[str, Any]) -> dict[str, Any]:
+    raise ValueError("Checking needs a model. The simulation cannot judge whether a source backs a sentence.")
 
 
 # ------------------------------------------------------------------- scenarios
@@ -279,10 +251,6 @@ def report(ctx: dict[str, Any]) -> dict[str, Any]:
             used.add(fresh[0]["sid"])
             summary.append(_cite(_best_sentence(fresh[0]["text"], q), fresh[0]["sid"]))
         sections.append({"heading": q, "paragraphs": paras or [{"text": "The sources do not address this question."}]})
-    if ctx.get("council"):
-        syn = ctx["council"]["synthesis"]
-        sections.append({"heading": "Stakeholder council (simulated)",
-                         "paragraphs": [{"text": syn["summary"]}] + [{"text": d} for d in syn["disagreements"][:2]]})
     if ctx.get("scenarios"):
         sections.append({"heading": "Scenarios", "paragraphs": [
             {"text": f"{s['name']}: {s['narrative']}"} for s in ctx["scenarios"]["quadrants"][:4]]})
@@ -293,17 +261,12 @@ def report(ctx: dict[str, Any]) -> dict[str, Any]:
                             "Findings are limited to the documents provided."]}
 
 
-def judge(ctx: dict[str, Any]) -> dict[str, Any]:
-    claim = set(content_words(ctx["claim"]))
-    best = max((len(claim & set(content_words(s))) / max(1, len(claim)) for s in ctx["sources"]), default=0)
-    return {"supported": best >= 0.25, "reason": f"overlap {best:.2f}"}
-
-
 HANDLERS = {
     "planner": planner, "critic": critic, "queries": queries, "relations": relations, "themes": themes,
-    "council_tool": council_tool, "council_position": council_position, "council_rebuttal": council_revision,
-    "council_delphi": council_revision, "chair": chair, "drivers": drivers, "scenarios": scenarios,
-    "wildcard": wildcard, "report": report, "judge": judge,
+    "council_tool": council_tool, "council_position": council_position, "council_rebuttal": council_position,
+    "council_delphi": council_position, "chair": chair, "drivers": drivers, "scenarios": scenarios,
+    "wildcard": wildcard, "report": report,
+    "check_draft": needs_model, "find_passages": needs_model, "review_paper": needs_model,
 }
 
 

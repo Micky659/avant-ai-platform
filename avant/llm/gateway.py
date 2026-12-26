@@ -12,8 +12,9 @@ import re
 import threading
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable, TypeVar
+from typing import Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -59,6 +60,7 @@ class Creds:
     embed_provider: str = ""  # "" | openai | jina
     embed_key: str = ""
     via_demo: bool = False
+    allow_private: bool = False  # local endpoints such as Ollama, only on a machine that permits private addresses
 
     @property
     def simulated(self) -> bool:
@@ -86,7 +88,8 @@ def make_provider(creds: Creds):
     base = creds.base_url or PRESETS.get(creds.provider, "")
     if not base:
         raise LLMError("A base URL is required for a custom OpenAI-compatible endpoint.")
-    return OpenAICompatibleProvider(creds.api_key, creds.model, base)
+    return OpenAICompatibleProvider(creds.api_key, creds.model, base, pinned=creds.provider == "custom" and not creds.via_demo,
+                                    allow_private=creds.allow_private)
 
 
 def extract_json(text: str) -> Any:
@@ -126,12 +129,13 @@ def schema_hint(model: type[BaseModel]) -> str:
 
 
 class Gateway:
-    def __init__(self, creds: Creds, store=None, scope: str = "", max_calls: int = 100,
+    def __init__(self, creds: Creds, store=None, scope: str = "", max_calls: int = 100, max_tokens: int = 0,
                  deadline: float | None = None, on_call: Callable[[dict[str, Any]], None] | None = None):
         self.creds = creds
         self.store = store
         self.scope = scope
         self.max_calls = max_calls
+        self.max_tokens = max_tokens      # tokens in and out for the whole run; 0 means no limit
         self.deadline = deadline
         self.on_call = on_call
         self.calls = 0
@@ -153,13 +157,24 @@ class Gateway:
             f"this JSON Schema:\n{schema_hint(schema)}"
         )
         messages = [{"role": "user", "content": user + instruction}]
-        last_error = ""
+        last_error, limit = "", max_tokens
         for attempt in range(retries + 1):
-            done = self._call(task, system, messages, model_class, max_tokens, True, context or {}, attempt + 1)
+            try:
+                done = self._call(task, system, messages, model_class, limit, True, context or {}, attempt + 1)
+            except (BudgetExceeded, Refused):
+                raise
+            except LLMError:
+                if limit == max_tokens:
+                    raise
+                limit = max_tokens      # the model does not allow longer answers
+                continue
             try:
                 return schema.model_validate(extract_json(done.text))
             except (ValueError, ValidationError) as exc:
                 last_error = str(exc)[:1200]
+                if done.tokens_out >= limit and limit == max_tokens:
+                    limit = 2 * max_tokens   # the answer was cut off: ask again with more room, not for a correction
+                    continue
                 messages = messages + [
                     {"role": "assistant", "content": done.text[:6000]},
                     {"role": "user", "content": "That answer did not validate:\n" + last_error +
@@ -169,11 +184,20 @@ class Gateway:
 
     def usage(self) -> dict[str, Any]:
         return {"calls": self.calls, "max_calls": self.max_calls, "tokens_in": self.tokens_in,
-                "tokens_out": self.tokens_out}
+                "tokens_out": self.tokens_out, "max_tokens": self.max_tokens}
+
+    def pause(self, seconds: float) -> None:
+        """Time spent waiting for a person does not count against the run's limit."""
+        with self._lock:
+            if self.deadline:
+                self.deadline += seconds
 
     # ----------------------------------------------------------------- private
-    def _reserve(self) -> None:
+    def _reserve(self, prompt_chars: int = 0) -> None:
         with self._lock:
+            used = self.tokens_in + self.tokens_out
+            if self.max_tokens and used + prompt_chars // 4 > self.max_tokens:
+                raise BudgetExceeded(f"The run reached its limit of {self.max_tokens:,} tokens ({used:,} used).")
             if self.deadline and time.time() > self.deadline:
                 raise BudgetExceeded("The run reached its time limit.")
             if self.calls >= self.max_calls:
@@ -182,7 +206,7 @@ class Gateway:
 
     def _call(self, task: str, system: str, messages: list[dict[str, str]], model_class: str, max_tokens: int,
               json_mode: bool, context: dict[str, Any], attempt: int = 1) -> Completion:
-        self._reserve()
+        self._reserve(len(system) + sum(len(m["content"]) for m in messages))
         effort = EFFORT.get(model_class, "medium")
         provider = self._provider
         if provider is None:

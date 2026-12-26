@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Micky659/avant-ai-platform/blob/master/avant/record/claim-record-0.1.schema.json",
+  "title": "Claim record 0.1",
+  "description": "What a report claims, which passage each claim rests on, what checked it and who released it. A working format, not a standard.",
+  "type": "object",
+  "required": ["schema", "report", "sources", "claims", "ai_use", "release"],
+  "properties": {
+    "schema": {"const": "claim-record/0.1"},
+    "report": {
+      "type": "object",
+      "required": ["title", "version", "date", "sha256"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "version": {"type": "integer", "minimum": 1},
+        "date": {"type": "string", "description": "YYYY-MM-DD"},
+        "file": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Hash of the exact file that was delivered"},
+        "pages": {"type": ["integer", "null"]}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "publisher", "date", "link", "opened", "supplied"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "description": "src_ and the first 8 characters of the content hash, when the file was supplied"},
+          "title": {"type": "string", "minLength": 1},
+          "publisher": {"type": "string"},
+          "date": {"type": "string"},
+          "link": {"type": "string", "description": "Link or other identifier"},
+          "opened": {"type": "string", "description": "Date on which it was opened"},
+          "supplied": {"type": "boolean", "description": "Was the text available to whoever checked the claims?"},
+          "sha256": {"type": "string"}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "where", "text", "is_fact", "source", "page", "passage", "result", "checked_by", "kept_reason"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "where": {"type": "string", "description": "Place in the report"},
+          "text": {"type": "string", "minLength": 1},
+          "is_fact": {"type": "boolean"},
+          "why_not_fact": {"type": "string"},
+          "in": {"type": "array", "items": {"enum": ["summary", "recommendation", "number"]}},
+          "source": {"type": ["string", "null"]},
+          "page": {"type": ["integer", "string", "null"], "description": "Page in the source"},
+          "passage": {"type": ["string", "null"], "description": "Copied word for word"},
+          "result": {"enum": ["source_says_otherwise", "worth_a_look", "no_problem_found", "could_not_check", "not_checked"]},
+          "difference": {"type": "string", "description": "What differs, for claims the author kept"},
+          "checked_by": {
+            "type": "object",
+            "required": ["kind", "name"],
+            "properties": {"kind": {"enum": ["person", "software", "nobody"]}, "name": {"type": "string"}}
+          },
+          "kept_reason": {"type": ["string", "null"], "description": "The author's reason for keeping a claim that a source contradicts"}
+        }
+      }
+    },
+    "ai_use": {
+      "type": "object",
+      "required": ["statement", "systems"],
+      "properties": {
+        "statement": {"type": "string", "description": "\"none\", or a sentence in plain words"},
+        "systems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version", "purpose"],
+            "properties": {"name": {"type": "string"}, "version": {"type": "string"}, "purpose": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["name", "role", "organisation", "date", "identity", "outcome", "read_full_report", "sections_read", "reservations", "not_checked"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "role": {"type": "string"},
+        "organisation": {"type": "string"},
+        "date": {"type": "string"},
+        "identity": {"type": "string", "description": "How the name was established, for example: typed, not verified"},
+        "outcome": {"enum": ["released", "released_with_reservations"]},
+        "read_full_report": {"type": "boolean"},
+        "sections_read": {"type": "array", "items": {"type": "string"}},
+        "sections_opened": {"type": "array", "items": {"type": "string"}},
+        "reservations": {"type": "string"},
+        "not_checked": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "seal": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "samples": {"type": "array", "items": {"type": "object"}}
+  }
+}

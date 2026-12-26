@@ -1,0 +1,115 @@
+{
+ "id": "en2",
+ "lang": "en",
+ "title": "How people in England travel",
+ "split": "test",
+ "source": {
+  "file": "en2.md",
+  "title": "National Travel Survey 2023: introduction and main findings",
+  "publisher": "Department for Transport",
+  "url": "https://www.gov.uk/government/statistics/national-travel-survey-2023",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "Children aged 5 to 10 made 47% of their school trips of five miles and over by bus.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "secondary school children, 11 to 16",
+   "id": "en2-01"
+  },
+  {
+   "text": "The average person spent 335 hours travelling in 2023.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "353",
+   "id": "en2-02"
+  },
+  {
+   "text": "Males of all ages made more walking trips than females and walked further.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "females",
+   "id": "en2-03"
+  },
+  {
+   "text": "The number of people responding was 74% higher than in 2022, after the survey introduced a cash payment for households.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "more households invited; no payment",
+   "id": "en2-04"
+  },
+  {
+   "text": "Shopping was the most common reason for a trip.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en2-05"
+  },
+  {
+   "text": "In 2023 trip rates on London buses did not remain at a similar level to 2022.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "remained similar",
+   "id": "en2-06"
+  },
+  {
+   "text": "The average walking distance of 225 miles per person was the highest on record, driven mainly by retired people.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no such driver",
+   "id": "en2-07"
+  },
+  {
+   "text": "The survey's response rate was 32%, one point higher than the year before.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en2-08"
+  },
+  {
+   "text": "People living in England made 915 trips on average in 2023, about 18 a week.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en2-09"
+  },
+  {
+   "text": "The average distance travelled rose to 5,974 miles in 2023 but was still 8% below 2019.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en2-10"
+  },
+  {
+   "text": "On average people made 117 shopping trips in 2023.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "169 shopping; 117 commuting",
+   "id": "en2-11"
+  },
+  {
+   "text": "People travelled 6,500 miles on average in 2023.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "5,974 in 2023; 6,500 is 2019",
+   "id": "en2-12"
+  },
+  {
+   "text": "Walking trips per person have not increased compared with 2019.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "increase of 5%",
+   "id": "en2-13"
+  },
+  {
+   "text": "Almost every walk recorded in the survey was shorter than five miles.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en2-14"
+  },
+  {
+   "text": "Bus trips outside London grew by 8% on the previous year, possibly helped by the £2 fare cap.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en2-15"
+  }
+ ]
+}

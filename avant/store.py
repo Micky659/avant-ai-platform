@@ -6,6 +6,7 @@ One connection per thread, WAL mode, JSON columns for documents. API keys are ne
 from __future__ import annotations
 
 import json
+import secrets
 import sqlite3
 import threading
 import time
@@ -31,6 +32,12 @@ CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, kind TEXT, status TEXT, re
     progress TEXT, created REAL);
 CREATE TABLE IF NOT EXISTS quota (client TEXT, day TEXT, kind TEXT, used INTEGER,
     PRIMARY KEY (client, day, kind));
+CREATE TABLE IF NOT EXISTS shares (key TEXT PRIMARY KEY, kind TEXT, ref TEXT, role TEXT, created REAL);
+CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY, kind TEXT, owner TEXT, title TEXT, doc TEXT, hold INTEGER DEFAULT 0,
+    created REAL, updated REAL);
+CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, secret TEXT, created REAL);
+CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, account TEXT, expires REAL);
+CREATE INDEX IF NOT EXISTS ix_items_owner ON items(owner, kind, updated);
 CREATE INDEX IF NOT EXISTS ix_events_run ON events(run_id, seq);
 CREATE INDEX IF NOT EXISTS ix_calls_scope ON llm_calls(scope, ts);
 CREATE INDEX IF NOT EXISTS ix_sources_project ON sources(project_id);
@@ -132,8 +139,11 @@ class Store:
 
     # ------------------------------------------------------------------- specs
     def save_spec(self, spec: dict[str, Any]) -> dict[str, Any]:
-        spec.setdefault("id", new_id("spc"))
-        self.execute("INSERT OR REPLACE INTO specs VALUES (?,?,?,?,?)",
+        """A spec never changes once stored. An edited one gets a new id, so a run always points at what it ran."""
+        if spec.get("id"):
+            spec["edited_from"] = spec["id"]
+        spec["id"] = new_id("spc")
+        self.execute("INSERT INTO specs VALUES (?,?,?,?,?)",
                      (spec["id"], spec["plan_id"], spec["project_id"], json.dumps(spec), time.time()))
         return spec
 
@@ -167,11 +177,23 @@ class Store:
         self.execute("INSERT INTO events (run_id, ts, type, step, data) VALUES (?,?,?,?,?)",
                      (rid, time.time(), type_, step, json.dumps(data, default=str)))
 
-    def events(self, rid: str, after: int = 0) -> list[dict[str, Any]]:
-        rows = self.all("SELECT * FROM events WHERE run_id=? AND seq>? ORDER BY seq LIMIT 500", (rid, after))
+    def events(self, rid: str, after: int = 0, limit: int = 500) -> list[dict[str, Any]]:
+        rows = self.all("SELECT * FROM events WHERE run_id=? AND seq>? ORDER BY seq LIMIT ?", (rid, after, limit))
         for r in rows:
             r["data"] = json.loads(r["data"] or "{}")
         return rows
+
+    def set_run_status(self, rid: str, status: str) -> None:
+        self.execute("UPDATE runs SET status=? WHERE id=?", (status, rid))
+
+    def all_events(self, rid: str) -> list[dict[str, Any]]:
+        """Every event, read page by page."""
+        out: list[dict[str, Any]] = []
+        while True:
+            page = self.events(rid, out[-1]["seq"] if out else 0)
+            out += page
+            if len(page) < 500:
+                return out
 
     # --------------------------------------------------------------- llm calls
     def add_call(self, call: dict[str, Any]) -> None:
@@ -219,6 +241,61 @@ class Store:
     def quota_add(self, client: str, kind: str, day: str) -> None:
         self.execute("INSERT INTO quota VALUES (?,?,?,1) ON CONFLICT(client, day, kind) DO UPDATE SET used=used+1",
                      (client, day, kind))
+
+    # ------------------------------------------------------------------ shares
+    def share(self, kind: str, ref: str, role: str) -> str:
+        """A link for one other person. The key is random and works for this one item only."""
+        row = self.one("SELECT key FROM shares WHERE kind=? AND ref=? AND role=?", (kind, ref, role))
+        if row:
+            return row["key"]
+        key = secrets.token_urlsafe(24)
+        self.execute("INSERT INTO shares VALUES (?,?,?,?,?)", (key, kind, ref, role, time.time()))
+        return key
+
+    def share_role(self, key: str, kind: str, ref: str) -> str:
+        row = self.one("SELECT role FROM shares WHERE key=? AND kind=? AND ref=?", (key, kind, ref)) if key else None
+        return row["role"] if row else ""
+
+    def unshare(self, kind: str, ref: str) -> None:
+        self.execute("DELETE FROM shares WHERE kind=? AND ref=?", (kind, ref))
+
+    # ------------------------------------------------------------------- items
+    def add_item(self, kind: str, owner: str, title: str, doc: dict[str, Any], iid: str = "") -> dict[str, Any]:
+        iid = iid or new_id(kind[:3])
+        now = time.time()
+        self.execute("INSERT INTO items (id, kind, owner, title, doc, created, updated) VALUES (?,?,?,?,?,?,?)",
+                     (iid, kind, owner, title[:200], json.dumps(doc, ensure_ascii=False), now, now))
+        return self.item(iid)  # type: ignore[return-value]
+
+    def item(self, iid: str) -> dict[str, Any] | None:
+        row = self.one("SELECT * FROM items WHERE id=?", (iid,))
+        if row:
+            row["doc"] = json.loads(row["doc"])
+        return row
+
+    def save_item(self, iid: str, doc: dict[str, Any], title: str | None = None) -> None:
+        text = json.dumps(doc, ensure_ascii=False)
+        if title is None:
+            self.execute("UPDATE items SET doc=?, updated=? WHERE id=?", (text, time.time(), iid))
+        else:
+            self.execute("UPDATE items SET doc=?, title=?, updated=? WHERE id=?", (text, title[:200], time.time(), iid))
+
+    def items_of(self, owner: str, kind: str) -> list[dict[str, Any]]:
+        rows = self.all("SELECT * FROM items WHERE owner=? AND kind=? ORDER BY updated DESC LIMIT 100", (owner, kind))
+        for r in rows:
+            r["doc"] = json.loads(r["doc"])
+        return rows
+
+    def set_hold(self, iid: str, on: bool) -> None:
+        self.execute("UPDATE items SET hold=? WHERE id=?", (int(on), iid))
+
+    def delete_item(self, iid: str) -> None:
+        self.execute("DELETE FROM llm_calls WHERE scope=?", (iid,))
+        self.execute("DELETE FROM shares WHERE ref=?", (iid,))
+        self.execute("DELETE FROM items WHERE id=? AND hold=0", (iid,))
+
+    def expired_items(self, older_than: float) -> list[str]:
+        return [r["id"] for r in self.all("SELECT id FROM items WHERE updated<? AND hold=0", (older_than,))]
 
     # ----------------------------------------------------------------- cleanup
     def expired_projects(self, older_than: float) -> list[str]:

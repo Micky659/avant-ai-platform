@@ -1,4 +1,5 @@
-# Render Blueprint: New > Blueprint, pick this repository. Secrets marked sync: false are asked for once.
+# Render Blueprint: New > Blueprint, pick this repository.
+# Values with sync: false are asked for once and then only live in the Render dashboard.
 services:
   - type: web
     name: avant-ai-platform
@@ -11,13 +12,21 @@ services:
         value: "1"
       - key: AVANT_DATA_DIR
         value: /data
+      # The public site works with the sample report only, so that nobody uploads a confidential draft. "open" lifts this.
+      - key: AVANT_UPLOADS
+        value: sample
+      # The demonstration key. The published marks belong to deepseek-flash: provider openai, https://api.deepseek.com
       - key: DEMO_LLM_PROVIDER
-        value: anthropic
+        sync: false
       - key: DEMO_LLM_MODEL
-        value: claude-opus-5-5
+        sync: false
+      - key: DEMO_LLM_BASE_URL
+        sync: false
       - key: DEMO_LLM_API_KEY
         sync: false
       - key: DEMO_RUNS_PER_DAY
         value: "20"
+      - key: DEMO_CHECKS_PER_DAY
+        value: "60"
       - key: AVANT_REPO_URL
         sync: false

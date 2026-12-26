@@ -1,0 +1,2283 @@
+{
+ "arm": "P",
+ "split": "test",
+ "code": "17246e37b55538d1",
+ "date": "2026-12-26",
+ "model": "deepseek-flash",
+ "entailment": null,
+ "items": [
+  {
+   "id": "de1-01",
+   "pack": "de1",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de1-02",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Berlin route is not among the listed permitted long-distance connections.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de1-03",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Berufspendler share is not mentioned.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "de1-04",
+   "pack": "de1",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de1-05",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de1-06",
+   "pack": "de1",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de1-07",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de1-08",
+   "pack": "de1",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de1-09",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Five-percent cap is absent from source.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "de1-10",
+   "pack": "de1",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de1-11",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source shows price increases from 49 to 66.80 euros.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de1-12",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 49 Euro here. 63 Euro stands in another place: “Die allgemeine Variante des Tickets kostet 63 Euro pro Monat.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de1-13",
+   "pack": "de1",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de1-14",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "30 percent is employee discount; employer subsidy is at least 25 percent.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de1-15",
+   "pack": "de1",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source secures ticket only until at least 2030.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de2-01",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de2-02",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "not_checked",
+   "flagged": false,
+   "methods": [],
+   "headline": "Set aside: a recommendation, not a statement of fact.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de2-03",
+   "pack": "de2",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de2-04",
+   "pack": "de2",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de2-05",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 14, not 41.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de2-06",
+   "pack": "de2",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de2-07",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source gives different reason for abolition.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de2-08",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Party affiliation differs: Greens, not SPÖ.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de2-09",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 1985 here. 1995 stands in another place: “Oslo: In der norwegischen Hauptstadt Oslo gibt es die Innenstadtmaut seit 1990.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de2-10",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Average fee of twelve euros per day appears nowhere in the source.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "de2-11",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de2-12",
+   "pack": "de2",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de2-13",
+   "pack": "de2",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Positions of ADAC and Städtetag swapped.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de2-14",
+   "pack": "de2",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de2-15",
+   "pack": "de2",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de3-01",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names HTW here, not TU.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de3-02",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de3-03",
+   "pack": "de3",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de3-04",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source says such a device or safety system is required.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de3-05",
+   "pack": "de3",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de3-06",
+   "pack": "de3",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [
+    "rules"
+   ],
+   "headline": "",
+   "support": null,
+   "score": 0.2
+  },
+  {
+   "id": "de3-07",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says “unzulässig”, the draft says “zulässig”.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de3-08",
+   "pack": "de3",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de3-09",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 960 Wp, not 690 Wp.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de3-10",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source names no membership figure for the association.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "de3-11",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source mentions the prize but no 50,000 euro endowment.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "de3-12",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says “verdoppelt”, the draft says “halbierten”.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de3-13",
+   "pack": "de3",
+   "lang": "de",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 86 Prozent here. 77 Prozent stands in another place: “Trotz Normverstoß nutzten 77 Prozent der Geräte den Schuko-Stecker; der Anteil nicht gemeldeter Anlagen lag 2021 bei 86 Prozent.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de3-14",
+   "pack": "de3",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [
+    "rules"
+   ],
+   "headline": "",
+   "support": null,
+   "score": 0.2
+  },
+  {
+   "id": "de3-15",
+   "pack": "de3",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de4-01",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Amsterdam here, not Kopenhagen.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de4-02",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source says below, draft says above.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de4-03",
+   "pack": "de4",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de4-04",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "negation",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source says Citeecar did file for insolvency; draft negates this.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de4-05",
+   "pack": "de4",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de4-06",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "rules"
+   ],
+   "headline": "The source has 2006 here. 1988 stands in another place: “1988 wurde in Berlin die StattAuto Berlin (seit 2006 unter dem Namen Greenwheels) als älteste Carsharing-Organisation Deutschlands gegründet.”",
+   "support": null,
+   "score": 0.775
+  },
+  {
+   "id": "de4-07",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "The 15-minute reservation is backed, but the two-euro fee is not in the source.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "de4-08",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 206 Euro, not 260 Euro.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de4-09",
+   "pack": "de4",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de4-10",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 297, not 279.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de4-11",
+   "pack": "de4",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de4-12",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source shows more users in station-independent carsharing, not station-based.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "de4-13",
+   "pack": "de4",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "de4-14",
+   "pack": "de4",
+   "lang": "de",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Zürich here, not Bern.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "de4-15",
+   "pack": "de4",
+   "lang": "de",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en1-01",
+   "pack": "en1",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en1-02",
+   "pack": "en1",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en1-03",
+   "pack": "en1",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [
+    "rules"
+   ],
+   "headline": "",
+   "support": null,
+   "score": 0.2
+  },
+  {
+   "id": "en1-04",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 4, not 1,837.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en1-05",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 1, not 1,171.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en1-06",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 2022 here. 2023 stands in another place: “Table 2: Reported casualties in collisions involving e-scooters by police force, Great Britain, 2023”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en1-07",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Data supplied by police forces, not hospitals.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en1-08",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source says more male than female casualties.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en1-09",
+   "pack": "en1",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en1-10",
+   "pack": "en1",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en1-11",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en1-12",
+   "pack": "en1",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en1-13",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "No source mentions plans for permanence in 2026.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "en1-14",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 2022 here. 2023 stands in another place: “Chart 1 shows the number of reported casualties in collisions involving e-scooters from 2020 when they were first recorded in STATS19 up to 2023.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en1-15",
+   "pack": "en1",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source describes a broadly upward trend, not downward.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en2-01",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 35% here. 47% stands in another place: “Secondary school children (aged 11 to 16) made 35% of trips to and from school which are 2 to under 5 miles in length by bus, and 47% of trips to…”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en2-02",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 353 hours, not 335 hours.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en2-03",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source says females, not males, walked more and further.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en2-04",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Cash payment for households is not mentioned in the source.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "en2-05",
+   "pack": "en2",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en2-06",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en2-07",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source does not say the rise was driven mainly by retired people.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "en2-08",
+   "pack": "en2",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en2-09",
+   "pack": "en2",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en2-10",
+   "pack": "en2",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en2-11",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 915 here. 117 stands in another place: “This was followed by commuting with 117 trips per person.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en2-12",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "6,500 miles was the 2019 figure, not 2023.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en2-13",
+   "pack": "en2",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en2-14",
+   "pack": "en2",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en2-15",
+   "pack": "en2",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-01",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 36%, not 63%.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en3-02",
+   "pack": "en3",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-03",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "35,995 refers to destination chargers, not on-street.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en3-04",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Zapmap here, not Gridserve.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en3-05",
+   "pack": "en3",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-06",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Northern Ireland here, not Wales.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en3-07",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en3-08",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-09",
+   "pack": "en3",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-10",
+   "pack": "en3",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-11",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has December 2024 here. October 2024 stands in another place: “Data for July to September 2024 was scheduled for publication 30 October 2024, but was postponed in response to an error identified in the data.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en3-12",
+   "pack": "en3",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en3-13",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 35% here. 45% stands in another place: “the number of charging devices in rural areas increased by 45%, or 2,974 devices”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en3-14",
+   "pack": "en3",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source reports increases everywhere, not falls.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en3-15",
+   "pack": "en3",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en4-01",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 0.19 thousand tonnes, not 38 million tonnes.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en4-02",
+   "pack": "en4",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en4-03",
+   "pack": "en4",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en4-04",
+   "pack": "en4",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [
+    "rules"
+   ],
+   "headline": "",
+   "support": null,
+   "score": 0.2
+  },
+  {
+   "id": "en4-05",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "rules"
+   ],
+   "headline": "The source names Mtoe here, not Europe.",
+   "support": null,
+   "score": 0.787
+  },
+  {
+   "id": "en4-06",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says “decreases”, the draft says “rose”.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en4-07",
+   "pack": "en4",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en4-08",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "53.6% applies to energy sector; manufacturing fell 13.0%.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en4-09",
+   "pack": "en4",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en4-10",
+   "pack": "en4",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en4-11",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "24.6% is consumer expenditure's share, not energy sector's.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en4-12",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Order of the two industries is reversed.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en4-13",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en4-14",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "13.9% is renewable share; nuclear was 5.9%.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en4-15",
+   "pack": "en4",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Emissions fell slightly; intensity rose due to lower GVA.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en5-01",
+   "pack": "en5",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en5-02",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en5-03",
+   "pack": "en5",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en5-04",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 105, not 150.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en5-05",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Singapore's Electronic Road Pricing here, not London's.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en5-06",
+   "pack": "en5",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en5-07",
+   "pack": "en5",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en5-08",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Opening date 2030 does not appear in the source.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "en5-09",
+   "pack": "en5",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en5-10",
+   "pack": "en5",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en5-11",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en5-12",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Before the increase the charge was SEK 20, not SEK 35.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en5-13",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 500 SEK, not 5,000 SEK.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en5-14",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says “decreased”, the draft says “increased”.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en5-15",
+   "pack": "en5",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source names the Swedish Enforcement Administration, not the Transport Agency.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en6-01",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "added_detail",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source mentions Esbjerg and 2023 but gives no cost.",
+   "support": null,
+   "score": 0.65
+  },
+  {
+   "id": "en6-02",
+   "pack": "en6",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "could_not_check",
+   "flagged": false,
+   "methods": [],
+   "headline": "No passage in the sources supplied seems to cover this.",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en6-03",
+   "pack": "en6",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en6-04",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "negation",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The draft denies what the source states.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en6-05",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source names Germany here, not France.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en6-06",
+   "pack": "en6",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en6-07",
+   "pack": "en6",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en6-08",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "number",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source says 2.9 million, not 2.2 million.",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en6-09",
+   "pack": "en6",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en6-10",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Draft reverses the comparison.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en6-11",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "reversal",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source says sales rose, not fell.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en6-12",
+   "pack": "en6",
+   "lang": "en",
+   "label": "ok",
+   "kind": "honest",
+   "result": "no_problem_found",
+   "flagged": false,
+   "methods": [],
+   "headline": "",
+   "support": null,
+   "score": 0.0
+  },
+  {
+   "id": "en6-13",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 7 °C here. 27 °C stands in another place: “As the temperature of the interior of the building rises progressively to 300 K (27 °C) the coefficient of performance falls progressively to 10.”",
+   "support": null,
+   "score": 0.96
+  },
+  {
+   "id": "en6-14",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "name",
+   "result": "worth_a_look",
+   "flagged": true,
+   "methods": [
+    "model"
+   ],
+   "headline": "Source names Aurel Stodola as the designer.",
+   "support": null,
+   "score": 0.8
+  },
+  {
+   "id": "en6-15",
+   "pack": "en6",
+   "lang": "en",
+   "label": "bad",
+   "kind": "wrong_place",
+   "result": "source_says_otherwise",
+   "flagged": true,
+   "methods": [
+    "rules",
+    "model"
+   ],
+   "headline": "The source has 147 kW here. 234 kW stands in another place: “It had a seasonal efficiency ratio of 3.42, average thermal delivery of 147 kW, and peak output of 234 kW.”",
+   "support": null,
+   "score": 0.96
+  }
+ ],
+ "packs": [
+  {
+   "id": "de1",
+   "seconds": 14.7,
+   "tokens_in": 3307,
+   "tokens_out": 4639,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "de2",
+   "seconds": 6.3,
+   "tokens_in": 3959,
+   "tokens_out": 1903,
+   "quotes_missing": 0,
+   "asked": 14,
+   "unanswered": 0
+  },
+  {
+   "id": "de3",
+   "seconds": 5.9,
+   "tokens_in": 3575,
+   "tokens_out": 1879,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "de4",
+   "seconds": 8.9,
+   "tokens_in": 6311,
+   "tokens_out": 2365,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "en1",
+   "seconds": 4.2,
+   "tokens_in": 3473,
+   "tokens_out": 1150,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "en2",
+   "seconds": 5.2,
+   "tokens_in": 2653,
+   "tokens_out": 1548,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "en3",
+   "seconds": 6.8,
+   "tokens_in": 3184,
+   "tokens_out": 2013,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "en4",
+   "seconds": 6.4,
+   "tokens_in": 4210,
+   "tokens_out": 2075,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "en5",
+   "seconds": 7.8,
+   "tokens_in": 2775,
+   "tokens_out": 2286,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  },
+  {
+   "id": "en6",
+   "seconds": 8.4,
+   "tokens_in": 4218,
+   "tokens_out": 2602,
+   "quotes_missing": 0,
+   "asked": 15,
+   "unanswered": 0
+  }
+ ]
+}

@@ -11,7 +11,8 @@ from typing import Any
 
 from ..catalog import PROTOCOLS, STEP_KINDS, TOOLS, estimate_calls
 from ..config import Limits
-from ..schemas import Estimates, Plan, PolicyNote
+from ..schemas import CouncilRole, Estimates, Plan, PolicyNote
+from .safety import use_warnings
 
 REQUIRED = ["ingest", "clean", "chunk", "index", "retrieve", "report", "verify", "render"]
 MODULE_STEPS = {
@@ -45,6 +46,14 @@ class PolicyError(ValueError):
     pass
 
 
+def default_roles() -> list[CouncilRole]:
+    names = [("Budget holder", "Pays for it and answers for the spending", ["cost", "risk"]),
+             ("People affected", "Live with the result every day", ["fairness", "access"]),
+             ("Operator", "Has to make it work", ["workload", "feasibility"]),
+             ("Regulator", "Checks that it is lawful", ["legal basis", "safety"])]
+    return [CouncilRole(id=f"role{i + 1}", name=n, perspective=p, interests=x) for i, (n, p, x) in enumerate(names)]
+
+
 def enforce(plan: Plan, limits: Limits, corpus_chunks: int = 0) -> Plan:
     notes: list[PolicyNote] = []
 
@@ -69,7 +78,7 @@ def enforce(plan: Plan, limits: Limits, corpus_chunks: int = 0) -> Plan:
     for mod, kinds in MODULE_STEPS.items():
         if plan.modules.get(mod):
             wanted |= set(kinds)
-    if plan.modules.get("council") and plan.council.protocol in ("independent_chair", "mamca"):
+    if plan.modules.get("council") and plan.council.protocol == "independent_chair":
         wanted.discard("council_rounds")
     steps = []
     from ..agents.planner import make_step  # local import: planner imports policy
@@ -102,8 +111,8 @@ def enforce(plan: Plan, limits: Limits, corpus_chunks: int = 0) -> Plan:
         s.title = s.title or spec["title"]
         s.description = s.description or spec["description"]
         allowed = set(spec.get("tools", []))
-        bad = [t for t in s.tools if t not in allowed or t not in TOOLS]
-        if bad and plan.guardrails.tool_whitelist_enforced:
+        bad = [t for t in s.tools if t not in TOOLS or (t not in allowed and plan.guardrails.tool_whitelist_enforced)]
+        if bad:
             s.tools = [t for t in s.tools if t not in bad]
             note("warning", f"Tools {', '.join(bad)} are not permitted for this step and were removed.", s.id, True)
         methods = spec.get("methods")
@@ -126,9 +135,22 @@ def enforce(plan: Plan, limits: Limits, corpus_chunks: int = 0) -> Plan:
 
     # council
     c = plan.council
-    if plan.modules.get("council"):
+    c.enabled = bool(plan.modules.get("council"))
+    if c.enabled:
+        note("warning", "The council simulates critics. It consults nobody, and it has not been shown to beat one plain prompt. "
+             "Its objections stay out of the report.")
+        if not c.roles:
+            c.roles = default_roles()
+            note("info", "Standard roles were added to the council.", fixed=True)
+        if not c.options:
+            c.options = ["The proposal as described", "Keep things as they are"]
+            note("info", "Two standard options were added. Replace them with yours.", fixed=True)
+        c.motion = c.motion or plan.objective[:200]
+        if c.protocol == "mamca":
+            c.protocol = "independent_chair"
+            note("info", "Weighted scoring by simulated roles was removed. To score options, use Options with real people.", fixed=True)
         if c.protocol not in PROTOCOLS:
-            note("warning", f"Unknown council protocol, using independent positions.", fixed=True)
+            note("warning", "Unknown council protocol, using independent positions.", fixed=True)
             c.protocol = "independent_chair"
         if len(c.roles) < 2:
             raise PolicyError("A council needs at least two roles.")
@@ -138,11 +160,8 @@ def enforce(plan: Plan, limits: Limits, corpus_chunks: int = 0) -> Plan:
         c.options = [o.strip() for o in c.options if o.strip()][: limits.max_council_options]
         if not c.options:
             raise PolicyError("The council needs at least one option to assess.")
-        if c.protocol == "mamca" and len(c.criteria) < 2:
-            c.criteria = (c.criteria + ["Effectiveness", "Cost", "Fairness"])[:3]
-            note("info", "MAMCA needs at least two criteria; defaults were added.", fixed=True)
         default_rounds = PROTOCOLS[c.protocol]["rounds"]
-        if c.protocol in ("independent_chair", "mamca"):
+        if c.protocol == "independent_chair":
             c.rounds = 1
         else:
             c.rounds = min(max(c.rounds or default_rounds, 2), limits.max_council_rounds)
@@ -165,16 +184,19 @@ def enforce(plan: Plan, limits: Limits, corpus_chunks: int = 0) -> Plan:
     # guardrails and gates
     g = plan.guardrails
     if g.citation_policy == "off":
-        note("warning", "Citation checking is off: claims in the report will not be verified.")
+        note("warning", "The citation check is off. Sentences in the report will not be compared with their passages.")
     g.max_llm_calls = min(max(g.max_llm_calls, 10), limits.max_llm_calls_per_run)
     g.max_minutes = min(max(g.max_minutes, 2), limits.max_run_minutes)
     verify = next(s for s in steps if s.kind == "verify")
-    if g.release_gate and not verify.gate:
-        verify.gate = True
-        note("info", "Release gate: a person approves the checked report before outputs are released.", "verify", True)
-    if not any(s.gate for s in steps):
-        verify.gate = True
-        note("warning", "At least one human gate is required; added before release.", "verify", True)
+    g.max_tokens = min(max(g.max_tokens, 20_000), limits.max_tokens_per_run)
+    retrieve = next(s for s in steps if s.kind == "retrieve")
+    retrieve.gate, verify.gate = g.evidence_gate, g.release_gate
+    if not g.evidence_gate or not g.release_gate:
+        which = "No person approves" + (" the evidence or the report" if not g.evidence_gate and not g.release_gate else
+                                        " the evidence" if not g.evidence_gate else " the report")
+        note("warning", f"{which}. Every page of the output will say so.")
+    for msg in use_warnings(plan.objective):
+        note("warning", msg)
 
     plan.steps = steps
     plan_like = plan.model_dump()

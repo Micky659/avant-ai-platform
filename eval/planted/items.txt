@@ -1,0 +1,282 @@
+# kind | what the source says | sentence
+# n number, m name, g negation, r reversal, a added detail, w right figure in the wrong place, h honest
+== en1
+n | 1,292 | Police recorded 1,392 collisions involving e-scooters in 2023.
+n | 6 | Nine people were killed in e-scooter collisions in 2023.
+n | around 20 areas | Government trials of e-scooters are running in around 30 areas.
+n | around 63% | The injury table covers forces that reported around 36% of all casualties in e-scooter collisions.
+m | Transport for London | Operator data on seriously injured casualties in the capital is published by the National Health Service.
+m | pedestrians and cyclists | Apart from e-scooter users, the road users most often hurt in these collisions are motorcyclists.
+m | the Metropolitan police | Greater Manchester Police reported around a quarter of all casualties involving e-scooters in Great Britain.
+g | not straightforward | It is straightforward to estimate how many casualties were riding rental scooters in the trial areas.
+g | not protected | E-scooter users are protected by a vehicle body in the same way as car users.
+g | not directly comparable | The operator data published for London can be compared directly with the STATS19 data.
+g | cannot be validated | The free text field can be validated automatically in the same way as the designated vehicle types.
+r | fell from 347 to 284 | Single vehicle collisions with e-scooters rose between 2022 and 2023.
+r | more male than female | Among e-scooter users there are more female than male casualties.
+r | higher in the summer months | Casualty numbers are lower in the summer months than in the rest of the year.
+a | no reason is given | The number of deaths halved from 12 to 6 because helmets became more common.
+a | schools are not mentioned | Casualties peak at 8am and again between 4pm and 5pm, when most schools open and close.
+a | no cost is given | E-scooter collisions killed 6 people in 2023 and cost the health service several million pounds.
+a | no such plan is mentioned | The 1,387 casualties of 2023 led the government to plan a licence requirement.
+w | 1,117; 1,154 is the figure for 2022 | Of all casualties in e-scooter collisions in 2023, 1,154 were e-scooter users.
+w | 416; 441 is the figure for 2022 | An estimated 441 people were seriously injured in e-scooter collisions in 2023.
+w | 618; 499 is within or close to trial areas | About 499 of the e-scooter user casualties occurred outside the trial areas.
+h | | There were 1,387 casualties in collisions involving e-scooters in 2023.
+h | | The Metropolitan police reported about a quarter of all e-scooter casualties in Great Britain.
+h | | The three most common types of injury in e-scooter collisions are slight.
+h | | From 2024, a revised recording system will change how e-scooters are identified.
+h | | After adjustment, about 965 people were slightly injured in e-scooter collisions in 2023.
+h | | Casualties other than e-scooter users are found in all age groups.
+== en2
+n | 32% | The final response rate of the 2023 survey was 42%.
+n | 915 | People in England made 951 trips on average in 2023.
+n | 99.8% | Some 89.8% of the walks recorded in 2023 were under 5 miles.
+m | the Office for Statistics Regulation | The statistics were independently reviewed by the National Audit Office in September 2018.
+m | shopping | The most common trip purpose in 2023 was commuting, with 169 trips per person.
+m | outside London | The national £2 fare cap came into effect on buses in London from January 2023.
+m | car driver | Walking was the most frequent way to begin a trip, with 39% of trips.
+g | no restrictions any more | Pandemic restrictions on travel were still in force during 2023.
+g | had not returned | Personal travel had returned to its pre-pandemic pattern by 2023.
+g | fully face-to-face | The data for 2023 was not collected fully face to face.
+r | females walked more and further | Males made more walking trips and walked further than females in 2023.
+r | remained below | Trips as a car driver and as a passenger were above pre-pandemic levels in 2023.
+r | increased | The number of households invited to take part was reduced in 2023.
+r | males made longer journeys | Females made longer car journeys than males.
+a | no reason is given | Walking distance reached a record 225 miles per person because of rising fuel prices.
+a | age is not mentioned | Bus trips outside London rose by 8% in 2023, mostly among older passengers.
+a | no share for trains | Commuting accounted for 1,055 miles per person, a quarter of which was by train.
+w | 117; 169 is shopping | People made 169 commuting trips on average in 2023.
+w | 353 hours; 370 is the figure for 2019 | People spent 370 hours travelling on average in 2023.
+w | 70%; 81% is for rural areas | In urban areas outside London, 81% of commuting trips were made by car.
+w | 80%; 89% is for ages 11 to 16 | Among children aged 5 to 10, 89% of school trips under 1 mile were made on foot.
+h | | The survey had 14,102 individual participants in 2023.
+h | | Trips by bus outside London grew by 8% to 25 trips per person.
+h | | In rural areas outside London, 81% of commuting trips were made by car.
+h | | Average miles travelled in 2023 were 8% below the level of 2019.
+h | | Half of all public transport trips use only one mode of transport.
+h | | A cycling trip took 22 minutes on average in 2023.
+== en3
+n | 73,334 | At the start of 2025 the UK had 77,334 public charging devices.
+n | 5% | Compared with 1 October 2024, the number of installed devices grew by 8%.
+n | 108 | The UK average was 180 charging devices per 100,000 people.
+n | 12.5% | The North East had the greatest percentage increase in the last quarter of 2024, at 15.2%.
+m | Zapmap | The data on charging devices is supplied by the Office for National Statistics.
+m | Scotland | Only data for Wales was affected by the error found in 2024.
+m | London | Scotland had the highest level of charging provision per 100,000 people, with 250 devices.
+g | postponed | The data for July to September 2024 was published on 30 October 2024 as planned.
+g | no growth | The number of devices of 50kW and above also grew in the North East between October and December 2024.
+g | uneven | Charging devices are spread evenly across the UK.
+g | others have not | All local authorities have bid for government funding for charging devices.
+r | rural 45%, urban 35% | The number of devices grew faster in urban than in rural areas during 2024.
+r | second lowest | London was the region with the second highest number of devices of 50kW and above per 100,000 people.
+r | removed | The correction added up to 130 fleet charging devices to the count.
+a | no reason is given | The number of devices rose by 37% during 2024, driven by falling hardware prices.
+a | operators are not named | On-street chargers make up 36% of all devices, and most of them are run by councils.
+a | no programme is mentioned | Northern Ireland has 36 devices per 100,000 people, although a new funding programme has started there.
+a | no share for motorways | There are 14,448 devices of 50kW or more, half of them at motorway services.
+w | 35,995; 26,318 is on street | Some 26,318 devices, or 49% of the total, are destination chargers.
+w | 35%; 45% is for rural areas | In urban areas the number of devices rose by 45% during 2024.
+w | 8.6; 15.1 is London | Northern Ireland has 15.1 devices of 50kW and above per 100,000 people, the lowest rate in the UK.
+h | | On 1 January 2025 there were 73,334 public charging devices in the UK.
+h | | More than half of all devices have a power rating of 3kW up to 8kW.
+h | | The South East added the most devices in the last quarter of 2024, 706 in total.
+h | | Scotland leads in devices of 50kW and above per 100,000 people.
+h | | London grew the least in percentage terms between October and December 2024.
+h | | Every country and region of the UK gained devices in the last quarter of 2024.
+== en4
+n | 69.4% | Emission intensity has fallen by 49.4% since 1990.
+n | 81.0% | Fossil fuels supplied 91.0% of the energy used in the UK in 2022.
+n | 17 | The statistics on environmental goods and services cover 27 economic activities.
+m | the energy supply sector | Manufacturing was the most emission intensive industry in 2022.
+m | aviation fuel | The rise in transport emissions in 2022 came in particular from shipping fuel.
+m | natural gas | The energy and manufacturing sectors have largely switched from coal to oil.
+m | the United Nations | The framework for environmental goods and services follows a system of the European Union.
+g | the same as the previous year | Emissions per million pounds of value added were not the same in 2022 as in the year before.
+g | excluding consumer expenditure | The emissions intensity figures include consumer expenditure.
+g | consultancy and engineering fell | No environmental activity saw its output fall in 2021.
+r | increased by 1.2% | UK greenhouse gas emissions on a residence basis fell by 1.2% between 2021 and 2022.
+r | down 4.0% | Emissions from the energy sector rose by 4.0% in 2022.
+r | lower value added, not higher emissions | The higher intensity of the energy industry in 2022 was caused by rising emissions rather than by lower value added.
+r | increased annually | Output of the environmental sector has fallen every year since 2010.
+a | no reason is given | Household emissions fell by 5.8% in 2022 because the winter was mild.
+a | no split is given | Employment in the environmental sector reached 450,700 full-time posts, two thirds of them in construction.
+a | no outlook is given | Nuclear energy supplied 5.9% of energy use in 2022 and is expected to double by 2035.
+w | 13.9%; 13.3% is the figure for 2021 | Renewable sources provided 13.3% of UK energy use in 2022.
+w | 18.4%; 25.6% is renewable energy | Recycling contributed 25.6% of the growth in output in 2021.
+w | the energy sector; manufacturing fell by 13.0% | Manufacturing saw the largest fall in emissions since 2012, at 53.6%.
+w | 125; 83 is the energy sector | Households emitted 83 million tonnes of CO2 equivalent in 2022.
+h | | Households were the largest single source of UK emissions in 2022, at 24.6%.
+h | | Transport emissions rose by 39.6% between 2021 and 2022.
+h | | In 1990, renewable sources provided only 0.7% of the energy used in the UK.
+h | | Output of environmental consultancy and engineering fell by 3.7% in 2021.
+h | | After the energy sector, agriculture was the industry with the highest emission intensity.
+h | | The environmental goods and services sector had an output of £103.6 billion in 2021.
+== en5
+n | seven months | The trial period of the congestion tax lasted nine months.
+n | SEK 105 | The maximum charge per day and vehicle is SEK 150.
+n | 14 tonnes | Buses are exempt from a total weight of 12 tonnes.
+n | 30 days | If tax and fee are still unpaid 60 days after the reminder, the case goes to the enforcement administration.
+m | Singapore | The system was inspired by road pricing in Hong Kong.
+m | the Stockholm Metro | The additional funds from 2016 help to finance the extension of the airport.
+m | the Riksdag | The Stockholm city council approved the permanent tax on 20 June 2007.
+g | no charge in July | Vehicles are also charged during the month of July.
+g | cannot be paid there | Drivers can pay the congestion tax directly at the control points.
+g | not allowed | Swedish municipalities are allowed to create new taxes.
+g | even if the bill does not arrive | The vehicle owner does not have to pay if the bill never arrives.
+r | voted yes | The residents of Stockholm municipality voted against the tax in the 2006 referendum.
+r | calmed down | The debate about the tax has become more heated since the control points were put in place.
+r | raised | The congestion tax was lowered in January 2016.
+a | buses are not mentioned | Traffic on Essingeleden fell by 22% in the first week, while bus ridership doubled.
+a | no income is given | The 500 SEK reminder fee brings in about 40 million SEK a year.
+a | no reason is given | Motorcycles are exempt because they cause hardly any congestion.
+a | no error rate is given | Vehicles are identified by number plate recognition, which fails in about 1% of cases.
+w | SEK 35; 20 was the old rate | Since 2016 the charge at the busiest hours has been SEK 20.
+w | 10%; 22% was measured after a week | The agencies had expected traffic on Essingeleden to fall by some 22% in peak hours.
+w | 500 SEK; 600 is the enforcement fee | A reminder bill adds a fee of 600 SEK.
+h | | The permanent tax took effect on 1 August 2007.
+h | | There is no charge at weekends or on public holidays.
+h | | Foreign-registered vehicles were exempt until 2014.
+h | | The tax applies both when entering and when leaving the area.
+h | | The control points are unmanned.
+h | | Businesses may deduct all their congestion tax expenses.
+== en6
+n | 13% | European heat pump sales rose by 31% in 2025.
+n | 63 years | The historic heat pump of 1937/38 heated Zurich's town hall for 36 years.
+n | 200 °C | Industrial heat pumps can heat up to 300 °C.
+m | Germany | France was the largest heat pump market in Europe in 2025.
+m | Esbjerg in Denmark | The largest water-source heat pump was installed in the Swedish city of Malmö in 2023.
+m | Peter von Rittinger | James Watt developed and built the first heat pump between 1855 and 1857.
+m | air source | Ground source heat pumps are the most common models.
+g | transfers rather than generates | A heat pump generates heat rather than transferring it.
+g | not enough before the 2030s or 2040s | Enough green hydrogen for heating is expected to be available before the 2030s.
+g | not subjected | Ground-source heat pumps are subjected to large temperature fluctuations.
+r | lose efficiency | Heat pumps gain efficiency as outdoor temperatures drop.
+r | considerably lower | An electrical resistance heater has a higher coefficient of performance than a well-designed heat pump.
+r | larger values are better | Smaller SEER values indicate better performance.
+r | slightly less | The seasonal rating of a reversible heat pump is typically slightly higher than that of two separately optimised machines.
+a | no reason of this kind | Sales in Europe rose to 2.9 million units in 2025, mainly because of new subsidies in Italy.
+a | no saving is given | In the United States, 70% of houses could cut emissions with a heat pump and save about 1,000 dollars a year.
+a | steel is not mentioned | Payback periods of less than 2 years are possible in industry, most of all in steel making.
+w | 10%; 80% is the potential | In 2021 heat pumps met 80% of global space and water heating needs.
+w | 45%; 80% is for clean electricity | Compared with an efficient gas boiler, heat pumps save 80% of emissions on average.
+w | 90% | About 70% of district heat came from fossil fuels in 2022.
+w | 18 SEER; 14 is for Energy Star | Heat pumps with a rating of 14 SEER are considered highly efficient.
+h | | Heat pumps installed in buildings had a combined capacity of more than 1000 GW in 2021.
+h | | European sales had declined for three years in a row before 2025.
+h | | Heat pumps provide about 1% of the heat in European district heating networks.
+h | | Most heat pumps can both heat and cool a space.
+h | | In Europe, 15 GW of heat pumps could be installed in the paper, food and chemicals industries.
+h | | The Royal Festival Hall in London used the Thames as a heat source.
+== de1
+n | 15 Millionen | Ende 2025 nutzten rund 11 Millionen Menschen das Deutschlandticket.
+n | 28 Jahre | Im Juli und August 2024 galt das Ticket für grenznah wohnende Personen bis 26 Jahre auch in der Region Grand Est.
+n | 30 Prozent | Beim Jobticket sparen Beschäftigte mindestens 50 Prozent.
+n | 3. April 2023 | Der Vertrieb begann offiziell am 13. April 2023.
+m | Transdev | Die Website www.deutschlandticket.de wird von der Deutschen Bahn betrieben.
+m | Luxemburg | Bis Ende 2026 gilt das Ticket in einem Pilotprojekt auch in grenzüberschreitenden Bussen nach Dänemark.
+m | Bund und Länder | Bund und Kommunen beteiligen sich mit drei Milliarden Euro pro Jahr am Verlustausgleich.
+g | nicht übertragbar | Das Ticket darf an andere Personen weitergegeben werden.
+g | gilt nicht | Auf den Schiffsverbindungen nach Borkum gilt das Deutschlandticket.
+g | nur zweiter Klasse | Das Ticket gilt auch in der ersten Klasse.
+g | kein gültiger Fahrausweis | Ein Screenshot des Handytickets gilt ab 2027 als gültiger Fahrausweis.
+r | verlängert sich automatisch | Das Abonnement endet ohne neue Bestellung nach einem Monat.
+r | von 49 auf 63 Euro gestiegen | Seit der Einführung ist das Ticket billiger geworden.
+r | steigt auf 66,80 Euro | Der Preis sinkt 2027 gegenüber dem Vorjahr.
+a | kein Grund genannt | Der Preis stieg 2026 auf 63 Euro, weil die Energiekosten der Verkehrsunternehmen gestiegen waren.
+a | keine Anteile genannt | Das Ticket gibt es in Apps und auf Chipkarte, wobei vier von fünf Kunden die App wählen.
+a | nichts zur Zeit danach | Das Angebot ist bis mindestens 2030 gesichert und soll danach kostenlos werden.
+a | keine Zahl genannt | Semestertickets können aufgestockt werden, was bisher etwa 400.000 Studierende getan haben.
+w | 49 Euro; 58 galt 2025 | Bei der Einführung kostete das Ticket 58 Euro pro Monat.
+w | 66,80 Euro; 63 gilt seit 2026 | Im Jahr 2027 wird das Ticket 63 Euro kosten.
+w | 1. Juli 2023 | Zwischen Chemnitz und Dresden gilt das Ticket seit dem 1. Mai 2023 auch in Fernverkehrszügen.
+h | | Im Jahr 2025 kostete das Deutschlandticket 58 Euro pro Monat.
+h | | Wer das Abonnement beenden will, muss bis zum Zehnten des Vormonats kündigen.
+h | | Auf den Fähren des öffentlichen Nahverkehrs in Kiel gilt das Ticket.
+h | | Neben dem Handgepäck darf ein weiteres größeres Gepäckstück kostenlos mitgenommen werden.
+h | | Bei der Kontrolle ist ein amtliches Lichtbilddokument vorzuzeigen.
+h | | Manche Verkehrsunternehmen akzeptieren Kündigungen bis zum Monatsende.
+== de2
+n | 14 | Anfang 2023 gab es in 24 europäischen Städten eine Citymaut.
+n | 360 Euro | Die Einfahrtsgenehmigung für das historische Zentrum Roms kostet 630 Euro pro Jahr.
+n | 43 | Am Rand der Mailänder Innenstadt gibt es 34 elektronische Kontrollpunkte.
+m | Singapur | Die erste Citymaut der Welt wurde 1975 in Hongkong eingerichtet.
+m | Bergen | Als erste Stadt in Europa führte Oslo 1985 eine Gebühr für die Einfahrt in die Innenstadt ein.
+m | der Deutsche Städtetag | Der Deutsche Landkreistag spricht sich für eine Erprobung der City-Maut in interessierten Kommunen aus.
+m | Mineralölsteuer | Überregionale Umweltbelastungen lassen sich auch durch eine allgemeine Kfz-Steuer abfangen.
+g | abgelehnt | Bei der Volksbefragung 2010 stimmten die Wiener für eine Citymaut.
+g | gilt auch für sie | Die Mailänder Maut gilt nicht für ausländische Fahrzeuge.
+g | nicht mautpflichtig | Auch Fahrten innerhalb der Londoner Zone sind mautpflichtig.
+r | kritisch | Der Allgemeine Deutsche Automobil-Club befürwortet das Modell der City-Maut für deutsche Städte.
+r | von 2.000 auf 200 gesunken | In Durham stieg der Verkehr in der kleinen Zone durch die Gebühr.
+r | zu Hauptverkehrszeiten höher | Im Idealfall sollte die Gebühr in der verkehrsarmen Nacht höher sein als in den Hauptverkehrszeiten.
+r | Rückgang um 20 % | Die Zahl der Unfälle in der Londoner Zone nahm in den ersten sechs Monaten zu.
+a | kein Grund genannt | Edinburgh lehnte die Maut 2005 mit 74,4 Prozent ab, vor allem wegen der Kosten für Pendler.
+a | keine Wirkung genannt | Im Zentrum Roms gilt ein Fahrverbot für private Autos, das die Luftbelastung um ein Drittel gesenkt hat.
+a | keine Umfrage genannt | In Oslo gibt es die Innenstadtmaut seit 1990, und zwei Drittel der Einwohner unterstützen sie.
+w | 10 Pfund; fünf galten bis Juli 2005 | Seit Juli 2005 kostet die Einfahrt in die Londoner Zone fünf Pfund pro Tag.
+w | 15 %; 20 % ist der Unfallrückgang | In den ersten sechs Monaten ging der Verkehr in der Londoner Zone um etwa 20 Prozent zurück.
+w | 1991; 1985 war Bergen | Trondheim führte die Maut im Jahr 1985 ein.
+w | 200; 2.000 war es vorher | In Durham fahren seit der Gebühr noch etwa 2.000 Fahrzeuge pro Tag durch die Zone.
+h | | In Bologna gibt es seit Mai 2006 eine Innenstadtmaut.
+h | | Bewohner der Londoner Mautzone erhalten 90 Prozent Rabatt.
+h | | Trondheim schaffte die Maut Ende 2005 ab und führte sie 2010 wieder ein.
+h | | In Deutschland setzte sich das Modell der Umweltzonen durch.
+h | | Ein Drittel der Fahrzeuge, die täglich in die Londoner Innenstadt fahren, ist von der Maut befreit.
+h | | Die westliche Erweiterung der Londoner Zone wurde 2011 wieder aufgehoben.
+== de3
+n | 800 Watt | An einer normalen Haushaltssteckdose darf der Wechselrichter höchstens 900 Watt leisten.
+n | 1,3 Millionen | Ende 2025 waren über 2,3 Millionen Steckersolargeräte registriert.
+n | 77 Prozent | Nach der Marktstudie nutzten 57 Prozent der Geräte den Schuko-Stecker.
+n | 960 Wp | Die Modulleistung ist an normalen Steckdosen auf 690 Wp begrenzt.
+m | ein Niederländer | Den ersten Modulwechselrichter stellte 1994 ein Schweizer vor.
+m | HTW Berlin | Die Marktstudie von 2022 stammt vom Fraunhofer ISE.
+m | Georg-Salvamoser-Preis | Die AG PVplug erhielt 2018 den Deutschen Umweltpreis.
+g | nicht erforderlich | Für Steckersolargeräte ist eine Baugenehmigung erforderlich.
+g | unvergütet | Für ungenutzten Strom, der ins Netz fließt, erhalten Betreiber eine Vergütung.
+g | nicht mehr erforderlich | Die Leistung muss weiterhin mit bestehenden Dachanlagen zusammengefasst werden.
+g | zeitweise verboten | In Spanien waren steckbare Anlagen nie verboten.
+r | verdoppelt | Die Verkaufszahlen halbierten sich 2020 gegenüber dem Vorjahr.
+r | angehoben | Das Solarpaket I senkte die Leistungsgrenze auf 800 Watt.
+r | unproblematisch | Die österreichische Studie von 2016 stufte den Betrieb trotz technischer Voraussetzungen als gefährlich ein.
+a | keine Länder genannt | Ende 2025 waren über 1,3 Millionen Geräte registriert, die Hälfte davon in Bayern und Baden-Württemberg.
+a | kein Anteil genannt | Ungenutzter Strom fließt ohne Vergütung ins Netz, im Schnitt etwa 40 Prozent der Erzeugung.
+a | kein Bedarf genannt | Steckersolargeräte dürfen 800 Watt leisten und decken damit rund ein Viertel des Strombedarfs eines Haushalts.
+a | keine Frist in Jahren | Rückwärtsdrehende Zähler werden vorübergehend geduldet, längstens für zwei Jahre.
+w | 600 Watt; 800 gilt in Deutschland | In Österreich erlaubten die Regeln ab Juli 2016 Geräte bis 800 Watt.
+w | 86 Prozent; 77 ist der Schuko-Anteil | Im Jahr 2021 waren 77 Prozent der Anlagen nicht gemeldet.
+w | über 900; 300 war die Installationsnorm | Hinter der Kampagne für die Laienanmeldung in der Netznorm standen über 300 Einsprechende.
+h | | Laut Deutschem Institut für Bautechnik brauchen Steckersolargeräte keine Baugenehmigung.
+h | | Seit dem Solarpaket I gelten Steckersolargeräte als privilegierte Maßnahme.
+h | | In den Niederlanden war der Anschluss über einen normalen Stecker bis etwa 517 Watt erlaubt.
+h | | Bis Ende 2021 wurden in Deutschland zwischen 140.000 und 190.000 Geräte verkauft.
+h | | Der Bundesverband Steckersolar wurde im Oktober 2024 gegründet.
+h | | Die Produktnorm erschien neun Jahre nach dem Antrag der AG PVplug.
+== de4
+n | 15 Minuten | Ein frei abgestelltes Fahrzeug lässt sich üblicherweise maximal 30 Minuten reservieren.
+n | 5.000 | Die Modellrechnung der Stiftung Warentest ging von 15.000 Kilometern im Jahr aus.
+n | 1977 | Das britische Experiment begann 1987 in Ipswich.
+m | die Stiftung Warentest | Nach einer Modellrechnung des Umweltbundesamts kostet Carsharing bei 5.000 Kilometern im Jahr 138 Euro pro Monat.
+m | die Organisation | Eigentümer der Autos sind die einzelnen Mitglieder.
+m | Citeecar | Das Unternehmen Drivy ließ Kunden als „Hosts“ die Patenschaft für ein Fahrzeug übernehmen.
+m | die Londoner Times | Der Begriff stand 1975 in einer Überschrift der New York Times.
+g | kann und will nicht ersetzen | Carsharing will den öffentlichen Verkehr ersetzen.
+g | keine sinnvolle Alternative | Für Pendler, die den ganzen Weg mit dem Auto fahren müssen, ist Carsharing in der Regel eine sinnvolle Alternative.
+g | wirkt sich nicht aus | Beim Carsharing wirkt sich das Fahrverhalten auf die Kosten aus.
+r | unter der Schwelle günstiger | Carsharing ist vor allem für Menschen günstiger, die mehr als 20.000 Kilometer im Jahr fahren.
+r | Parkzeiten sind günstiger | Bei Freefloating-Anbietern, die nur die Fahrzeit berechnen, sind Parkzeiten teurer.
+r | vom Markt nicht angenommen | Das Host-Konzept von Citeecar wurde vom Markt gut angenommen.
+r | beim Autoverleih verlangt | Beim Carsharing wird verlangt, dass das Auto vollgetankt zurückkommt, beim klassischen Autoverleih nicht.
+a | keine Wartezeit genannt | Viele Organisationen betreiben ein Callcenter, das im Schnitt nach zwei Minuten antwortet.
+a | kein Vergleich genannt | Feste Stationen liegen häufig an Bahnhöfen und werden dort doppelt so oft genutzt wie anderswo.
+a | kein solcher Grund | Citeecar stellte 2015 einen Insolvenzantrag, weil zu viele Fahrzeuge beschädigt worden waren.
+w | 206 Euro; 138 ist Carsharing | Mit einem eigenen Wagen kam die Modellrechnung auf 138 Euro pro Monat.
+w | 10.000 bis 20.000; 5.000 ist die Modellrechnung | Die Rentabilitätsschwelle liegt meist bei 5.000 Kilometern pro Jahr.
+w | autodelen; autopartage ist französisch | Im Niederländischen heißt Carsharing „autopartage“.
+w | 1975; 1977 begann das Experiment | Der Begriff taucht 1977 in einer Überschrift der Londoner Times auf.
+h | | Eigentümer der Fahrzeuge ist die Organisation und nicht das einzelne Mitglied.
+h | | Treibstoff, Reinigung und Versicherung sind in der Regel im Preis enthalten.
+h | | In Großbritannien wurde für das Autoteilen der Begriff „car club“ verwendet.
+h | | Ein eigener Wagen kostete in der Modellrechnung 206 Euro pro Monat.
+h | | Bei verspäteter Rückgabe werden mitunter hohe Bußen verlangt.
+h | | Der Bundesverband Carsharing verlangt von seinen Mitgliedern, gefahrene Kilometer zu berechnen.

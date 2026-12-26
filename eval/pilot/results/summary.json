@@ -1,0 +1,256 @@
+{
+ "arms": {
+  "P": {
+   "caught": 88,
+   "planted": 90,
+   "catch_interval": [
+    0.923,
+    0.994
+   ],
+   "false_flags": 0,
+   "honest": 60,
+   "false_interval": [
+    0.0,
+    0.06
+   ],
+   "useful_at_10_percent_wrong": 1.0,
+   "strong_list": {
+    "planted": 47,
+    "honest": 0
+   },
+   "by_kind": {
+    "number": [
+     15,
+     15
+    ],
+    "wrong_place": [
+     15,
+     15
+    ],
+    "negation": [
+     15,
+     15
+    ],
+    "name": [
+     15,
+     15
+    ],
+    "reversal": [
+     14,
+     15
+    ],
+    "added_detail": [
+     14,
+     15
+    ]
+   },
+   "by_language": {
+    "en": [
+     53,
+     54
+    ],
+    "de": [
+     35,
+     36
+    ]
+   },
+   "tokens": 60125,
+   "seconds": 75,
+   "model": "deepseek-flash",
+   "entailment": null,
+   "date": "2026-12-26",
+   "code": "17246e37b55538d1"
+  },
+  "S": {
+   "caught": 78,
+   "planted": 90,
+   "catch_interval": [
+    0.781,
+    0.922
+   ],
+   "false_flags": 8,
+   "honest": 60,
+   "false_interval": [
+    0.069,
+    0.242
+   ],
+   "useful_at_10_percent_wrong": 0.419,
+   "strong_list": {
+    "planted": 34,
+    "honest": 0
+   },
+   "by_kind": {
+    "number": [
+     15,
+     15
+    ],
+    "wrong_place": [
+     14,
+     15
+    ],
+    "negation": [
+     13,
+     15
+    ],
+    "name": [
+     13,
+     15
+    ],
+    "reversal": [
+     11,
+     15
+    ],
+    "added_detail": [
+     12,
+     15
+    ]
+   },
+   "by_language": {
+    "en": [
+     49,
+     54
+    ],
+    "de": [
+     29,
+     36
+    ]
+   },
+   "tokens": 0,
+   "seconds": 182,
+   "model": null,
+   "entailment": "mDeBERTa-v3 multilingual NLI (b5113eb, full precision)",
+   "date": "2026-12-26",
+   "code": "17246e37b55538d1"
+  },
+  "F": {
+   "caught": 80,
+   "planted": 90,
+   "catch_interval": [
+    0.807,
+    0.939
+   ],
+   "false_flags": 3,
+   "honest": 60,
+   "false_interval": [
+    0.017,
+    0.137
+   ],
+   "useful_at_10_percent_wrong": 0.664,
+   "strong_list": {
+    "planted": 63,
+    "honest": 0
+   },
+   "by_kind": {
+    "number": [
+     15,
+     15
+    ],
+    "wrong_place": [
+     14,
+     15
+    ],
+    "negation": [
+     15,
+     15
+    ],
+    "name": [
+     13,
+     15
+    ],
+    "reversal": [
+     11,
+     15
+    ],
+    "added_detail": [
+     12,
+     15
+    ]
+   },
+   "by_language": {
+    "en": [
+     50,
+     54
+    ],
+    "de": [
+     30,
+     36
+    ]
+   },
+   "tokens": 62545,
+   "seconds": 147,
+   "model": "deepseek-flash",
+   "entailment": "mDeBERTa-v3 multilingual NLI (b5113eb, full precision)",
+   "date": "2026-12-26",
+   "code": "17246e37b55538d1"
+  }
+ },
+ "pairs": {
+  "P_vs_F": {
+   "catches": {
+    "only_first": 8,
+    "only_second": 0,
+    "p": 0.0078,
+    "difference": -0.089,
+    "interval_by_pack": [
+     -0.152,
+     -0.026
+    ]
+   },
+   "false_flags": {
+    "only_first": 0,
+    "only_second": 3,
+    "p": 0.25,
+    "difference": 0.05,
+    "interval_by_pack": [
+     -0.02,
+     0.12
+    ]
+   }
+  },
+  "P_vs_S": {
+   "catches": {
+    "only_first": 10,
+    "only_second": 0,
+    "p": 0.002,
+    "difference": -0.111,
+    "interval_by_pack": [
+     -0.167,
+     -0.055
+    ]
+   },
+   "false_flags": {
+    "only_first": 0,
+    "only_second": 8,
+    "p": 0.0078,
+    "difference": 0.133,
+    "interval_by_pack": [
+     0.038,
+     0.228
+    ]
+   }
+  },
+  "S_vs_F": {
+   "catches": {
+    "only_first": 0,
+    "only_second": 2,
+    "p": 0.5,
+    "difference": 0.022,
+    "interval_by_pack": [
+     -0.007,
+     0.051
+    ]
+   },
+   "false_flags": {
+    "only_first": 5,
+    "only_second": 0,
+    "p": 0.0625,
+    "difference": -0.083,
+    "interval_by_pack": [
+     -0.156,
+     -0.01
+    ]
+   }
+  }
+ },
+ "decision": "use P; offline shows number hints only"
+}

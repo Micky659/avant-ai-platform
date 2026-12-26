@@ -1,0 +1,115 @@
+{
+ "id": "en6",
+ "lang": "en",
+ "title": "Heat pumps for buildings",
+ "split": "test",
+ "source": {
+  "file": "en6.md",
+  "title": "Heat pump",
+  "publisher": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Heat_pump",
+  "licence": "Text from Wikipedia contributors, licensed CC BY-SA 4.0. Shortened.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "The largest water-source heat pump was installed in the Danish city of Esbjerg in 2023 at a cost of 200 million euros.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no cost",
+   "id": "en6-01"
+  },
+  {
+   "text": "The maximum efficiency of a heat pump drops as the inside of the building gets warmer.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en6-02"
+  },
+  {
+   "text": "Heat pumps met about a tenth of global space and water heating needs in 2021, far below what they could cover.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en6-03"
+  },
+  {
+   "text": "Heat pumps usually do not reduce emissions.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "usually reduce",
+   "id": "en6-04"
+  },
+  {
+   "text": "France was the largest heat pump market in the region.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Germany",
+   "id": "en6-05"
+  },
+  {
+   "text": "For each kilowatt-hour of electricity, a heat pump can move between 1 and 4.5 kWh of heat into a building.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en6-06"
+  },
+  {
+   "text": "How climate-friendly a heat pump is depends on how its electricity is generated.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en6-07"
+  },
+  {
+   "text": "European sales reached 2.2 million units in 2025.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "2.9",
+   "id": "en6-08"
+  },
+  {
+   "text": "The historic heat pump in Zurich's town hall ran for 63 years before it was replaced.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en6-09"
+  },
+  {
+   "text": "A reversible heat pump is typically slightly more efficient than two separately optimised machines.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "slightly less",
+   "id": "en6-10"
+  },
+  {
+   "text": "European heat pump sales fell by 13% in 2025.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "rose",
+   "id": "en6-11"
+  },
+  {
+   "text": "European sales recovered in 2025 after falling three years in a row.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en6-12"
+  },
+  {
+   "text": "At an indoor temperature of 27 °C the maximum theoretical coefficient of performance is 28.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "10 at 27 °C; 28 at 7 °C",
+   "id": "en6-13"
+  },
+  {
+   "text": "The early water-source heat pump for the Geneva City Hall was designed by Peter von Rittinger.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Aurel Stodola",
+   "id": "en6-14"
+  },
+  {
+   "text": "The heat pump installed in Norwich in 1945 had an average thermal delivery of 234 kW.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "147 average; 234 peak",
+   "id": "en6-15"
+  }
+ ]
+}

@@ -4,15 +4,15 @@ responses are size-capped, and only same-site links one level deep are followed.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from urllib.parse import urljoin, urldefrag, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
 
-from ..guard.safety import UnsafeURL, check_url
+from ..guard.safety import PinnedTransport, UnsafeURL, check_url
 from .ingest import html_to_text, parse_file
 
-UA = "AvantAIBot/1.0 (+research prototype; respects small page budgets)"
+UA = "AvantBot/1.0 (fetches single pages that a user names)"
 
 
 @dataclass
@@ -25,7 +25,8 @@ class Page:
 def _get(url: str, allow_private: bool, max_bytes: int) -> httpx.Response:
     for _ in range(5):
         check_url(url, allow_private)
-        with httpx.stream("GET", url, headers={"User-Agent": UA}, timeout=20, follow_redirects=False) as r:
+        with httpx.Client(transport=PinnedTransport(allow_private), headers={"User-Agent": UA}, timeout=20,
+                          follow_redirects=False) as client, client.stream("GET", url) as r:
             if r.is_redirect:
                 url = urljoin(url, r.headers.get("location", ""))
                 continue
@@ -39,6 +40,19 @@ def _get(url: str, allow_private: bool, max_bytes: int) -> httpx.Response:
             r._content = bytes(body)  # keep the capped body on the response
             return r
     raise UnsafeURL("Too many redirects.")
+
+
+def download(url: str, allow_private: bool = False, max_kb: int = 5000) -> tuple[str, bytes]:
+    """One file for the checker, kept as it is: (file name with a known ending, bytes)."""
+    r = _get(urldefrag(url)[0], allow_private, max_kb * 1024)
+    kind = r.headers.get("content-type", "").lower()
+    name = urlparse(url).path.rsplit("/", 1)[-1] or urlparse(url).hostname or "page"
+    ending = ".pdf" if "pdf" in kind else ".html" if "html" in kind or "xml" in kind else ".txt" if "text/plain" in kind else ""
+    if name.lower().endswith((".pdf", ".docx", ".csv", ".md")) and not ending == ".html":
+        ending = ""
+    elif not ending:
+        raise UnsafeURL(f"{url} is neither a web page nor a readable document.")
+    return (name if not ending or name.lower().endswith(ending) else name + ending), r.content
 
 
 def fetch(url: str, max_pages: int = 3, allow_private: bool = False, max_kb: int = 1500) -> list[Page]:

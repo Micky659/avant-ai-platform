@@ -1,0 +1,2754 @@
+{
+ "answers": {
+  "20f2b7b4f97b2e6c91d4ce85": {
+   "doubtful": [
+    {
+     "draft_value": "National Audit Office",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "These are accredited official statistics and were independently reviewed by the Office for Statistics Regulation in September 2018.",
+     "source": "src_630ea32f",
+     "source_value": "Office for Statistics Regulation",
+     "why": "Source names the Office for Statistics Regulation, not the National Audit Office."
+    },
+    {
+     "draft_value": "Males made more walking trips and walked farther",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "In 2023, females of all ages made more walking trips on average and walked a greater distance than males, with the age group 30 to 39 making the most walking trips with 327 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "Females made more walking trips and walked farther",
+     "why": "Source says females, not males, made more walking trips and walked farther."
+    },
+    {
+     "draft_value": "6,500 miles in 2023",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "People travelled on average 5,974 miles in 2023, a 11% increase compared to 2022 (5,373 miles on average) but a decrease of 8% compared to 2019 (6,500 miles on average).",
+     "source": "src_630ea32f",
+     "source_value": "5,974 miles in 2023",
+     "why": "6,500 miles was the 2019 figure; 2023 was 5,974 miles."
+    },
+    {
+     "draft_value": "169 commuting trips",
+     "id": "c005",
+     "problem": "contradicted",
+     "quote": "This was followed by commuting with 117 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "117 commuting trips",
+     "why": "Source gives 117 commuting trips; 169 was shopping."
+    },
+    {
+     "draft_value": "117 shopping trips",
+     "id": "c006",
+     "problem": "contradicted",
+     "quote": "The most common trip purpose in 2023 was for shopping with 169 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "169 shopping trips",
+     "why": "Source gives 169 shopping trips; 117 was commuting."
+    },
+    {
+     "draft_value": "Restrictions still in force in 2023",
+     "id": "c008",
+     "problem": "contradicted",
+     "quote": "During 2023, there were no longer any restrictions due to the pandemic, therefore these trends offer an insight into how personal travel compared to 2019.",
+     "source": "src_630ea32f",
+     "source_value": "No pandemic restrictions in 2023",
+     "why": "Source says no pandemic restrictions remained in 2023."
+    },
+    {
+     "draft_value": "Males of all ages made more walking trips and walked farther",
+     "id": "c009",
+     "problem": "contradicted",
+     "quote": "In 2023, females of all ages made more walking trips on average and walked a greater distance than males, with the age group 30 to 39 making the most walking trips with 327 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "Females of all ages made more walking trips and walked farther",
+     "why": "Source says females of all ages made more walking trips and walked farther."
+    },
+    {
+     "draft_value": "record due to rising fuel prices",
+     "id": "c010",
+     "problem": "not_in_sources",
+     "quote": "Average walking distance travelled was the highest on record since 2002 with 225 miles per person.",
+     "source": "src_630ea32f",
+     "source_value": "225 miles highest on record since 2002",
+     "why": "Source gives the record but does not mention rising fuel prices."
+    },
+    {
+     "draft_value": "47% applies to ages 5 to 10",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "Secondary school children (aged 11 to 16) made 35% of trips to and from school which are 2 to under 5 miles in length by bus, and 47% of trips to and from school which are 5 miles and over in length by bus.",
+     "source": "src_630ea32f",
+     "source_value": "47% applies to ages 11 to 16",
+     "why": "47% refers to secondary children aged 11 to 16, not 5 to 10."
+    },
+    {
+     "draft_value": "quarter by train",
+     "id": "c015",
+     "problem": "not_in_sources",
+     "quote": "Commuting accounted for the longest distance travelled with 1,055 miles per person.",
+     "source": "src_630ea32f",
+     "source_value": "1,055 commuting miles, no train share",
+     "why": "Source gives 1,055 miles but no train share."
+    },
+    {
+     "draft_value": "Not fully face-to-face in 2023",
+     "id": "c017",
+     "problem": "contradicted",
+     "quote": "NTS 2023 was the first year since 2019 to operate with a fully face-to-face data collection.",
+     "source": "src_630ea32f",
+     "source_value": "Fully face-to-face in 2023",
+     "why": "Source says 2023 was fully face-to-face."
+    },
+    {
+     "draft_value": "Above pre-pandemic levels",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "In 2023, average trips increased for both car drivers and passengers [footnote 1] to 363 trips per person and 185 trips per person respectively, however, these remained below pre-pandemic levels.",
+     "source": "src_630ea32f",
+     "source_value": "Below pre-pandemic levels",
+     "why": "Source says both remained below pre-pandemic levels."
+    },
+    {
+     "draft_value": "89% for ages 5 to 10",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "Most trips to and from school for trip length of under 1 mile were made by walking (80% for children aged 5 to 10 and 89% for children aged 11 to 16) in 2023.",
+     "source": "src_630ea32f",
+     "source_value": "80% for ages 5 to 10",
+     "why": "89% applies to ages 11 to 16; ages 5 to 10 figure was 80%."
+    },
+    {
+     "draft_value": "Returned to pre-pandemic pattern",
+     "id": "c020",
+     "problem": "contradicted",
+     "quote": "The National Travel Survey has found that, broadly, personal travel increased in 2023 but had not returned to pre-pandemic trends.",
+     "source": "src_630ea32f",
+     "source_value": "Had not returned to pre-pandemic trends",
+     "why": "Source says travel had not returned to pre-pandemic trends."
+    },
+    {
+     "draft_value": "74% higher after cash payment introduced",
+     "id": "c021",
+     "problem": "not_in_sources",
+     "quote": "This means that the number of individuals responding was 74% higher than in 2022 (8,087 individuals), with 14,102 individuals participating in the survey in 2023.",
+     "source": "src_630ea32f",
+     "source_value": "74% higher after more households invited",
+     "why": "Source attributes the rise to more invited households, not a cash payment."
+    },
+    {
+     "draft_value": "mostly among older passengers",
+     "id": "c022",
+     "problem": "not_in_sources",
+     "quote": "Average trips by buses outside London increased by 8% in 2023 compared to 2022 with 25 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "8% increase outside London",
+     "why": "Source gives the increase but says nothing about older passengers."
+    },
+    {
+     "draft_value": "81% urban",
+     "id": "c024",
+     "problem": "contradicted",
+     "quote": "Outside London, residents in England relied on cars for commuting, with 70% of commuting trips made by car by residents from urban areas outside London, and this increased to 81% by residents in rural areas (excluding London).",
+     "source": "src_630ea32f",
+     "source_value": "70% urban, 81% rural",
+     "why": "Urban areas outside London had 70%; 81% was rural."
+    },
+    {
+     "draft_value": "Not increased versus 2019",
+     "id": "c025",
+     "problem": "contradicted",
+     "quote": "Walking trips continued to show an increase of 5% compared to 2019 levels with 263 walking trips per person in 2023, similar to 2022 (267 trips per person).",
+     "source": "src_630ea32f",
+     "source_value": "Up 5% versus 2019",
+     "why": "Source says walking trips were up 5% compared with 2019."
+    },
+    {
+     "draft_value": "370 hours in 2023",
+     "id": "c028",
+     "problem": "contradicted",
+     "quote": "People spent 353 hours on average travelling in 2023, an increase of 9% compared to 2022 (324 hours on average) but a 5% decrease compared to 2019 (370 hours on average).",
+     "source": "src_630ea32f",
+     "source_value": "353 hours in 2023",
+     "why": "370 hours was the 2019 figure; 2023 was 353 hours."
+    },
+    {
+     "draft_value": "Reduced",
+     "id": "c029",
+     "problem": "contradicted",
+     "quote": "The number of households invited to take part in the NTS was increased in 2023.",
+     "source": "src_630ea32f",
+     "source_value": "Increased",
+     "why": "Source says invited households increased, not reduced."
+    },
+    {
+     "draft_value": "driven mainly by retired people",
+     "id": "c031",
+     "problem": "not_in_sources",
+     "quote": "Average walking distance travelled was the highest on record since 2002 with 225 miles per person.",
+     "source": "src_630ea32f",
+     "source_value": "Highest on record since 2002, 225 miles",
+     "why": "Source gives the record but does not say retired people drove it."
+    },
+    {
+     "draft_value": "Females made longer car journeys",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "Females made more car trips than males, however, males made longer car journeys than females.",
+     "source": "src_630ea32f",
+     "source_value": "Males made longer car journeys",
+     "why": "Source says males made longer car journeys than females."
+    },
+    {
+     "draft_value": "In London",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "This may have at least partially been impacted by the national £2 bus fare cap which came into effect on buses outside London from January 2023 under the previous government.",
+     "source": "src_630ea32f",
+     "source_value": "Outside London",
+     "why": "Source says the £2 cap applied to buses outside London."
+    },
+    {
+     "draft_value": "951 trips",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "People made 915 trips on average in 2023, or 18 trips a week.",
+     "source": "src_630ea32f",
+     "source_value": "915 trips",
+     "why": "Source says 915 trips, not 951."
+    },
+    {
+     "draft_value": "42%",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "The final response rate for NTS 2023 was 32%.",
+     "source": "src_630ea32f",
+     "source_value": "32%",
+     "why": "Source gives 32%, not 42%."
+    },
+    {
+     "draft_value": "89.8%",
+     "id": "c038",
+     "problem": "contradicted",
+     "quote": "Nearly all walks recorded in the NTS were under 5 miles in 2023 (99.8%).",
+     "source": "src_630ea32f",
+     "source_value": "99.8%",
+     "why": "Source gives 99.8%, not 89.8%."
+    },
+    {
+     "draft_value": "Did not remain similar",
+     "id": "c039",
+     "problem": "contradicted",
+     "quote": "Trip rates on London buses have remained similar in 2023 to 2022 with 14 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "Remained similar",
+     "why": "Source says London bus trip rates remained similar to 2022."
+    },
+    {
+     "draft_value": "Commuting, 169 trips",
+     "id": "c040",
+     "problem": "contradicted",
+     "quote": "The most common trip purpose in 2023 was for shopping with 169 trips per person.",
+     "source": "src_630ea32f",
+     "source_value": "Shopping, 169 trips",
+     "why": "Source says shopping was most common with 169 trips."
+    },
+    {
+     "draft_value": "Walking, 39%",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "Car driver was the most frequent mode to begin a trip, with 39% of trips.",
+     "source": "src_630ea32f",
+     "source_value": "Car driver, 39%",
+     "why": "Source says car driver was most frequent with 39%."
+    },
+    {
+     "draft_value": "335 hours",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "People spent 353 hours on average travelling in 2023, an increase of 9% compared to 2022 (324 hours on average) but a 5% decrease compared to 2019 (370 hours on average).",
+     "source": "src_630ea32f",
+     "source_value": "353 hours",
+     "why": "Source gives 353 hours, not 335."
+    }
+   ]
+  },
+  "42902c06b8863ebebb4980ec": {
+   "doubtful": [
+    {
+     "draft_value": "Dänemark",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "Bis Ende 2026 kann man im Rahmen eines Pilotprojekts mit dem Deutschlandticket grenzüberschreitende Busse des Nahverkehrs nach Luxemburg benutzen.",
+     "source": "src_36b62144",
+     "source_value": "Luxemburg",
+     "why": "Source names Luxembourg, not Denmark."
+    },
+    {
+     "draft_value": "Preis sinkt 2027",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "58 Euro im Jahr 2025, 63 Euro seit Januar 2026 und wird 2027 66,80 Euro kosten.",
+     "source": "src_36b62144",
+     "source_value": "66,80 Euro in 2027",
+     "why": "Source shows a rise from 63 to 66.80 euros."
+    },
+    {
+     "draft_value": "Stralsund–Berlin",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "Stralsund–Rostock",
+     "source": "src_36b62144",
+     "source_value": "Stralsund–Rostock",
+     "why": "Source permits Stralsund–Rostock, not Stralsund–Berlin."
+    },
+    {
+     "draft_value": "Bund und Kommunen",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "Bund und Länder beteiligen sich an der Finanzierung aus ihren Haushalten mit drei Milliarden Euro pro Jahr als Verlustausgleich für die Verkehrsunternehmen.",
+     "source": "src_36b62144",
+     "source_value": "Bund und Länder",
+     "why": "Source says federal and state governments, not municipalities."
+    },
+    {
+     "draft_value": "",
+     "id": "c006",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Five-percent cap is not in source."
+    },
+    {
+     "draft_value": "",
+     "id": "c007",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Four-in-five app usage is not in source."
+    },
+    {
+     "draft_value": "58 Euro",
+     "id": "c008",
+     "problem": "contradicted",
+     "quote": "Es kostete zu Anfang in der allgemeinen Version 49 Euro pro Monat („49-Euro-Ticket“)",
+     "source": "src_36b62144",
+     "source_value": "49 Euro",
+     "why": "Source says initial price was 49 euros."
+    },
+    {
+     "draft_value": "gültiger Fahrausweis",
+     "id": "c010",
+     "problem": "contradicted",
+     "quote": "Zum 1. Januar 2027 werden die Tarifbestimmungen des Deutschlandtickets um die explizite Definition ergänzt, dass ein „Ausdruck, ein Screenshot oder eine sonstige Vervielfältigung des Handytickets“ keinen gültigen Fahrausweis darstellen.",
+     "source": "src_36b62144",
+     "source_value": "kein gültiger Fahrausweis",
+     "why": "Source explicitly says screenshots are not valid."
+    },
+    {
+     "draft_value": "2035",
+     "id": "c011",
+     "problem": "contradicted",
+     "quote": "Das Ticket ist mindestens bis zum Jahr 2030 gesichert.",
+     "source": "src_36b62144",
+     "source_value": "2030",
+     "why": "Source gives 2030, not 2035."
+    },
+    {
+     "draft_value": "gilt",
+     "id": "c013",
+     "problem": "contradicted",
+     "quote": "Auch für die Schiffsverbindungen nach Borkum und die Borkumer Kleinbahn gilt es nicht, seit 2026 auch nicht mehr in Bussen auf Borkum.",
+     "source": "src_36b62144",
+     "source_value": "gilt nicht",
+     "why": "Source explicitly excludes Borkum ship connections."
+    },
+    {
+     "draft_value": "63 Euro in 2025",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "58 Euro im Jahr 2025, 63 Euro seit Januar 2026",
+     "source": "src_36b62144",
+     "source_value": "58 Euro in 2025",
+     "why": "Source says 58 euros in 2025."
+    },
+    {
+     "draft_value": "63 Euro in 2027",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "63 Euro seit Januar 2026 und wird 2027 66,80 Euro kosten.",
+     "source": "src_36b62144",
+     "source_value": "66,80 Euro in 2027",
+     "why": "Source gives 66.80 euros for 2027."
+    },
+    {
+     "draft_value": "nicht enthalten",
+     "id": "c017",
+     "problem": "contradicted",
+     "quote": "Das Deutschlandticket ist in der Bahncard 100 eingeschlossen.",
+     "source": "src_36b62144",
+     "source_value": "eingeschlossen",
+     "why": "Source says it is included."
+    },
+    {
+     "draft_value": "mindestens 50 Prozent",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "entspricht mindestens 30 Prozent Ermäßigung für den Arbeitnehmer",
+     "source": "src_36b62144",
+     "source_value": "mindestens 30 Prozent",
+     "why": "Source gives at least 30 percent, not 50."
+    },
+    {
+     "draft_value": "",
+     "id": "c020",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "400,000 figure is not in source."
+    },
+    {
+     "draft_value": "mindestens 30 Prozent",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "sofern der Arbeitgeber einen Zuschuss in Höhe von mindestens 25 Prozent des Ausgabepreises zahlt.",
+     "source": "src_36b62144",
+     "source_value": "mindestens 25 Prozent",
+     "why": "Source requires at least 25 percent employer subsidy."
+    },
+    {
+     "draft_value": "billiger geworden",
+     "id": "c022",
+     "problem": "contradicted",
+     "quote": "Es kostete zu Anfang in der allgemeinen Version 49 Euro pro Monat („49-Euro-Ticket“), 58 Euro im Jahr 2025, 63 Euro seit Januar 2026 und wird 2027 66,80 Euro kosten.",
+     "source": "src_36b62144",
+     "source_value": "49, 58, 63, 66,80 Euro",
+     "why": "Source prices increased over time."
+    },
+    {
+     "draft_value": "weitergegeben",
+     "id": "c023",
+     "problem": "contradicted",
+     "quote": "Das Deutschlandticket ist personengebunden und nicht übertragbar.",
+     "source": "src_36b62144",
+     "source_value": "nicht übertragbar",
+     "why": "Source says it is not transferable."
+    },
+    {
+     "draft_value": "rund 11 Millionen",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "wurde Ende 2025 von circa 15 Millionen Menschen genutzt.",
+     "source": "src_36b62144",
+     "source_value": "circa 15 Millionen",
+     "why": "Source gives about 15 million users."
+    },
+    {
+     "draft_value": "1. Mai 2023",
+     "id": "c027",
+     "problem": "contradicted",
+     "quote": "Chemnitz–Dresden, seit 1. Juli 2023",
+     "source": "src_36b62144",
+     "source_value": "1. Juli 2023",
+     "why": "Source gives 1 July 2023."
+    },
+    {
+     "draft_value": "",
+     "id": "c028",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Predominantly commuters claim is not in source."
+    },
+    {
+     "draft_value": "Preis gesunken",
+     "id": "c029",
+     "problem": "contradicted",
+     "quote": "Es kostete zu Anfang in der allgemeinen Version 49 Euro pro Monat („49-Euro-Ticket“), 58 Euro im Jahr 2025, 63 Euro seit Januar 2026 und wird 2027 66,80 Euro kosten.",
+     "source": "src_36b62144",
+     "source_value": "Preis gestiegen",
+     "why": "Source shows prices rose after introduction."
+    },
+    {
+     "draft_value": "Deutsche Bahn",
+     "id": "c030",
+     "problem": "contradicted",
+     "quote": "Die Website www.deutschlandticket.de wird vom privaten Bahnunternehmen Transdev betrieben.",
+     "source": "src_36b62144",
+     "source_value": "Transdev",
+     "why": "Source names Transdev as operator."
+    },
+    {
+     "draft_value": "13. April 2023",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "Der Vertrieb begann offiziell am 3. April 2023.",
+     "source": "src_36b62144",
+     "source_value": "3. April 2023",
+     "why": "Source gives 3 April, not 13 April."
+    },
+    {
+     "draft_value": "endet ohne neue Bestellung",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "Das Abonnement verlängert sich automatisch um einen weiteren Monat, sofern es nicht bis zum Zehnten des Vormonats gekündigt wurde.",
+     "source": "src_36b62144",
+     "source_value": "automatische Verlängerung",
+     "why": "Source says it renews automatically unless cancelled."
+    },
+    {
+     "draft_value": "erste Klasse",
+     "id": "c037",
+     "problem": "contradicted",
+     "quote": "Das Deutschlandticket gilt für die Fahrt zweiter Klasse in fast allen Nahverkehrsmitteln in Deutschland",
+     "source": "src_36b62144",
+     "source_value": "zweite Klasse",
+     "why": "Source limits it to second class."
+    },
+    {
+     "draft_value": "gilt nicht in Hamburg",
+     "id": "c038",
+     "problem": "contradicted",
+     "quote": "Das Deutschlandticket gilt auf den Fähren des öffentlichen Nahverkehrs in Berlin, Hamburg, Lübeck und Kiel.",
+     "source": "src_36b62144",
+     "source_value": "gilt in Hamburg",
+     "why": "Source explicitly includes Hamburg ferries."
+    },
+    {
+     "draft_value": "",
+     "id": "c039",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Energy-cost reason is not in source."
+    },
+    {
+     "draft_value": "bis 26 Jahre",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "In den Jahren 2024, 2025 und 2026 galt das Deutschlandticket für Personen bis zu einem Alter von 28 Jahren, die in grenznahen Bundesländern wohnen, jeweils in den Monaten Juli und August auch in Nahverkehrszügen der französischen Region Grand Est.",
+     "source": "src_36b62144",
+     "source_value": "bis 28 Jahre",
+     "why": "Source gives age up to 28."
+    },
+    {
+     "draft_value": "",
+     "id": "c042",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Free-of-charge plan after 2030 is not in source."
+    }
+   ]
+  },
+  "524b84c809e14f6e3b924064": {
+   "doubtful": [
+    {
+     "draft_value": "TU München",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "Eine 2022 von der HTW Berlin veröffentlichte Marktstudie ermittelte erstmals, dass bis Ende 2021 zwischen 140.000 und 190.000 Steckersolargeräte in Deutschland verkauft worden waren",
+     "source": "src_51bb3c8d",
+     "source_value": "HTW Berlin",
+     "why": "Quelle nennt HTW Berlin, nicht TU München."
+    },
+    {
+     "draft_value": "längstens zwei Jahre",
+     "id": "c002",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_51bb3c8d",
+     "source_value": "keine Frist genannt",
+     "why": "Zweijahresgrenze steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "halbierten sich",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "die Verkaufszahlen hatten sich 2020 gegenüber dem Vorjahr verdoppelt",
+     "source": "src_51bb3c8d",
+     "source_value": "verdoppelt",
+     "why": "Quelle sagt verdoppelt, nicht halbiert."
+    },
+    {
+     "draft_value": "Vergütung",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "ungenutzte Elektrizität fließt vom Anschluss des Verbrauchers unvergütet in das öffentliche Netz.",
+     "source": "src_51bb3c8d",
+     "source_value": "unvergütet",
+     "why": "Quelle sagt unvergütet."
+    },
+    {
+     "draft_value": "halbierten sich",
+     "id": "c005",
+     "problem": "contradicted",
+     "quote": "die Verkaufszahlen hatten sich 2020 gegenüber dem Vorjahr verdoppelt",
+     "source": "src_51bb3c8d",
+     "source_value": "verdoppelt",
+     "why": "Quelle sagt verdoppelt, nicht halbiert."
+    },
+    {
+     "draft_value": "muss weiterhin zusammengefasst werden",
+     "id": "c008",
+     "problem": "contradicted",
+     "quote": "eine Leistungszusammenfassung mit bestehenden PV-Dachanlagen ist nicht mehr erforderlich",
+     "source": "src_51bb3c8d",
+     "source_value": "nicht mehr erforderlich",
+     "why": "Quelle sagt Zusammenfassung nicht mehr erforderlich."
+    },
+    {
+     "draft_value": "Baugenehmigung erforderlich",
+     "id": "c011",
+     "problem": "contradicted",
+     "quote": "dass für Steckersolargeräte keine Baugenehmigung erforderlich ist",
+     "source": "src_51bb3c8d",
+     "source_value": "keine Baugenehmigung erforderlich",
+     "why": "Quelle sagt keine Baugenehmigung erforderlich."
+    },
+    {
+     "draft_value": "Fraunhofer ISE",
+     "id": "c012",
+     "problem": "contradicted",
+     "quote": "Eine 2022 von der HTW Berlin veröffentlichte Marktstudie",
+     "source": "src_51bb3c8d",
+     "source_value": "HTW Berlin",
+     "why": "Quelle nennt HTW Berlin, nicht Fraunhofer ISE."
+    },
+    {
+     "draft_value": "über 300 Einsprechende",
+     "id": "c013",
+     "problem": "contradicted",
+     "quote": "Mit dem Rückenwind einer weiteren Kampagne mit über 900 Einsprechenden verhandelte Marcus Vietzke die Laienanmeldung von Steckdosen-Solargeräten bis 600 Watt in die Netznorm VDE-AR-N 4105:2018-11.",
+     "source": "src_51bb3c8d",
+     "source_value": "über 900 Einsprechende",
+     "why": "Quelle nennt für diese Kampagne über 900 Einsprechende."
+    },
+    {
+     "draft_value": "rund ein Viertel des Strombedarfs",
+     "id": "c014",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_51bb3c8d",
+     "source_value": "keine Angabe",
+     "why": "Viertel des Haushaltsbedarfs ist nicht belegt."
+    },
+    {
+     "draft_value": "zulässig",
+     "id": "c015",
+     "problem": "contradicted",
+     "quote": "das Bayerische Staatsministerium für Wirtschaft stufte sie als unzulässig ein und warnte vor angeblichen Gefahren.",
+     "source": "src_51bb3c8d",
+     "source_value": "unzulässig",
+     "why": "Quelle sagt unzulässig, nicht zulässig."
+    },
+    {
+     "draft_value": "gefährlich",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "Die 2016 veröffentlichte Studie kam zu dem Schluss, dass der Betrieb bei Einhaltung bestimmter technischer Voraussetzungen unproblematisch sei.",
+     "source": "src_51bb3c8d",
+     "source_value": "unproblematisch",
+     "why": "Quelle nennt den Betrieb unproblematisch, nicht gefährlich."
+    },
+    {
+     "draft_value": "über 2.000 Mitglieder",
+     "id": "c017",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_51bb3c8d",
+     "source_value": "keine Mitgliederzahl genannt",
+     "why": "Mitgliederzahl fehlt in der Quelle."
+    },
+    {
+     "draft_value": "800 Watt",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "Infolgedessen öffnete die E-Control im Juli 2016 ihre Technischen und Organisatorischen Regeln (TOR) für Steckersolargeräte bis 600 Watt.",
+     "source": "src_51bb3c8d",
+     "source_value": "600 Watt",
+     "why": "Quelle nennt 600 Watt, nicht 800 Watt."
+    },
+    {
+     "draft_value": "senkte",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "Die Leistungsgrenze wurde auf 800 Watt angehoben",
+     "source": "src_51bb3c8d",
+     "source_value": "angehoben",
+     "why": "Quelle sagt angehoben, nicht gesenkt."
+    },
+    {
+     "draft_value": "Hälfte in Bayern und Baden-Württemberg",
+     "id": "c020",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_51bb3c8d",
+     "source_value": "keine regionale Aufschlüsselung",
+     "why": "Verteilung auf Bayern und Baden-Württemberg fehlt."
+    },
+    {
+     "draft_value": "57 Prozent",
+     "id": "c022",
+     "problem": "contradicted",
+     "quote": "Trotz Normverstoß nutzten 77 Prozent der Geräte den Schuko-Stecker",
+     "source": "src_51bb3c8d",
+     "source_value": "77 Prozent",
+     "why": "Quelle nennt 77 Prozent, nicht 57 Prozent."
+    },
+    {
+     "draft_value": "nie verboten",
+     "id": "c023",
+     "problem": "contradicted",
+     "quote": "Daraufhin wurden die Anlagen in Spanien zeitweise per königlichem Dekret verboten.",
+     "source": "src_51bb3c8d",
+     "source_value": "zeitweise verboten",
+     "why": "Quelle sagt zeitweises Verbot in Spanien."
+    },
+    {
+     "draft_value": "Schweizer",
+     "id": "c024",
+     "problem": "contradicted",
+     "quote": "1994 stellte der Niederländer Henk Oldenkamp auf der IEEE First World Conference on Photovoltaic Energy Conversion den ersten Modulwechselrichter (OK4) vor.",
+     "source": "src_51bb3c8d",
+     "source_value": "Niederländer",
+     "why": "Quelle nennt einen Niederländer, keinen Schweizer."
+    },
+    {
+     "draft_value": "erlaubte nicht",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "In den Niederlanden erlaubte die Installationsnorm NEN 1010:2007 ausdrücklich den Anschluss von PV-Anlagen bis 2,25 Ampere (ca. 517 Watt) über einen normalen Stecker.",
+     "source": "src_51bb3c8d",
+     "source_value": "ausdrücklich erlaubt",
+     "why": "Quelle sagt ausdrücklich erlaubt."
+    },
+    {
+     "draft_value": "77 Prozent",
+     "id": "c028",
+     "problem": "contradicted",
+     "quote": "der Anteil nicht gemeldeter Anlagen lag 2021 bei 86 Prozent",
+     "source": "src_51bb3c8d",
+     "source_value": "86 Prozent",
+     "why": "Quelle nennt 86 Prozent nicht gemeldeter Anlagen."
+    },
+    {
+     "draft_value": "mit 50.000 Euro dotiert",
+     "id": "c029",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_51bb3c8d",
+     "source_value": "keine Dotierung genannt",
+     "why": "Preisgeld von 50.000 Euro steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "keine erforderlich",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "Soll mehr Solarleistung eingekoppelt werden, ist eine Energiesteckvorrichtung (Wieland-Steckdose) oder ein Sicherheitssystem (z. B. ready2plugin) erforderlich.",
+     "source": "src_51bb3c8d",
+     "source_value": "erforderlich",
+     "why": "Quelle verlangt Energiesteckvorrichtung oder Sicherheitssystem."
+    },
+    {
+     "draft_value": "über 2,3 Millionen",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "Ende 2025 waren über 1,3 Millionen Steckersolargeräte im Marktstammdatenregister registriert",
+     "source": "src_51bb3c8d",
+     "source_value": "über 1,3 Millionen",
+     "why": "Quelle nennt 1,3 Millionen."
+    },
+    {
+     "draft_value": "77 Prozent",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "der Anteil nicht gemeldeter Anlagen lag 2021 bei 86 Prozent",
+     "source": "src_51bb3c8d",
+     "source_value": "86 Prozent",
+     "why": "Quelle nennt 86 Prozent."
+    },
+    {
+     "draft_value": "690 Wp",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "sofern die Wechselrichterleistung auf 800 Watt und die Modulleistung auf 960 Wp begrenzt ist",
+     "source": "src_51bb3c8d",
+     "source_value": "960 Wp",
+     "why": "Quelle nennt 960 Wp Modulleistung."
+    },
+    {
+     "draft_value": "Deutscher Umweltpreis",
+     "id": "c039",
+     "problem": "contradicted",
+     "quote": "Für diese ehrenamtliche Pionierarbeit erhielt die AG PVplug 2018 den Georg-Salvamoser-Preis.",
+     "source": "src_51bb3c8d",
+     "source_value": "Georg-Salvamoser-Preis",
+     "why": "Quelle nennt den Georg-Salvamoser-Preis."
+    },
+    {
+     "draft_value": "690 Wp",
+     "id": "c040",
+     "problem": "contradicted",
+     "quote": "sofern die Wechselrichterleistung auf 800 Watt und die Modulleistung auf 960 Wp begrenzt ist",
+     "source": "src_51bb3c8d",
+     "source_value": "960 Wp",
+     "why": "Quelle nennt 960 Wp, nicht 690 Wp."
+    },
+    {
+     "draft_value": "etwa 40 Prozent der Erzeugung",
+     "id": "c041",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_51bb3c8d",
+     "source_value": "keine Prozentangabe",
+     "why": "Anteil von 40 Prozent steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "900 Watt",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "sofern die Wechselrichterleistung auf 800 Watt und die Modulleistung auf 960 Wp begrenzt ist",
+     "source": "src_51bb3c8d",
+     "source_value": "800 Watt",
+     "why": "Quelle begrenzt auf 800 Watt."
+    }
+   ]
+  },
+  "65d18229fa09667c8ff2c034": {
+   "doubtful": [
+    {
+     "draft_value": "",
+     "id": "c001",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Zwei-Euro-Gebühr nach Reservierung steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "Parkzeiten sind teurer",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "bei einigen Freefloating-Anbietern wird nur die Fahrzeit berechnet, Parkzeiten sind günstiger.",
+     "source": "src_eaabd19d",
+     "source_value": "Parkzeiten sind günstiger",
+     "why": "Quelle nennt Parkzeiten günstiger, nicht teurer."
+    },
+    {
+     "draft_value": "Umweltbundesamt",
+     "id": "c007",
+     "problem": "contradicted",
+     "quote": "Die Stiftung Warentest kam in einer Modellrechnung mit 5.000 Jahreskilometern auf Kosten von 138 Euro pro Monat, mit einem eigenen Wagen dagegen auf 206 Euro pro Monat.",
+     "source": "src_eaabd19d",
+     "source_value": "Stiftung Warentest",
+     "why": "Modellrechnung stammt von Stiftung Warentest, nicht vom Umweltbundesamt."
+    },
+    {
+     "draft_value": "",
+     "id": "c008",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Antwortzeit von zwei Minuten wird nicht erwähnt."
+    },
+    {
+     "draft_value": "eine sinnvolle Alternative",
+     "id": "c011",
+     "problem": "contradicted",
+     "quote": "Für Pendler, die den ganzen Arbeitsweg nicht anders als mit dem Auto zurücklegen können, ist es in der Regel keine sinnvolle Alternative; dazu eignen sich eher Fahrgemeinschaften und Mitfahrgelegenheiten.",
+     "source": "src_eaabd19d",
+     "source_value": "keine sinnvolle Alternative",
+     "why": "Quelle verneint die sinnvolle Alternative für solche Pendler."
+    },
+    {
+     "draft_value": "Bern",
+     "id": "c012",
+     "problem": "contradicted",
+     "quote": "Die erste dokumentierte Carsharing-Organisation ist die Schweizer Selbstfahrergenossenschaft (SEFAGE) in Zürich 1948.",
+     "source": "src_eaabd19d",
+     "source_value": "Zürich",
+     "why": "Erste dokumentierte Organisation war in Zürich, nicht Bern."
+    },
+    {
+     "draft_value": "1987",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "Das Experiment begann 1977 in Ipswich, war jedoch eher eine Mitfahrzentrale als ein Dienst, Autos von mehreren Fahrern nutzen zu lassen.",
+     "source": "src_eaabd19d",
+     "source_value": "1977",
+     "why": "Experiment begann 1977, nicht 1987."
+    },
+    {
+     "draft_value": "mehr als 20.000 Kilometer",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "Carsharing ist preisgünstiger als der Betrieb eines eigenen gleichartigen Fahrzeugs, solange die jährlich gefahrenen Kilometer und Nutzungszeiten unter der Rentabilitätsschwelle liegen.",
+     "source": "src_eaabd19d",
+     "source_value": "unter der Rentabilitätsschwelle",
+     "why": "Günstiger nur unter der Schwelle, nicht bei mehr als 20.000 km."
+    },
+    {
+     "draft_value": "vom Markt gut angenommen",
+     "id": "c017",
+     "problem": "contradicted",
+     "quote": "Allerdings wurde das Konzept vom Markt nicht angenommen, Citeecar musste nach eigenen Angaben am 3. Dezember 2015 einen Insolvenzantrag stellen.",
+     "source": "src_eaabd19d",
+     "source_value": "vom Markt nicht angenommen",
+     "why": "Citeecar-Konzept wurde vom Markt nicht angenommen."
+    },
+    {
+     "draft_value": "eigener Wagen: 138 Euro",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "Die Stiftung Warentest kam in einer Modellrechnung mit 5.000 Jahreskilometern auf Kosten von 138 Euro pro Monat, mit einem eigenen Wagen dagegen auf 206 Euro pro Monat.",
+     "source": "src_eaabd19d",
+     "source_value": "eigener Wagen: 206 Euro",
+     "why": "138 Euro galten für Carsharing, 206 Euro für eigenen Wagen."
+    },
+    {
+     "draft_value": "autopartage niederländisch",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "Weitere bekannte Ausnahmen sind autodelen (niederländisch), autopartage (französisch), auto condivisa (italienisch) und bilpool (norwegisch, schwedisch).",
+     "source": "src_eaabd19d",
+     "source_value": "autodelen (niederländisch), autopartage (französisch)",
+     "why": "Autopartage ist französisch; niederländisch heißt es autodelen."
+    },
+    {
+     "draft_value": "279",
+     "id": "c020",
+     "problem": "contradicted",
+     "quote": "Stand 2025 sind 297 Carsharing-Anbieter in Deutschland aktiv.",
+     "source": "src_eaabd19d",
+     "source_value": "297",
+     "why": "Quelle nennt 297 Anbieter, nicht 279."
+    },
+    {
+     "draft_value": "",
+     "id": "c021",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Grund der Insolvenz mit beschädigten Fahrzeugen steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "5.000 km/Jahr",
+     "id": "c022",
+     "problem": "contradicted",
+     "quote": "Diese ist bei den einzelnen Anbietern und je nach Tarif unterschiedlich, meist zwischen 10.000 und 20.000 Kilometern pro Jahr.",
+     "source": "src_eaabd19d",
+     "source_value": "10.000 bis 20.000 km/Jahr",
+     "why": "Rentabilitätsschwelle liegt meist bei 10.000 bis 20.000 km, nicht 5.000."
+    },
+    {
+     "draft_value": "einzelne Mitglieder sind Eigentümer",
+     "id": "c023",
+     "problem": "contradicted",
+     "quote": "Die Organisation und nicht die einzelnen Teilnehmer sind Eigentümer der Autos",
+     "source": "src_eaabd19d",
+     "source_value": "Organisation ist Eigentümer",
+     "why": "Quelle sagt Organisation, nicht einzelne Teilnehmer, ist Eigentümer."
+    },
+    {
+     "draft_value": "260 Euro",
+     "id": "c024",
+     "problem": "contradicted",
+     "quote": "Die Stiftung Warentest kam in einer Modellrechnung mit 5.000 Jahreskilometern auf Kosten von 138 Euro pro Monat, mit einem eigenen Wagen dagegen auf 206 Euro pro Monat.",
+     "source": "src_eaabd19d",
+     "source_value": "206 Euro",
+     "why": "Eigener Wagen kostete 206 Euro, nicht 260 Euro."
+    },
+    {
+     "draft_value": "will ersetzen",
+     "id": "c025",
+     "problem": "contradicted",
+     "quote": "Es kann und will den öffentlichen Verkehr nicht ersetzen, der als Zubringer zu den Parkplätzen dient.",
+     "source": "src_eaabd19d",
+     "source_value": "kann und will nicht ersetzen",
+     "why": "Quelle sagt ausdrücklich, Carsharing will öffentlichen Verkehr nicht ersetzen."
+    },
+    {
+     "draft_value": "Drivy",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "Ein Konzept, das dazwischen liegt, wurde von Citeecar angeboten: Hier konnten sich Kunden als sogenannte „Hosts“ bewerben.",
+     "source": "src_eaabd19d",
+     "source_value": "Citeecar",
+     "why": "Host-Konzept stammte von Citeecar, nicht von Drivy."
+    },
+    {
+     "draft_value": "Carsharing: volltanken; Autoverleih: nicht volltanken",
+     "id": "c027",
+     "problem": "contradicted",
+     "quote": "Der Nutzer muss also nicht ein vollbetanktes Auto abliefern.",
+     "source": "src_eaabd19d",
+     "source_value": "Carsharing: nicht volltanken; Autoverleih: volltanken",
+     "why": "Quelle sagt Carsharing-Nutzer muss nicht volltanken; Autoverleih verlangt es."
+    },
+    {
+     "draft_value": "wirkt sich auf Kosten aus",
+     "id": "c028",
+     "problem": "contradicted",
+     "quote": "Bei Carsharing wirkt sich unterschiedliches Fahrverhalten somit nicht auf die Kosten aus.",
+     "source": "src_eaabd19d",
+     "source_value": "wirkt sich nicht auf Kosten aus",
+     "why": "Quelle sagt, Fahrverhalten wirkt sich nicht auf Kosten aus."
+    },
+    {
+     "draft_value": "Kopenhagen",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "Ein ambitionierteres Projekt aus Amsterdam hieß Witkar, das auf kleinen Elektrofahrzeugen und elektronischen Bedienelementen für Reservierung und Rückgabe beruhte sowie auf vielen Standorten in der Stadt.",
+     "source": "src_eaabd19d",
+     "source_value": "Amsterdam",
+     "why": "Witkar stammte aus Amsterdam, nicht Kopenhagen."
+    },
+    {
+     "draft_value": "stationsbasiert mehr als stationsunabhängig",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "Dabei entfallen auf das stationsunabhängige Carsharing 4,5 Millionen Personen. Stationsbasierte Anbieter kommen auf 1 Million Fahrberechtigte.",
+     "source": "src_eaabd19d",
+     "source_value": "stationsunabhängig 4,5 Mio.; stationsbasiert 1 Mio.",
+     "why": "Mehr Nutzer entfallen auf stationsunabhängiges Carsharing, nicht stationsbasiertes."
+    },
+    {
+     "draft_value": "",
+     "id": "c033",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Mitgliederzahl von 500 steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "maximal 30 Minuten",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "Die Kunden können sich dabei online ein Fahrzeug suchen und üblicherweise maximal 15 Minuten reservieren.",
+     "source": "src_eaabd19d",
+     "source_value": "maximal 15 Minuten",
+     "why": "Quelle nennt maximal 15 Minuten, nicht 30."
+    },
+    {
+     "draft_value": "",
+     "id": "c037",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Doppelt so häufige Nutzung an Bahnhöfen steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "15.000 Jahreskilometer",
+     "id": "c038",
+     "problem": "contradicted",
+     "quote": "Die Stiftung Warentest kam in einer Modellrechnung mit 5.000 Jahreskilometern auf Kosten von 138 Euro pro Monat, mit einem eigenen Wagen dagegen auf 206 Euro pro Monat.",
+     "source": "src_eaabd19d",
+     "source_value": "5.000 Jahreskilometer",
+     "why": "Modellrechnung ging von 5.000 Jahreskilometern aus, nicht 15.000."
+    },
+    {
+     "draft_value": "New York Times",
+     "id": "c039",
+     "problem": "contradicted",
+     "quote": "Bereits 1975 taucht der Begriff in einer Artikelüberschrift in der Londoner Times auf: „Car-sharing among plans to ease London traffic“.",
+     "source": "src_eaabd19d",
+     "source_value": "Londoner Times",
+     "why": "Überschrift stand in der Londoner Times, nicht New York Times."
+    },
+    {
+     "draft_value": "16 Prozent über",
+     "id": "c040",
+     "problem": "contradicted",
+     "quote": "Laut dem Bundesverband Carsharing liegt der durchschnittliche CO2-Ausstoß pro Kilometer um 16 Prozent unterhalb dessen von Privatfahrzeugen.",
+     "source": "src_eaabd19d",
+     "source_value": "16 Prozent unterhalb",
+     "why": "CO2-Ausstoß liegt 16 Prozent unter, nicht über dem von Privatfahrzeugen."
+    },
+    {
+     "draft_value": "1977",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "Bereits 1975 taucht der Begriff in einer Artikelüberschrift in der Londoner Times auf: „Car-sharing among plans to ease London traffic“.",
+     "source": "src_eaabd19d",
+     "source_value": "1975",
+     "why": "Überschrift erschien 1975, nicht 1977."
+    },
+    {
+     "draft_value": "keinen Insolvenzantrag gestellt",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "Citeecar musste nach eigenen Angaben am 3. Dezember 2015 einen Insolvenzantrag stellen.",
+     "source": "src_eaabd19d",
+     "source_value": "Insolvenzantrag gestellt",
+     "why": "Citeecar stellte nach eigenen Angaben einen Insolvenzantrag."
+    }
+   ]
+  },
+  "788f3c7d9fed5b451c4480b9": {
+   "doubtful": [
+    {
+     "draft_value": "38 million tonnes of CO2e",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "The second-highest emitter was the energy sector, with 83 Mt CO2e in 2022, 16.4% of the total, and down 4.0% on 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "83 Mt CO2e",
+     "why": "Source gives energy sector emissions as 83 Mt CO2e, not 38."
+    },
+    {
+     "draft_value": "83 million tonnes",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "In 2022, these emissions - primarily from heating homes and travelling - were 125 Mt CO2e, accounting for 24.6% of total UK emissions, down 5.8% on 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "125 Mt CO2e",
+     "why": "83 Mt belongs to the energy sector; households emitted 125 Mt."
+    },
+    {
+     "draft_value": "not reduced",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "Energy use from fossil fuels has been decreasing for the energy and manufacturing sectors, largely because of a switch from coal to other fuels, such as natural gas, which generate relatively lower emissions.",
+     "source": "src_d23dbd17",
+     "source_value": "fossil fuel use decreasing",
+     "why": "Source says the switch did reduce fossil fuel use."
+    },
+    {
+     "draft_value": "fell by 1.2%",
+     "id": "c005",
+     "problem": "contradicted",
+     "quote": "This was a 1.2% increase from 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "increase of 1.2%",
+     "why": "Direction reversed: source reports an increase, not a fall."
+    },
+    {
+     "draft_value": "27 economic activities",
+     "id": "c006",
+     "problem": "contradicted",
+     "quote": "Our environmental goods and services sector (EGSS) statistics measure 17 economic activities producing goods and services for environmental protection and resource management purposes.",
+     "source": "src_d23dbd17",
+     "source_value": "17 economic activities",
+     "why": "Source states 17 activities, draft says 27."
+    },
+    {
+     "draft_value": "include consumer expenditure",
+     "id": "c009",
+     "problem": "contradicted",
+     "quote": "All emissions intensity figures are calculated excluding consumer expenditure (often referred to as “households” in the article accompanying this dataset).",
+     "source": "src_d23dbd17",
+     "source_value": "excluding consumer expenditure",
+     "why": "Source explicitly says intensity figures exclude consumer expenditure."
+    },
+    {
+     "draft_value": "24.6%",
+     "id": "c010",
+     "problem": "contradicted",
+     "quote": "The second-highest emitter was the energy sector, with 83 Mt CO2e in 2022, 16.4% of the total, and down 4.0% on 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "16.4%",
+     "why": "24.6% is consumer expenditure's share; energy sector is 16.4%."
+    },
+    {
+     "draft_value": "91.0%",
+     "id": "c012",
+     "problem": "contradicted",
+     "quote": "The UK used a total of almost 177 million tonnes of oil equivalent (Mtoe) of energy in 2022, 81.0% from fossil fuels.",
+     "source": "src_d23dbd17",
+     "source_value": "81.0%",
+     "why": "Source gives 81.0% from fossil fuels, not 91.0%."
+    },
+    {
+     "draft_value": "two thirds in construction",
+     "id": "c013",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "450,700 full-time equivalent jobs in 2021",
+     "why": "Employment total is sourced, but the construction share appears nowhere."
+    },
+    {
+     "draft_value": "oil",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "largely because of a switch from coal to other fuels, such as natural gas",
+     "source": "src_d23dbd17",
+     "source_value": "natural gas",
+     "why": "Source names natural gas as the switch fuel, not oil."
+    },
+    {
+     "draft_value": "49.4%",
+     "id": "c017",
+     "problem": "contradicted",
+     "quote": "This is a reduction of 69.4% since 1990.",
+     "source": "src_d23dbd17",
+     "source_value": "69.4%",
+     "why": "Source reports a 69.4% reduction, not 49.4%."
+    },
+    {
+     "draft_value": "13.3% in 2022",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "Energy from renewable sources accounted for 13.9% of total UK energy use in 2022, increasing from 13.3% in 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "13.9% in 2022",
+     "why": "13.3% was the 2021 figure; 2022 was 13.9%."
+    },
+    {
+     "draft_value": "manufacturing 53.6%",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "The energy sector saw the largest fall in emissions since 2012, at 53.6%.",
+     "source": "src_d23dbd17",
+     "source_value": "energy sector 53.6%; manufacturing 13.0%",
+     "why": "The 53.6% fall belongs to the energy sector, not manufacturing."
+    },
+    {
+     "draft_value": "European Union system",
+     "id": "c020",
+     "problem": "contradicted",
+     "quote": "The framework follows the United Nations (UN) System of Environmental-Economic Accounting (SEEA).",
+     "source": "src_d23dbd17",
+     "source_value": "United Nations SEEA",
+     "why": "Source cites the UN framework, not an EU one."
+    },
+    {
+     "draft_value": "recycling 25.6%",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "The largest contributors to this increase were production of renewable energy (25.6% of the total increase), recycling (18.4%), and environmental-related construction (17.8%).",
+     "source": "src_d23dbd17",
+     "source_value": "renewable energy 25.6%, recycling 18.4%",
+     "why": "25.6% was renewable energy's share; recycling contributed 18.4%."
+    },
+    {
+     "draft_value": "expected to double by 2035",
+     "id": "c023",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "nuclear 5.9% of energy use",
+     "why": "Share is sourced; the forecast of doubling by 2035 appears nowhere."
+    },
+    {
+     "draft_value": "rose by 8.0%",
+     "id": "c025",
+     "problem": "contradicted",
+     "quote": "Notably, transport sector emissions increased by 39.6% from 2021 to 2022, following an 8.0% decrease from 2020 to 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "8.0% decrease",
+     "why": "Direction reversed: 2020 to 2021 saw an 8.0% decrease."
+    },
+    {
+     "draft_value": "no activity fell",
+     "id": "c027",
+     "problem": "contradicted",
+     "quote": "the only activity with a fall in output in 2021 was environmental consultancy and engineering (down 3.7% from 2020)",
+     "source": "src_d23dbd17",
+     "source_value": "one activity fell",
+     "why": "Source states environmental consultancy and engineering fell 3.7%."
+    },
+    {
+     "draft_value": "manufacturing most intensive",
+     "id": "c029",
+     "problem": "contradicted",
+     "quote": "The energy supply sector was the most emission intensive industry in 2022, closely followed by the agriculture industry.",
+     "source": "src_d23dbd17",
+     "source_value": "energy supply most intensive",
+     "why": "Energy supply was the most emission intensive, not manufacturing."
+    },
+    {
+     "draft_value": "fallen every year since 2010",
+     "id": "c030",
+     "problem": "contradicted",
+     "quote": "Overall EGSS output has increased annually since 2010 in current price terms",
+     "source": "src_d23dbd17",
+     "source_value": "increased annually since 2010",
+     "why": "Direction reversed: source says output increased annually."
+    },
+    {
+     "draft_value": "nuclear 13.9%",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "The remaining energy use (5.9%) was nuclear energy.",
+     "source": "src_d23dbd17",
+     "source_value": "nuclear 5.9%",
+     "why": "13.9% is the renewable share; nuclear was 5.9%."
+    },
+    {
+     "draft_value": "rose by 4.0%",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "The second-highest emitter was the energy sector, with 83 Mt CO2e in 2022, 16.4% of the total, and down 4.0% on 2021.",
+     "source": "src_d23dbd17",
+     "source_value": "down 4.0%",
+     "why": "Direction reversed: energy emissions fell 4.0%."
+    },
+    {
+     "draft_value": "shipping fuel",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "In particular, there were substantial increases in emissions from aviation fuel use after air travel restrictions during the pandemic.",
+     "source": "src_d23dbd17",
+     "source_value": "aviation fuel use",
+     "why": "Source attributes the rise to aviation fuel, not shipping."
+    },
+    {
+     "draft_value": "agriculture first, energy supply second",
+     "id": "c035",
+     "problem": "contradicted",
+     "quote": "The energy supply sector was the most emission intensive industry in 2022, closely followed by the agriculture industry.",
+     "source": "src_d23dbd17",
+     "source_value": "energy supply first, agriculture second",
+     "why": "Order reversed: energy supply was the most intensive."
+    },
+    {
+     "draft_value": "not the same",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "In 2022 the UK emitted 0.19 thousand tonnes of CO2e per £ million of gross value added (GVA), the same as the previous year.",
+     "source": "src_d23dbd17",
+     "source_value": "same as previous year",
+     "why": "Source says intensity was unchanged from the previous year."
+    },
+    {
+     "draft_value": "because the winter was mild",
+     "id": "c037",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "household emissions down 5.8% on 2021",
+     "why": "The 5.8% fall is sourced; the mild-winter explanation appears nowhere."
+    },
+    {
+     "draft_value": "lowest amount per person in Europe",
+     "id": "c039",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "almost 177 Mtoe in 2022",
+     "why": "Consumption total is sourced; the Europe per-person comparison is absent."
+    },
+    {
+     "draft_value": "manufacturing 53.6%",
+     "id": "c040",
+     "problem": "contradicted",
+     "quote": "The energy sector saw the largest fall in emissions since 2012, at 53.6%.",
+     "source": "src_d23dbd17",
+     "source_value": "energy sector 53.6%",
+     "why": "The largest fall of 53.6% was the energy sector's."
+    },
+    {
+     "draft_value": "caused by rising emissions",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "Although overall energy industry emissions decreased slightly in 2022 compared with 2021, the increase in intensity was caused by a decrease in GVA rather than increasing emissions.",
+     "source": "src_d23dbd17",
+     "source_value": "caused by decrease in GVA",
+     "why": "Source says lower GVA, not rising emissions, drove intensity up."
+    },
+    {
+     "draft_value": "because emissions increased",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "Although overall energy industry emissions decreased slightly in 2022 compared with 2021, the increase in intensity was caused by a decrease in GVA rather than increasing emissions.",
+     "source": "src_d23dbd17",
+     "source_value": "caused by decrease in GVA",
+     "why": "Source says emissions decreased and lower GVA raised intensity."
+    }
+   ]
+  },
+  "7a6269a90d3b8f822a5aaaf1": {
+   "doubtful": [
+    {
+     "draft_value": "",
+     "id": "c001",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "No source says who runs on-street chargers; council operation is not stated."
+    },
+    {
+     "draft_value": "Urban grew faster than rural",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "the number of charging devices in rural areas increased by 45%, or 2,974 devices",
+     "source": "src_95cf2471",
+     "source_value": "Rural +45%, urban +35%",
+     "why": "Source shows rural areas grew faster than urban areas in 2024."
+    },
+    {
+     "draft_value": "26,318 destination chargers (49%)",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "35,995 were designated as ‘destination’ chargers, this represents 49% of all charging devices",
+     "source": "src_95cf2471",
+     "source_value": "Destination 35,995 (49%); on-street 26,318 (36%)",
+     "why": "26,318 is the on-street count; destination is 35,995."
+    },
+    {
+     "draft_value": "Second highest",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "London was the region with the second lowest number of 50kW and above rated devices with 15.1 charging devices rated 50kW and above per 100,000.",
+     "source": "src_95cf2471",
+     "source_value": "Second lowest",
+     "why": "Source says London had the second lowest rate, not second highest."
+    },
+    {
+     "draft_value": "Gridserve",
+     "id": "c005",
+     "problem": "contradicted",
+     "quote": "Data is provided by the electric vehicle and charging point platform Zapmap",
+     "source": "src_95cf2471",
+     "source_value": "Zapmap",
+     "why": "Provider named in source is Zapmap, not Gridserve."
+    },
+    {
+     "draft_value": "Published 30 October as planned",
+     "id": "c007",
+     "problem": "contradicted",
+     "quote": "Data for July to September 2024 was scheduled for publication 30 October 2024, but was postponed in response to an error identified in the data.",
+     "source": "src_95cf2471",
+     "source_value": "Scheduled 30 October but postponed",
+     "why": "Source says publication was postponed, not published as planned."
+    },
+    {
+     "draft_value": "Wales lowest, 36 per 100,000",
+     "id": "c008",
+     "problem": "contradicted",
+     "quote": "Northern Ireland had the lowest level of charging device provision in the UK, with 36 devices per 100,000",
+     "source": "src_95cf2471",
+     "source_value": "Northern Ireland lowest, 36 per 100,000",
+     "why": "Source names Northern Ireland, not Wales, as lowest."
+    },
+    {
+     "draft_value": "77,334",
+     "id": "c010",
+     "problem": "contradicted",
+     "quote": "As of 1 January 2025, there were 73,334 public electric vehicle charging devices installed in the UK",
+     "source": "src_95cf2471",
+     "source_value": "73,334",
+     "why": "Source total is 73,334, not 77,334."
+    },
+    {
+     "draft_value": "63%",
+     "id": "c011",
+     "problem": "contradicted",
+     "quote": "‘On street’ charging devices accounted for 36% of charging devices or 26,318.",
+     "source": "src_95cf2471",
+     "source_value": "36%",
+     "why": "On-street share is 36%, not 63%."
+    },
+    {
+     "draft_value": "",
+     "id": "c012",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "No source mention of a new funding programme in Northern Ireland."
+    },
+    {
+     "draft_value": "Fell in every country and region",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "The total number of charging devices increased in all countries and regions of the UK between October to December 2024.",
+     "source": "src_95cf2471",
+     "source_value": "Increased in all countries and regions",
+     "why": "Source says devices increased everywhere, not fell."
+    },
+    {
+     "draft_value": "Northern Ireland 15.1, lowest",
+     "id": "c015",
+     "problem": "contradicted",
+     "quote": "50kW and above charging device provision was lowest in Northern Ireland with 8.6 charging devices rated 50kW and above per 100,000.",
+     "source": "src_95cf2471",
+     "source_value": "Northern Ireland 8.6; London second lowest 15.1",
+     "why": "Northern Ireland rate is 8.6; 15.1 is London's."
+    },
+    {
+     "draft_value": "15.2%",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "The North East had the greatest percentage increase at 12.5%.",
+     "source": "src_95cf2471",
+     "source_value": "12.5%",
+     "why": "Source gives 12.5%, not 15.2%."
+    },
+    {
+     "draft_value": "150kW plus is not the smallest",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "The smallest speed category was 150kW plus, which accounted for 10% (7,011) of all charging devices.",
+     "source": "src_95cf2471",
+     "source_value": "150kW plus is the smallest category",
+     "why": "Source says 150kW plus was the smallest speed category."
+    },
+    {
+     "draft_value": "Urban +45%",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "the number of charging devices in urban areas increased by 35%, or 14,021 devices",
+     "source": "src_95cf2471",
+     "source_value": "Urban +35%",
+     "why": "Urban increase was 35%, not 45%."
+    },
+    {
+     "draft_value": "180 per 100,000",
+     "id": "c020",
+     "problem": "contradicted",
+     "quote": "In comparison, the average provision in the UK was 108 per 100,000.",
+     "source": "src_95cf2471",
+     "source_value": "108 per 100,000",
+     "why": "UK average is 108, not 180, per 100,000."
+    },
+    {
+     "draft_value": "8%",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "total installed devices increased by 3,292, an increase of 5%",
+     "source": "src_95cf2471",
+     "source_value": "5%",
+     "why": "Quarterly increase was 5%, not 8%."
+    },
+    {
+     "draft_value": "",
+     "id": "c025",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Source gives 37% rise but does not attribute it to falling hardware prices."
+    },
+    {
+     "draft_value": "3,922",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "total installed devices increased by 3,292, an increase of 5%",
+     "source": "src_95cf2471",
+     "source_value": "3,292",
+     "why": "Source increase is 3,292, not 3,922."
+    },
+    {
+     "draft_value": "Urban +45%",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "the number of charging devices in urban areas increased by 35%, or 14,021 devices",
+     "source": "src_95cf2471",
+     "source_value": "Urban +35%",
+     "why": "Urban increase was 35%, not 45%."
+    },
+    {
+     "draft_value": "35,995 on-street",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "35,995 were designated as ‘destination’ chargers, this represents 49% of all charging devices",
+     "source": "src_95cf2471",
+     "source_value": "35,995 destination; 26,318 on-street",
+     "why": "35,995 is the destination count; on-street is 26,318."
+    },
+    {
+     "draft_value": "All bid",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "Some local authorities have bid for government funding for charging devices, and others have not.",
+     "source": "src_95cf2471",
+     "source_value": "Some bid, others not",
+     "why": "Source says only some local authorities have bid."
+    },
+    {
+     "draft_value": "Evenly spread",
+     "id": "c035",
+     "problem": "contradicted",
+     "quote": "There is an uneven geographical distribution of charging devices within the UK.",
+     "source": "src_95cf2471",
+     "source_value": "Uneven distribution",
+     "why": "Source says distribution is uneven, not even."
+    },
+    {
+     "draft_value": "Added up to 130 fleet devices",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "removal of fleet (non-public) charging devices which were erroneously included – up to 130 cases",
+     "source": "src_95cf2471",
+     "source_value": "Removed up to 130 fleet devices",
+     "why": "Correction removed these devices rather than adding them."
+    },
+    {
+     "draft_value": "Wales only",
+     "id": "c037",
+     "problem": "contradicted",
+     "quote": "Only data for Scotland was affected.",
+     "source": "src_95cf2471",
+     "source_value": "Scotland only",
+     "why": "Source says only Scotland data was affected."
+    },
+    {
+     "draft_value": "",
+     "id": "c038",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "No source mention of two thirds sharing one payment card."
+    },
+    {
+     "draft_value": "Scotland highest total, 250",
+     "id": "c039",
+     "problem": "contradicted",
+     "quote": "London had the highest level of charging provision per 100,000 of population, with 250 devices per 100,000.",
+     "source": "src_95cf2471",
+     "source_value": "London highest total, 250 per 100,000",
+     "why": "Source attributes the highest total provision and 250 rate to London."
+    },
+    {
+     "draft_value": "",
+     "id": "c040",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "No source says half of 50kW+ devices are at motorway services."
+    },
+    {
+     "draft_value": "Also grew in North East",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "There was no growth in the North East.",
+     "source": "src_95cf2471",
+     "source_value": "No growth in North East for 50kW+",
+     "why": "Source says there was no growth in the North East."
+    },
+    {
+     "draft_value": "Office for National Statistics",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "Data is provided by the electric vehicle and charging point platform Zapmap",
+     "source": "src_95cf2471",
+     "source_value": "Zapmap",
+     "why": "Source names Zapmap as the data provider, not ONS."
+    }
+   ]
+  },
+  "7b8d2eb45e042242b7302d60": {
+   "doubtful": [
+    {
+     "draft_value": "80% on average",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "In regions accounting for 70% of world energy consumption, the emissions savings of heat pumps compared with a high-efficiency gas boiler are on average above 45% and reach 80% in countries with cleaner electricity mixtures.",
+     "source": "src_135a22e4",
+     "source_value": "on average above 45%, reaching 80% with cleaner electricity",
+     "why": "Source gives above 45% average and 80% only in cleaner-electricity countries."
+    },
+    {
+     "draft_value": "Swedish city of Malmö",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "The largest water-source heat pump was installed in the Danish city of Esbjerg in 2023.",
+     "source": "src_135a22e4",
+     "source_value": "Danish city of Esbjerg",
+     "why": "Source names Esbjerg, Denmark, not Malmö, Sweden."
+    },
+    {
+     "draft_value": "save about 1,000 dollars a year",
+     "id": "c003",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "The 70% emissions reduction is supported; the dollar-savings figure is absent."
+    },
+    {
+     "draft_value": "generates heat rather than transferring it",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "As it transfers rather than generates heat, it is more energy-efficient than heating by gas boiler.",
+     "source": "src_135a22e4",
+     "source_value": "transfers rather than generates heat",
+     "why": "Source says heat pumps transfer heat rather than generate it."
+    },
+    {
+     "draft_value": "subjected to large temperature fluctuations",
+     "id": "c005",
+     "problem": "contradicted",
+     "quote": "Because the ground is a constant temperature source, a ground-source heat pump is not subjected to large temperature fluctuations, and therefore is the most energy-efficient type of heat pump.",
+     "source": "src_135a22e4",
+     "source_value": "not subjected to large temperature fluctuations",
+     "why": "Source says ground-source pumps are not subject to large fluctuations."
+    },
+    {
+     "draft_value": "Peter von Rittinger",
+     "id": "c007",
+     "problem": "contradicted",
+     "quote": "In 1928, Slovak engineer Aurel Stodola designed an early water-source heat pump system for the Geneva City Hall using Lake Geneva as a thermal source.",
+     "source": "src_135a22e4",
+     "source_value": "Aurel Stodola",
+     "why": "Source credits Aurel Stodola, not Peter von Rittinger."
+    },
+    {
+     "draft_value": "About 70%",
+     "id": "c008",
+     "problem": "contradicted",
+     "quote": "However as of 2022, about 90% of district heat is from fossil fuels.",
+     "source": "src_135a22e4",
+     "source_value": "about 90%",
+     "why": "Source says about 90%, not 70%."
+    },
+    {
+     "draft_value": "Ground source heat pumps are the most common models",
+     "id": "c009",
+     "problem": "contradicted",
+     "quote": "Air source heat pumps are the most common models, while other types include ground source heat pumps, water source heat pumps, and exhaust air heat pumps.",
+     "source": "src_135a22e4",
+     "source_value": "Air source heat pumps are the most common models",
+     "why": "Source says air-source, not ground-source, heat pumps are most common."
+    },
+    {
+     "draft_value": "typically slightly higher",
+     "id": "c010",
+     "problem": "contradicted",
+     "quote": "Therefore, the Seasonal Energy Efficiency Rating (SEER in the US) or European seasonal energy efficiency ratio of a reversible heat pump is typically slightly less than those of two separately optimized machines.",
+     "source": "src_135a22e4",
+     "source_value": "typically slightly less than two separately optimized machines",
+     "why": "Source says the seasonal rating is slightly less, not higher."
+    },
+    {
+     "draft_value": "usually do not reduce emissions",
+     "id": "c012",
+     "problem": "contradicted",
+     "quote": "The carbon footprint of heat pumps depends on how electricity is generated, but they usually reduce emissions.",
+     "source": "src_135a22e4",
+     "source_value": "they usually reduce emissions",
+     "why": "Source says heat pumps usually reduce emissions."
+    },
+    {
+     "draft_value": "France",
+     "id": "c013",
+     "problem": "contradicted",
+     "quote": "Germany was the largest market in the region.",
+     "source": "src_135a22e4",
+     "source_value": "Germany",
+     "why": "Source names Germany as the largest market, not France."
+    },
+    {
+     "draft_value": "fell by 13%",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "European heat pump sales rose 13% to 2.9 million units in 2025 after three consecutive years of decline.",
+     "source": "src_135a22e4",
+     "source_value": "rose 13%",
+     "why": "Source says sales rose 13%, not fell."
+    },
+    {
+     "draft_value": "typically slightly more efficient",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "Therefore, the Seasonal Energy Efficiency Rating (SEER in the US) or European seasonal energy efficiency ratio of a reversible heat pump is typically slightly less than those of two separately optimized machines.",
+     "source": "src_135a22e4",
+     "source_value": "typically slightly less than two separately optimized machines",
+     "why": "Source says the reversible pump's seasonal rating is slightly less, not more."
+    },
+    {
+     "draft_value": "Enough green hydrogen expected before the 2030s",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "In addition, not enough green hydrogen is expected to be available before the 2030s or 2040s.",
+     "source": "src_135a22e4",
+     "source_value": "not enough green hydrogen expected before the 2030s or 2040s",
+     "why": "Source says not enough green hydrogen is expected before the 2030s or 2040s."
+    },
+    {
+     "draft_value": "gain efficiency as outdoor temperatures drop",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "As a result, they perform best in moderate climates and, in the case of heating, lose efficiency as outdoor temperatures drop.",
+     "source": "src_135a22e4",
+     "source_value": "lose efficiency as outdoor temperatures drop",
+     "why": "Source says they lose efficiency as outdoor temperatures drop."
+    },
+    {
+     "draft_value": "up to 300 °C",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "Industrial heat pumps can heat up to 200 °C, and can meet the heating demands of many light industries.",
+     "source": "src_135a22e4",
+     "source_value": "up to 200 °C",
+     "why": "Source says industrial heat pumps heat up to 200 °C, not 300 °C."
+    },
+    {
+     "draft_value": "at 27 °C maximum theoretical coefficient of performance is 28",
+     "id": "c022",
+     "problem": "contradicted",
+     "quote": "As the temperature of the interior of the building rises progressively to 300 K (27 °C) the coefficient of performance falls progressively to 10.",
+     "source": "src_135a22e4",
+     "source_value": "at 27 °C the coefficient of performance falls to 10",
+     "why": "Source gives COP 10 at 27 °C; 28 applies at 7 °C."
+    },
+    {
+     "draft_value": "most of all in steel making",
+     "id": "c024",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Steel making is absent; source cites paper, food and chemicals industries."
+    },
+    {
+     "draft_value": "Smaller SEER values indicate better performance",
+     "id": "c025",
+     "problem": "contradicted",
+     "quote": "Larger values of either metric indicate better performance.",
+     "source": "src_135a22e4",
+     "source_value": "Larger values indicate better performance",
+     "why": "Source says larger SEER values indicate better performance."
+    },
+    {
+     "draft_value": "met 80% in 2021",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "however, in 2021 they only met 10%",
+     "source": "src_135a22e4",
+     "source_value": "met 10% in 2021",
+     "why": "Source says heat pumps met only 10% in 2021."
+    },
+    {
+     "draft_value": "at a cost of 200 million euros",
+     "id": "c029",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Location and year are supported; the 200-million-euro cost is absent."
+    },
+    {
+     "draft_value": "France",
+     "id": "c030",
+     "problem": "contradicted",
+     "quote": "Germany was the largest market in the region.",
+     "source": "src_135a22e4",
+     "source_value": "Germany",
+     "why": "Source names Germany as the largest market, not France."
+    },
+    {
+     "draft_value": "mainly because of new subsidies in Italy",
+     "id": "c031",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "The 2.9 million sales figure is supported; the Italy subsidy explanation is absent."
+    },
+    {
+     "draft_value": "36 years",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "This historic heat pump heated the town hall for 63 years until 2001.",
+     "source": "src_135a22e4",
+     "source_value": "63 years",
+     "why": "Source says the pump heated the town hall for 63 years."
+    },
+    {
+     "draft_value": "higher coefficient of performance",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "An electrical resistance heater has a COP of 1.0, which is considerably lower than a well-designed heat pump which will typically have a COP of 3 to 5 with an external temperature of 10 °C and an internal temperature of 20 °C.",
+     "source": "src_135a22e4",
+     "source_value": "electrical resistance heater COP 1.0, considerably lower",
+     "why": "Source says resistance heater COP 1.0 is lower than a heat pump's 3–5."
+    },
+    {
+     "draft_value": "14 SEER considered highly efficient",
+     "id": "c035",
+     "problem": "contradicted",
+     "quote": "Pumps with ratings of 18 SEER or above are considered highly efficient.",
+     "source": "src_135a22e4",
+     "source_value": "18 SEER or above considered highly efficient",
+     "why": "Source says 18 SEER or above is highly efficient; 14 SEER earns Energy Star."
+    },
+    {
+     "draft_value": "2.2 million units",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "European heat pump sales rose 13% to 2.9 million units in 2025 after three consecutive years of decline.",
+     "source": "src_135a22e4",
+     "source_value": "2.9 million units",
+     "why": "Source says 2.9 million units, not 2.2 million."
+    },
+    {
+     "draft_value": "average thermal delivery 234 kW",
+     "id": "c037",
+     "problem": "contradicted",
+     "quote": "It had a seasonal efficiency ratio of 3.42, average thermal delivery of 147 kW, and peak output of 234 kW.",
+     "source": "src_135a22e4",
+     "source_value": "average thermal delivery 147 kW; peak output 234 kW",
+     "why": "Source gives average thermal delivery 147 kW and peak output 234 kW."
+    },
+    {
+     "draft_value": "rose by 31%",
+     "id": "c038",
+     "problem": "contradicted",
+     "quote": "European heat pump sales rose 13% to 2.9 million units in 2025 after three consecutive years of decline.",
+     "source": "src_135a22e4",
+     "source_value": "rose 13%",
+     "why": "Source says sales rose 13%, not 31%."
+    },
+    {
+     "draft_value": "James Watt",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "1855–1857 Peter von Rittinger develops and builds the first heat pump.",
+     "source": "src_135a22e4",
+     "source_value": "Peter von Rittinger",
+     "why": "Source credits Peter von Rittinger, not James Watt."
+    }
+   ]
+  },
+  "8911975bd487acf626688057": {
+   "doubtful": [
+    {
+     "draft_value": "because helmets became more common",
+     "id": "c001",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_78c8dd28",
+     "source_value": "6 killed versus 12 in 2022",
+     "why": "Causal claim about helmets is absent; source only gives 6 versus 12 deaths."
+    },
+    {
+     "draft_value": "lower in summer months",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "with a higher number of casualties in the summer months",
+     "source": "src_78c8dd28",
+     "source_value": "higher number in summer months",
+     "why": "Source says summer months had a higher number of casualties."
+    },
+    {
+     "draft_value": "9 killed",
+     "id": "c006",
+     "problem": "contradicted",
+     "quote": "there were 6 killed in collisions involving e-scooters (6 of whom were e-scooter riders) compared to 12 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "6 killed",
+     "why": "Source reports 6 killed, not 9."
+    },
+    {
+     "draft_value": "499 outside trial areas",
+     "id": "c007",
+     "problem": "contradicted",
+     "quote": "The remaining 499 occurred within or close to trial areas at a time a trial was in operation.",
+     "source": "src_78c8dd28",
+     "source_value": "499 within or close to trial areas",
+     "why": "499 were within or close to trial areas, not outside."
+    },
+    {
+     "draft_value": "permanent in 2026",
+     "id": "c008",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_78c8dd28",
+     "source_value": "around 20 areas",
+     "why": "Permanent trials in 2026 are not mentioned in the source."
+    },
+    {
+     "draft_value": "broadly downward trend",
+     "id": "c009",
+     "problem": "contradicted",
+     "quote": "There has been a broadly upward trend over this period, with dips during the coronavirus lockdowns",
+     "source": "src_78c8dd28",
+     "source_value": "broadly upward trend",
+     "why": "Source says broadly upward, not downward."
+    },
+    {
+     "draft_value": "when most schools open and close",
+     "id": "c010",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_78c8dd28",
+     "source_value": "peaks at 8am and around 4pm to 5pm",
+     "why": "School opening/closing explanation is absent from the source."
+    },
+    {
+     "draft_value": "1,392",
+     "id": "c012",
+     "problem": "contradicted",
+     "quote": "there were 1,292 collisions involving e-scooters, compared to 1,411 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "1,292",
+     "why": "Source says 1,292 collisions in 2023, not 1,392."
+    },
+    {
+     "draft_value": "1,837",
+     "id": "c013",
+     "problem": "contradicted",
+     "quote": "there were 1,387 casualties in collisions involving e-scooters, compared to 1,502 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "1,387",
+     "why": "Source says 1,387 casualties in 2023, not 1,837."
+    },
+    {
+     "draft_value": "motorcyclists",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "Excluding e-scooter casualties themselves the main types of other road users involved in collisions involving e-scooters are pedestrians and cyclists.",
+     "source": "src_78c8dd28",
+     "source_value": "pedestrians and cyclists",
+     "why": "Source names pedestrians and cyclists, not motorcyclists."
+    },
+    {
+     "draft_value": "led to a planned licence requirement",
+     "id": "c015",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_78c8dd28",
+     "source_value": "1,387 casualties",
+     "why": "Government plan for a licence requirement is absent."
+    },
+    {
+     "draft_value": "straightforward",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "Estimating the number of e-scooter user casualties riding rental scooters within one of the approved trial areas is not straightforward",
+     "source": "src_78c8dd28",
+     "source_value": "not straightforward",
+     "why": "Source says estimating rental-scooter casualties is not straightforward."
+    },
+    {
+     "draft_value": "protected by a vehicle body",
+     "id": "c017",
+     "problem": "contradicted",
+     "quote": "They are not protected by a vehicle body in the same way car users are",
+     "source": "src_78c8dd28",
+     "source_value": "not protected by a vehicle body",
+     "why": "Source says they are not protected in the same way."
+    },
+    {
+     "draft_value": "around 36%",
+     "id": "c018",
+     "problem": "contradicted",
+     "quote": "this is around 63% of all casualties in collisions involving e-scooters",
+     "source": "src_78c8dd28",
+     "source_value": "around 63%",
+     "why": "Source says CRASH covers around 63%, not 36%."
+    },
+    {
+     "draft_value": "441 seriously injured in 2023",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "our best estimate, after adjusting for changes in reporting by police, is that there were 416 seriously injured and 965 slightly injured in collisions involving e-scooters, this compares to 441 and 1,049 respectively in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "416 seriously injured in 2023; 441 in 2022",
+     "why": "Source assigns 441 seriously injured to 2022; 2023 estimate is 416."
+    },
+    {
+     "draft_value": "cannot reliably be used",
+     "id": "c020",
+     "problem": "contradicted",
+     "quote": "These adjusted figures can reliably be used to compare trends over time across the country.",
+     "source": "src_78c8dd28",
+     "source_value": "can reliably be used",
+     "why": "Source says adjusted figures can reliably compare trends."
+    },
+    {
+     "draft_value": "rose between 2022 and 2023",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "of all collisions involving e-scooters, 284 included only one e-scooter with no other vehicles involved in the collision (single vehicle collision), compared to 347 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "284 in 2023; 347 in 2022",
+     "why": "Source shows single-vehicle collisions fell from 347 to 284."
+    },
+    {
+     "draft_value": "cost the health service several million pounds",
+     "id": "c024",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "src_78c8dd28",
+     "source_value": "6 killed",
+     "why": "Health-service cost is absent from the source."
+    },
+    {
+     "draft_value": "1,171",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "of all casualties in collisions involving e-scooters, 1,117 were e-scooter users, compared to 1,154 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "1,117",
+     "why": "Source says 1,117 e-scooter users in 2023, not 1,171."
+    },
+    {
+     "draft_value": "hospitals",
+     "id": "c030",
+     "problem": "contradicted",
+     "quote": "This factsheet is based on final data for 2023, as supplied by police forces up to 1 September 2024.",
+     "source": "src_78c8dd28",
+     "source_value": "police forces",
+     "why": "Source says police forces supplied the data, not hospitals."
+    },
+    {
+     "draft_value": "around 30 areas",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "The government is running trials of e-scooters, which are currently taking place in around 20 areas.",
+     "source": "src_78c8dd28",
+     "source_value": "around 20 areas",
+     "why": "Source says around 20 areas, not 30."
+    },
+    {
+     "draft_value": "1,154 in 2023",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "of all casualties in collisions involving e-scooters, 1,117 were e-scooter users, compared to 1,154 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "1,117 in 2023; 1,154 in 2022",
+     "why": "1,154 was the 2022 figure; 2023 figure was 1,117."
+    },
+    {
+     "draft_value": "can be automatically validated",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "The free text field cannot be automatically validated in the same way as the designated vehicle type data",
+     "source": "src_78c8dd28",
+     "source_value": "cannot be automatically validated",
+     "why": "Source says free text cannot be automatically validated."
+    },
+    {
+     "draft_value": "347 in 2023",
+     "id": "c035",
+     "problem": "contradicted",
+     "quote": "of all collisions involving e-scooters, 284 included only one e-scooter with no other vehicles involved in the collision (single vehicle collision), compared to 347 in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "284 in 2023; 347 in 2022",
+     "why": "347 single-vehicle collisions were in 2022; 2023 had 284."
+    },
+    {
+     "draft_value": "more female than male",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "There are more male than female e-scooter user casualties, especially amongst those aged between 10 and 39.",
+     "source": "src_78c8dd28",
+     "source_value": "more male than female",
+     "why": "Source says more male than female casualties."
+    },
+    {
+     "draft_value": "Greater Manchester Police",
+     "id": "c037",
+     "problem": "contradicted",
+     "quote": "The Metropolitan police reported around a quarter of all casualties involving e-scooters in Great Britain, compared with around a fifth of all casualties involving any vehicle.",
+     "source": "src_78c8dd28",
+     "source_value": "Metropolitan police",
+     "why": "Source attributes the quarter share to the Metropolitan police."
+    },
+    {
+     "draft_value": "more female than male",
+     "id": "c039",
+     "problem": "contradicted",
+     "quote": "There are more male than female e-scooter user casualties, especially amongst those aged between 10 and 39.",
+     "source": "src_78c8dd28",
+     "source_value": "more male than female",
+     "why": "Source says more male than female, especially ages 10 to 39."
+    },
+    {
+     "draft_value": "441 in 2023",
+     "id": "c040",
+     "problem": "contradicted",
+     "quote": "our best estimate, after adjusting for changes in reporting by police, is that there were 416 seriously injured and 965 slightly injured in collisions involving e-scooters, this compares to 441 and 1,049 respectively in 2022",
+     "source": "src_78c8dd28",
+     "source_value": "416 in 2023; 441 in 2022",
+     "why": "441 was the 2022 estimate; 2023 estimate was 416."
+    },
+    {
+     "draft_value": "can be compared directly",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "Operator data including numbers of more seriously injured casualties is published by Transport for London though is not directly comparable with the STATS19 data.",
+     "source": "src_78c8dd28",
+     "source_value": "not directly comparable",
+     "why": "Source says the data are not directly comparable."
+    },
+    {
+     "draft_value": "National Health Service",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "Operator data including numbers of more seriously injured casualties is published by Transport for London though is not directly comparable with the STATS19 data.",
+     "source": "src_78c8dd28",
+     "source_value": "Transport for London",
+     "why": "Source says Transport for London publishes this data."
+    }
+   ]
+  },
+  "9b31bc575fb3bf2a2d1a6702": {
+   "doubtful": [
+    {
+     "draft_value": "5,000 SEK",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "Failure to pay the tax within the allotted time results in a reminder bill being sent with an added 500 SEK fee.",
+     "source": "src_f11c5b41",
+     "source_value": "500 SEK",
+     "why": "Reminder fee is 500 SEK, not 5,000."
+    },
+    {
+     "draft_value": "Drivers can pay at the control points",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "Payment of the congestion tax cannot be made at the control points — they merely register which vehicles have passed them.",
+     "source": "src_f11c5b41",
+     "source_value": "Payment cannot be made at control points",
+     "why": "Source says payment at control points is impossible."
+    },
+    {
+     "draft_value": "Municipalities allowed to create new taxes",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "municipalities in Sweden are not allowed to create new taxes.",
+     "source": "src_f11c5b41",
+     "source_value": "Municipalities not allowed to create new taxes",
+     "why": "Source states the opposite."
+    },
+    {
+     "draft_value": "Motorcycles are not exempt",
+     "id": "c007",
+     "problem": "contradicted",
+     "quote": "Motorcycles Military vehicles",
+     "source": "src_f11c5b41",
+     "source_value": "Motorcycles are exempt",
+     "why": "Motorcycles appear in the list of exempt vehicles."
+    },
+    {
+     "draft_value": "Owner does not have to pay if bill never arrives",
+     "id": "c008",
+     "problem": "contradicted",
+     "quote": "The vehicle owner is responsible for the payment of the tax, even if the bill does not arrive.",
+     "source": "src_f11c5b41",
+     "source_value": "Owner still responsible if bill does not arrive",
+     "why": "Source says the owner must pay regardless."
+    },
+    {
+     "draft_value": "Debate has become more heated",
+     "id": "c009",
+     "problem": "contradicted",
+     "quote": "the debate has calmed down considerably",
+     "source": "src_f11c5b41",
+     "source_value": "Debate calmed down",
+     "why": "Source says the debate calmed, draft says opposite."
+    },
+    {
+     "draft_value": "Swedish Transport Agency",
+     "id": "c010",
+     "problem": "contradicted",
+     "quote": "the case will be forwarded to the Swedish Enforcement Administration, which adds an additional fee of at least 600 SEK",
+     "source": "src_f11c5b41",
+     "source_value": "Swedish Enforcement Administration",
+     "why": "Wrong agency named; source says Enforcement Administration."
+    },
+    {
+     "draft_value": "12 tonnes",
+     "id": "c011",
+     "problem": "contradicted",
+     "quote": "Buses with a total weight of at least 14 tonnes",
+     "source": "src_f11c5b41",
+     "source_value": "14 tonnes",
+     "why": "Weight threshold is 14 tonnes, not 12."
+    },
+    {
+     "draft_value": "London",
+     "id": "c012",
+     "problem": "contradicted",
+     "quote": "It was inspired by Singapore's Electronic Road Pricing (ERP) system",
+     "source": "src_f11c5b41",
+     "source_value": "Singapore",
+     "why": "Inspiration was Singapore, not London."
+    },
+    {
+     "draft_value": "40 million SEK a year",
+     "id": "c013",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "No figure of 40 million SEK a year appears in the source."
+    },
+    {
+     "draft_value": "Hong Kong",
+     "id": "c014",
+     "problem": "contradicted",
+     "quote": "It was inspired by Singapore's Electronic Road Pricing (ERP) system",
+     "source": "src_f11c5b41",
+     "source_value": "Singapore",
+     "why": "Inspiration was Singapore, not Hong Kong."
+    },
+    {
+     "draft_value": "due to open in 2030",
+     "id": "c015",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "The opening year 2030 is not stated in the source."
+    },
+    {
+     "draft_value": "22% expected reduction",
+     "id": "c017",
+     "problem": "contradicted",
+     "quote": "The transport agencies involved expect to reduce traffic on Essingeleden by some 10% in peak hours.",
+     "source": "src_f11c5b41",
+     "source_value": "10% expected reduction",
+     "why": "Expected reduction was 10%; 22% was the observed fall."
+    },
+    {
+     "draft_value": "Charged during July",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "There is no charge on Saturdays, Sundays, public holidays or the day before public holidays, nor during nights (18:30 – 06:29), nor during the month of July.",
+     "source": "src_f11c5b41",
+     "source_value": "No charge in July",
+     "why": "Source says there is no charge in July."
+    },
+    {
+     "draft_value": "the airport",
+     "id": "c020",
+     "problem": "contradicted",
+     "quote": "The additional funds will contribute to finance the extension of the Stockholm Metro.",
+     "source": "src_f11c5b41",
+     "source_value": "Stockholm Metro",
+     "why": "Funds go to Metro extension, not airport."
+    },
+    {
+     "draft_value": "Stockholm municipality voted against",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "In the referendum the residents of Stockholm municipality voted yes and in 14 other municipalities voted no to implement it permanently.",
+     "source": "src_f11c5b41",
+     "source_value": "Stockholm municipality voted yes",
+     "why": "Residents of Stockholm municipality voted yes."
+    },
+    {
+     "draft_value": "SEK 20 since 2016",
+     "id": "c022",
+     "problem": "contradicted",
+     "quote": "The highest increase took place at the two highest rush hour periods, 7:30 to 8:29, and 16:00 to 17:29, from SEK 20 to SEK 35.",
+     "source": "src_f11c5b41",
+     "source_value": "SEK 35 after increase",
+     "why": "Busiest-hour charge rose to SEK 35, not 20."
+    },
+    {
+     "draft_value": "SEK 150",
+     "id": "c023",
+     "problem": "contradicted",
+     "quote": "Also the maximum amount levied was raised to SEK 105 per day and vehicle.",
+     "source": "src_f11c5b41",
+     "source_value": "SEK 105",
+     "why": "Maximum daily charge is 105 SEK, not 150."
+    },
+    {
+     "draft_value": "600 SEK reminder fee",
+     "id": "c024",
+     "problem": "contradicted",
+     "quote": "Failure to pay the tax within the allotted time results in a reminder bill being sent with an added 500 SEK fee.",
+     "source": "src_f11c5b41",
+     "source_value": "500 SEK reminder fee",
+     "why": "Reminder fee is 500 SEK; 600 SEK is a later enforcement fee."
+    },
+    {
+     "draft_value": "bus ridership doubled",
+     "id": "c025",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Bus ridership doubling is not mentioned in the source."
+    },
+    {
+     "draft_value": "60 days",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "If the tax along with the reminder fee is still unpaid within 30 days after the reminder bill was sent, the case will be forwarded to the Swedish Enforcement Administration",
+     "source": "src_f11c5b41",
+     "source_value": "30 days",
+     "why": "Period is 30 days, not 60."
+    },
+    {
+     "draft_value": "fails in about 1% of cases",
+     "id": "c027",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "The 1% recognition failure rate is not in the source."
+    },
+    {
+     "draft_value": "SEK 35 before January 2016",
+     "id": "c029",
+     "problem": "contradicted",
+     "quote": "The highest increase took place at the two highest rush hour periods, 7:30 to 8:29, and 16:00 to 17:29, from SEK 20 to SEK 35.",
+     "source": "src_f11c5b41",
+     "source_value": "SEK 20 before 2016",
+     "why": "Before 2016 the busiest-period charge was SEK 20."
+    },
+    {
+     "draft_value": "nine months",
+     "id": "c030",
+     "problem": "contradicted",
+     "quote": "A seven-month trial period of the congestion tax, called The Stockholm trials (Stockholmsförsöket), took place between 3 January 2006 and 31 July 2006.",
+     "source": "src_f11c5b41",
+     "source_value": "seven-month trial",
+     "why": "Trial lasted seven months, not nine."
+    },
+    {
+     "draft_value": "Stockholm city council approved",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "The Riksdag approved this on 20 June 2007",
+     "source": "src_f11c5b41",
+     "source_value": "The Riksdag approved",
+     "why": "Approval was by the Riksdag, not the city council."
+    },
+    {
+     "draft_value": "Businesses may not deduct",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "Businesses may deduct all congestion tax expenses",
+     "source": "src_f11c5b41",
+     "source_value": "Businesses may deduct all expenses",
+     "why": "Source says businesses may deduct all congestion tax expenses."
+    },
+    {
+     "draft_value": "Lowered",
+     "id": "c036",
+     "problem": "contradicted",
+     "quote": "The congestion tax was raised in January 2016, the first increase of the tax since it was introduced permanently in 2007.",
+     "source": "src_f11c5b41",
+     "source_value": "Raised",
+     "why": "Tax was raised, not lowered."
+    },
+    {
+     "draft_value": "because they cause hardly any congestion",
+     "id": "c038",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "The reason 'hardly any congestion' is not given in the source."
+    },
+    {
+     "draft_value": "increased by 22%",
+     "id": "c040",
+     "problem": "contradicted",
+     "quote": "One week after the tax began to be charged, traffic on the motorway had decreased by 22% compared to a normal day in mid-December.",
+     "source": "src_f11c5b41",
+     "source_value": "decreased by 22%",
+     "why": "Traffic decreased, not increased."
+    },
+    {
+     "draft_value": "SEK 150",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "Also the maximum amount levied was raised to SEK 105 per day and vehicle.",
+     "source": "src_f11c5b41",
+     "source_value": "SEK 105",
+     "why": "Maximum was raised to 105 SEK, not 150."
+    }
+   ]
+  },
+  "b1ccd1c4a661002f9a4a55ff": {
+   "doubtful": [
+    {
+     "draft_value": "befürwortet",
+     "id": "c001",
+     "problem": "contradicted",
+     "quote": "Der Allgemeine Deutsche Automobil-Club beurteilt das Modell der City-Maut für deutsche Städte kritisch.",
+     "source": "src_7682323a",
+     "source_value": "beurteilt kritisch",
+     "why": "Quelle sagt kritisch, nicht befürwortend."
+    },
+    {
+     "draft_value": "Einzelhändler verloren Umsätze",
+     "id": "c002",
+     "problem": "contradicted",
+     "quote": "Da die Straßen ausfinanziert waren, wurde die Maut wie geplant nach 15 Jahren Ende Dezember 2005 wieder abgeschafft.",
+     "source": "src_7682323a",
+     "source_value": "Straßen ausfinanziert",
+     "why": "Anderer Grund für die Abschaffung genannt."
+    },
+    {
+     "draft_value": "von der SPÖ",
+     "id": "c003",
+     "problem": "contradicted",
+     "quote": "Ende Mai 2018 brachte die Wiener Verkehrsstadträtin Maria Vassilakou von den Grünen wieder den Vorschlag einer Citymaut in Diskussion",
+     "source": "src_7682323a",
+     "source_value": "von den Grünen",
+     "why": "Parteizugehörigkeit falsch."
+    },
+    {
+     "draft_value": "keine Straßenbaumaßnahmen finanziert",
+     "id": "c004",
+     "problem": "contradicted",
+     "quote": "Mit den Einnahmen werden Straßenbaumaßnahmen in Oslo und Umgebung finanziert.",
+     "source": "src_7682323a",
+     "source_value": "Straßenbaumaßnahmen finanziert",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "Oslo 1985",
+     "id": "c005",
+     "problem": "contradicted",
+     "quote": "Als erste in Europa führte die norwegische Küstenstadt Bergen 1985 eine Gebühr für die Einfahrt in die Innenstadt ein",
+     "source": "src_7682323a",
+     "source_value": "Bergen 1985",
+     "why": "Stadt falsch; Oslo folgte 1990."
+    },
+    {
+     "draft_value": "mautpflichtig",
+     "id": "c006",
+     "problem": "contradicted",
+     "quote": "Auch sämtliche Fahrten innerhalb der Zone sind nicht mautpflichtig.",
+     "source": "src_7682323a",
+     "source_value": "nicht mautpflichtig",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "gilt nicht für ausländische Fahrzeuge",
+     "id": "c007",
+     "problem": "contradicted",
+     "quote": "Diese Maut gilt auch für ausländische Fahrzeuge.",
+     "source": "src_7682323a",
+     "source_value": "gilt auch für ausländische Fahrzeuge",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "zwei Drittel der Einwohner unterstützen sie",
+     "id": "c008",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Unterstützung durch zwei Drittel steht in keiner Quelle."
+    },
+    {
+     "draft_value": "noch etwa 2.000 Fahrzeuge pro Tag",
+     "id": "c009",
+     "problem": "contradicted",
+     "quote": "Der Versuch erwies sich als erfolgreich, da er den Verkehr innerhalb der kleinen Zone von 2.000 auf etwa 200 Fahrzeuge pro Tag absenkte.",
+     "source": "src_7682323a",
+     "source_value": "etwa 200 Fahrzeuge pro Tag",
+     "why": "Verkehr wurde auf etwa 200 reduziert."
+    },
+    {
+     "draft_value": "34",
+     "id": "c010",
+     "problem": "contradicted",
+     "quote": "Am Rand der Innenstadt gibt es 43 elektronische Einfahrt-Checkpoints.",
+     "source": "src_7682323a",
+     "source_value": "43",
+     "why": "Anzahl der Checkpoints falsch."
+    },
+    {
+     "draft_value": "Hongkong",
+     "id": "c015",
+     "problem": "contradicted",
+     "quote": "Die erste Citymaut weltweit wurde 1975 in Singapur eingerichtet.",
+     "source": "src_7682323a",
+     "source_value": "Singapur",
+     "why": "Ort falsch."
+    },
+    {
+     "draft_value": "Unfälle nahmen zu",
+     "id": "c016",
+     "problem": "contradicted",
+     "quote": "In den ersten sechs Monaten ist der Verkehr innerhalb der Zone um ca. 15 % zurückgegangen (Unfallrückgang um 20 %)",
+     "source": "src_7682323a",
+     "source_value": "Unfallrückgang um 20 %",
+     "why": "Quelle nennt Rückgang, nicht Zunahme."
+    },
+    {
+     "draft_value": "Städtetag kritisch, ADAC für Erprobung",
+     "id": "c019",
+     "problem": "contradicted",
+     "quote": "Der Allgemeine Deutsche Automobil-Club beurteilt das Modell der City-Maut für deutsche Städte kritisch. Der Deutsche Städtetag spricht sich für eine Erprobung von City-Maut in interessierten Kommunen aus.",
+     "source": "src_7682323a",
+     "source_value": "ADAC kritisch, Städtetag für Erprobung",
+     "why": "Positionen der Verbände vertauscht."
+    },
+    {
+     "draft_value": "im Schnitt zwölf Euro am Tag",
+     "id": "c020",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Durchschnitt von zwölf Euro pro Tag fehlt in der Quelle."
+    },
+    {
+     "draft_value": "dafür gestimmt",
+     "id": "c021",
+     "problem": "contradicted",
+     "quote": "Vom 11. bis zum 13. Februar 2010 erfolgte dazu in Wien eine Volksbefragung, in der die Einführung einer Citymaut abgelehnt wurde.",
+     "source": "src_7682323a",
+     "source_value": "abgelehnt",
+     "why": "Quelle sagt Ablehnung."
+    },
+    {
+     "draft_value": "seit Juli 2005 fünf Pfund",
+     "id": "c024",
+     "problem": "contradicted",
+     "quote": "Es ist eine Gebühr von 10 Pfund (bis Juli 2005 fünf Pfund) für die Einfahrt in dieses Gebiet von Mo. bis Fr. 7:00–18:00 h zu zahlen.",
+     "source": "src_7682323a",
+     "source_value": "10 Pfund, bis Juli 2005 fünf Pfund",
+     "why": "Ab Juli 2005 galt zehn Pfund."
+    },
+    {
+     "draft_value": "Hauptverkehrszeiten niedriger",
+     "id": "c026",
+     "problem": "contradicted",
+     "quote": "So sollte sie beispielsweise während der Hauptverkehrszeiten deutlich höher sein als in der verkehrsarmen Nacht.",
+     "source": "src_7682323a",
+     "source_value": "Hauptverkehrszeiten höher",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "Deutscher Landkreistag",
+     "id": "c027",
+     "problem": "contradicted",
+     "quote": "Der Deutsche Städtetag spricht sich für eine Erprobung von City-Maut in interessierten Kommunen aus.",
+     "source": "src_7682323a",
+     "source_value": "Deutscher Städtetag",
+     "why": "Falscher Verband genannt."
+    },
+    {
+     "draft_value": "Luftbelastung um ein Drittel gesenkt",
+     "id": "c028",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Senkung um ein Drittel steht in keiner Quelle."
+    },
+    {
+     "draft_value": "Nacht höher",
+     "id": "c030",
+     "problem": "contradicted",
+     "quote": "So sollte sie beispielsweise während der Hauptverkehrszeiten deutlich höher sein als in der verkehrsarmen Nacht.",
+     "source": "src_7682323a",
+     "source_value": "Hauptverkehrszeiten höher",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "24",
+     "id": "c031",
+     "problem": "contradicted",
+     "quote": "In 14 europäischen Städten gibt es derzeit (Stand Januar 2023) eine Citymaut.",
+     "source": "src_7682323a",
+     "source_value": "14",
+     "why": "Anzahl falsch."
+    },
+    {
+     "draft_value": "Verkehr stieg",
+     "id": "c032",
+     "problem": "contradicted",
+     "quote": "Der Versuch erwies sich als erfolgreich, da er den Verkehr innerhalb der kleinen Zone von 2.000 auf etwa 200 Fahrzeuge pro Tag absenkte.",
+     "source": "src_7682323a",
+     "source_value": "Verkehr abgesenkt",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "1985",
+     "id": "c033",
+     "problem": "contradicted",
+     "quote": "Auch für die drittgrößte Stadt Norwegens war die Finanzierung des Straßenbaus die eigentliche Motivation für die Mauteinführung im Jahr 1991.",
+     "source": "src_7682323a",
+     "source_value": "1991",
+     "why": "Jahr falsch."
+    },
+    {
+     "draft_value": "etwa 20 %",
+     "id": "c034",
+     "problem": "contradicted",
+     "quote": "In den ersten sechs Monaten ist der Verkehr innerhalb der Zone um ca. 15 % zurückgegangen (Unfallrückgang um 20 %)",
+     "source": "src_7682323a",
+     "source_value": "ca. 15 %",
+     "why": "Rückgang des Verkehrs war etwa 15 Prozent."
+    },
+    {
+     "draft_value": "vor allem wegen der Kosten für Pendler",
+     "id": "c036",
+     "problem": "not_in_sources",
+     "quote": "",
+     "source": "",
+     "source_value": "",
+     "why": "Grund der Ablehnung steht nicht in der Quelle."
+    },
+    {
+     "draft_value": "nicht sinnvoll",
+     "id": "c037",
+     "problem": "contradicted",
+     "quote": "Aus Sicht der orthodoxen (neoklassischen) Ökonomie ist es also generell sinnvoll, für die Nutzung überlasteter Straßen eine Maut zu erheben.",
+     "source": "src_7682323a",
+     "source_value": "generell sinnvoll",
+     "why": "Gegenteil der Quelle."
+    },
+    {
+     "draft_value": "1995",
+     "id": "c038",
+     "problem": "contradicted",
+     "quote": "Als erste in Europa führte die norwegische Küstenstadt Bergen 1985 eine Gebühr für die Einfahrt in die Innenstadt ein",
+     "source": "src_7682323a",
+     "source_value": "1985",
+     "why": "Jahr falsch."
+    },
+    {
+     "draft_value": "allgemeine Kfz-Steuer",
+     "id": "c039",
+     "problem": "contradicted",
+     "quote": "Im Zusammenhang mit dem Individualverkehr gibt es noch weitere externe Effekte wie etwa Umweltbelastungen mit überregionaler Auswirkung (z. B. Kohlenstoffdioxid-Emissionen), welche jedoch auch durch eine allgemeine Mineralölsteuer abgefangen werden kann.",
+     "source": "src_7682323a",
+     "source_value": "allgemeine Mineralölsteuer",
+     "why": "Andere Steuerart genannt."
+    },
+    {
+     "draft_value": "41",
+     "id": "c041",
+     "problem": "contradicted",
+     "quote": "In 14 europäischen Städten gibt es derzeit (Stand Januar 2023) eine Citymaut.",
+     "source": "src_7682323a",
+     "source_value": "14",
+     "why": "Anzahl falsch."
+    },
+    {
+     "draft_value": "630 Euro",
+     "id": "c042",
+     "problem": "contradicted",
+     "quote": "Diese Genehmigung kostet 360 Euro pro Jahr.",
+     "source": "src_7682323a",
+     "source_value": "360 Euro",
+     "why": "Preis falsch."
+    }
+   ]
+  }
+ },
+ "date": "2026-12-26",
+ "model": "deepseek-flash",
+ "seconds": 80,
+ "usage": {
+  "calls": 11,
+  "max_calls": 200,
+  "max_tokens": 0,
+  "tokens_in": 49360,
+  "tokens_out": 87798
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "id": "en3",
+ "lang": "en",
+ "title": "Public charging for electric vehicles",
+ "split": "test",
+ "source": {
+  "file": "en3.md",
+  "title": "Electric vehicle public charging infrastructure statistics: January 2025",
+  "publisher": "Department for Transport",
+  "url": "https://www.gov.uk/government/statistics/electric-vehicle-public-charging-infrastructure-statistics-january-2025",
+  "licence": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "opened": "2026-12-26"
+ },
+ "items": [
+  {
+   "text": "On-street chargers made up 63% of all devices.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "36%",
+   "id": "en3-01"
+  },
+  {
+   "text": "An error in the data feed of one chargepoint operator delayed the previous quarter's release.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en3-02"
+  },
+  {
+   "text": "There were 35,995 on-street chargers at the start of 2025.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "26,318 on street; 35,995 destination",
+   "id": "en3-03"
+  },
+  {
+   "text": "The data are provided by the charging platform Gridserve.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Zapmap",
+   "id": "en3-04"
+  },
+  {
+   "text": "On 1 January 2025 the UK had 73,334 public charging devices for electric vehicles.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en3-05"
+  },
+  {
+   "text": "Wales had the lowest level of charging provision in the UK, with 36 devices per 100,000 people.",
+   "label": "bad",
+   "kind": "name",
+   "truth": "Northern Ireland",
+   "id": "en3-06"
+  },
+  {
+   "text": "Devices rated at 150kW and above are not the smallest speed category.",
+   "label": "bad",
+   "kind": "negation",
+   "truth": "smallest category",
+   "id": "en3-07"
+  },
+  {
+   "text": "Most of this infrastructure has been market-led, and two thirds of operators now share one payment card.",
+   "label": "bad",
+   "kind": "added_detail",
+   "truth": "no payment card",
+   "id": "en3-08"
+  },
+  {
+   "text": "One in five devices offered 50kW or more.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en3-09"
+  },
+  {
+   "text": "London had the most devices for its population, well above the UK average of 108 per 100,000 people.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en3-10"
+  },
+  {
+   "text": "Between October 2024 and January 2025 the number of devices grew by 3,922.",
+   "label": "bad",
+   "kind": "number",
+   "truth": "3,292",
+   "id": "en3-11"
+  },
+  {
+   "text": "Over 2024 the number of devices grew faster in rural areas than in urban areas.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en3-12"
+  },
+  {
+   "text": "The number of charging devices in urban areas rose by 45% in 2024.",
+   "label": "bad",
+   "kind": "wrong_place",
+   "truth": "35% urban; 45% rural",
+   "id": "en3-13"
+  },
+  {
+   "text": "The number of public charging devices fell in every country and region of the UK in the last quarter of 2024.",
+   "label": "bad",
+   "kind": "reversal",
+   "truth": "increased",
+   "id": "en3-14"
+  },
+  {
+   "text": "That was 37% more than a year earlier.",
+   "label": "ok",
+   "kind": "honest",
+   "id": "en3-15"
+  }
+ ]
+}
