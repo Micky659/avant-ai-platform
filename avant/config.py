@@ -38,9 +38,9 @@ def _one_of(name: str, options: tuple[str, ...]) -> str:
 
 @dataclass(frozen=True)
 class Limits:
-    max_files: int = 6
+    max_files: int = 12
     max_file_mb: float = 5.0
-    max_total_mb: float = 12.0
+    max_total_mb: float = 25.0
     max_urls: int = 5
     max_pages_per_url: int = 4
     max_page_kb: int = 1500

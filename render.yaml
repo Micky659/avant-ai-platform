@@ -12,9 +12,9 @@ services:
         value: "1"
       - key: AVANT_DATA_DIR
         value: /data
-      # The public site works with the sample report only, so that nobody uploads a confidential draft. "open" lifts this.
+      # Visitors may use their own reports. Every upload form says where the text goes. "sample" limits the site to the samples.
       - key: AVANT_UPLOADS
-        value: sample
+        value: open
       # The demonstration key. The published marks belong to deepseek-flash: provider openai, https://api.deepseek.com
       - key: DEMO_LLM_PROVIDER
         sync: false

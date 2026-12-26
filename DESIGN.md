@@ -91,6 +91,9 @@ The serif is a document speaking, the sans is Avant speaking. A sentence from a 
 appears. Buttons, labels and results are always Atkinson Hyperlegible Next. Its slashed zero is wanted, because figures decide most
 checks. Monospace is for hashes only. Running text stays near 80 characters per line.
 
+Sizes, in rem: 0.94 for notes, 1 for text, 1.06 for documents and lists, 1.16 and 1.25 for small headings, 1.5 and 1.75 for page headings.
+Only the public pages go larger, with a fluid size for the headline. A new size needs a reason.
+
 ## Layout
 
 The app has a petrol rail on the left and a workspace. The check workspace has three columns: findings, report, source. Below 960 px

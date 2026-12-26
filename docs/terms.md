@@ -23,10 +23,12 @@ operator did. [How often it is wrong](/accuracy)
 
 ## Your documents
 
-- On this public site only the sample report can be used, unless the page says otherwise.
+- You can use your own files on this public site. Do not upload what must stay confidential. For that, run Avant on your own machine.
 - Files are stored on the server so that you can come back to them. They are deleted automatically after the time shown in Settings, and at
   once when you delete them. Anything on legal hold stays.
-- Text you check is sent to the language model you choose, under that provider's terms.
+- Text you check, and passages from sources you build a report with, are sent to the language model named in Settings, under that
+  provider's terms. With the free trial this is the model that this server pays for.
+- When you look for sources, your search words go to OpenAlex, Europe PMC, arXiv and the World Bank.
 - Your API key stays in this browser tab. It travels with each request, is used in memory and is never written to disk, logs or the
   database.
 - There are no advertising or tracking cookies. One cookie remembers which work is yours.

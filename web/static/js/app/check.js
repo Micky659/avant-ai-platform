@@ -1,5 +1,5 @@
 // Checks: the register, setting one up, working through the findings, and the paper as a whole. Release and delivery are in release.js.
-import { api, area, button, chars, confirmBox, copy, dialog, drop, fail, field, form, go, h, icon, input, KIND, linkBtn, loading, menu, modelName, mount, needModel, note, num, passage, plural, RESULT, select, settings, shape, showTab, status, title, toast, when, withKey } from "./core.js";
+import { api, area, button, chars, confirmBox, copy, dialog, drop, fail, field, form, go, h, icon, input, KIND, linkBtn, loading, menu, modelName, mount, needModel, note, num, passage, path, plural, RESULT, select, settings, shape, showTab, status, title, toast, when, withKey } from "./core.js";
 import { tie } from "../tie.js";
 import { delivery, release } from "./release.js";
 
@@ -32,7 +32,8 @@ function start(cf) {
 export function fresh(view, cf) {
   title("New check");
   mount(view, h("div", { class: "page narrow" }, h("h1", {}, "Check a report"), h("p", { class: "lead" }, "Start with the report. You add the documents it cites on the next page."), h("div", { style: { marginTop: "26px" } }, start(cf)),
-    cf.keep_hours ? h("p", { class: "help", style: { marginTop: "14px" } }, `The files stay on this server for ${cf.keep_hours} hours after your last visit. Only this browser can open them.`) : null));
+    h("p", { class: "help", style: { marginTop: "14px" } }, "To compare them, the text of your report and its sources goes to the language model named in Settings. ", cf.keep_hours ? `The files stay on this server for ${cf.keep_hours} hours after your last visit, and only this browser can open them. ` : "", "Leave out what must stay secret, or ", h("a", { href: cf.repo_url }, "run Avant on your own machine"), "."),
+    h("p", {}, "Nothing at hand? ", h("a", { href: "#/sample" }, "Work through the sample"), ". It has seven planted mistakes and needs no key.")));
 }
 
 /* ----------------------------------------------------------------- workspace */
@@ -59,7 +60,7 @@ async function draw(w) {
   const page = tabs.some(([t]) => t === tab) ? tab : "";
   const body = h("div", { class: "ws-body" });
   const flow = !(page === "" && ready && c.status !== "checking");
-  mount(view, h("div", { class: `ws${flow ? " flow" : ""}` }, header(w), notices(w), body));
+  mount(view, h("div", { class: `ws${flow ? " flow" : ""}` }, way(w, page), header(w), notices(w), body));
   view.querySelector(".ws-head").append(ready ? h("nav", { class: "tabs", "aria-label": "Parts of this check" }, tabs.map(([t, l]) => h("a", { href: w.at(t), "aria-current": t === page ? "page" : null }, l))) : h("div", { style: { height: "16px" } }));
   showTab(view);
   if (c.status === "checking") return running(w, body);
@@ -68,6 +69,12 @@ async function draw(w) {
   if (page === "whole") return whole(w, body);
   if (page === "sources" || !ready) return ready ? sourcesPage(w, body) : setup(w, body);
   return findings(w, body);
+}
+
+/* Where the report stands. A draft that Avant wrote keeps the way back to its question, its plan and its run. */
+function way({ c, at, owner }, page) {
+  const o = c.origin, built = o && o.run !== "recorded" && owner, ready = c.findings.length > 0;
+  return path(page === "release" ? "seal" : page === "delivery" ? "test" : "check", { ask: built ? `#/build/project/${o.project}` : null, build: o ? `#/build/run/${o.run}` : null, check: at(), seal: ready ? at("release") : null, test: c.releases.length && owner ? at("delivery") : null }, o ? "ask" : "check");
 }
 
 function header(w) {
@@ -114,7 +121,7 @@ async function run(w, full = false) {
 function running(w, body) {
   const p = w.c.progress || { done: 0, total: 0, since: Date.now() / 1000 };
   const line = h("i", { style: { width: `${p.total ? Math.max(4, (100 * p.done) / p.total) : 4}%` } }), said = h("p", { role: "status" }, "");
-  const say = (q) => { said.textContent = q.total ? `${q.done} of ${q.total} sentences compared.` : "The model is reading the report beside its sources."; line.style.width = `${q.total ? Math.max(4, (100 * q.done) / q.total) : 4}%`; };
+  const say = (q) => { said.textContent = q.total && q.done >= q.total ? "All sentences are compared. Now the paper as a whole: contradictions, sums and missing points." : q.total ? `${q.done} of ${q.total} sentences compared.` : "The model is reading the report beside its sources."; line.style.width = `${q.total ? Math.max(4, (100 * q.done) / q.total) : 4}%`; };
   say(p);
   mount(body, h("div", { class: "paper pad", style: { maxWidth: "720px" } }, h("div", { class: "stack" }, h("h2", {}, "Checking"), h("div", { class: "progress" }, line), said,
     h("p", { class: "soft" }, "One model reads the draft with its sources. Code then looks up every quotation the model gives and drops those that are not in a source. It also compares figures, names, negations and direction. You can close this page and come back."))));
@@ -137,13 +144,23 @@ function setup(w, body) {
   h("div", { class: "go-strip on-petrol" }, has ? h("div", { style: { flex: "1 1 300px" } }, est, needModel(w.cf)) : h("p", {}, "Add at least one document that the report cites. What you do not have, you can name. The record will say so."),
     button("Start the check", { kind: "mark big", ...(has ? {} : { disabled: true }), onClick: () => run(w) }))));
 }
-function sourcesPage(w, body) { mount(body, h("div", { class: "paper source pad", style: { maxWidth: "900px" } }, sourceList(w))); }
+function sourcesPage(w, body) { mount(body, h("div", { class: "stack", style: { maxWidth: "900px" } }, h("div", { class: "paper source pad" }, sourceList(w)), watchBox(w))); }
+
+/* Reports age because their sources change. This looks again, also after the release. */
+const WATCH = { same: ["clear", "Unchanged"], changed: ["clear", "The document changed. The passages you use are still in it."], gone: ["otherwise", "Passages you use are no longer in it."], other: ["look", "The link now leads to a different text, perhaps a summary or a login page. Look at it yourself."], unreachable: ["unknown", "Could not be opened"], no_link: ["aside", "No link to a full copy, so there is nothing to compare"] };
+function watchBox(w) {
+  const { c, id } = w, m = c.watch, name = (sid) => c.sources.find((s) => s.id === sid)?.title || "A source that was removed", says = h("p", { class: "soft", role: "status" });
+  const again = button(m ? "Look again" : "Look now", { kind: m ? "" : "primary", onClick: async () => { const { job } = await api.post(`/checks/${id}/watch`); await api.job(job, (t) => { says.textContent = t; }); await w.call(api.get(`/checks/${id}`)); } });
+  const claim = (fid) => { const f = c.findings.find((x) => x.id === fid); return f ? h("li", { class: "doc" }, f.text) : null; };
+  return h("section", { class: "paper pad stack" }, h("div", {}, h("h2", {}, "Are the sources still the same?"), h("p", { class: "soft" }, "Avant opens every linked source again, looks for the passages your report rests on, and asks OpenAlex whether a cited paper has been retracted. Useful before you send the report, and months later.")),
+    h("div", { class: "row" }, again, says), m ? [h("p", { class: "help" }, `Last looked ${when(m.at)}.${m.retractions_asked ? "" : " OpenAlex did not answer, so retractions are unknown."}`), h("ul", { class: "watch" }, m.sources.map((s) => { const [k, t] = s.retracted ? ["otherwise", "This paper has been retracted."] : WATCH[s.state]; return h("li", {}, h("b", {}, name(s.id)), h("p", { class: `st ${k}` }, shape(k), h("span", {}, t)), s.claims.length ? h("details", { open: s.claims.length < 4 }, h("summary", {}, `${plural(s.claims.length, "sentence")} of your report ${s.claims.length === 1 ? "rests" : "rest"} on it`), h("ul", { class: "plainlist" }, s.claims.map(claim))) : null); }))] : null);
+}
 
 function sourceList(w) {
   const { c, id, cf } = w, add = (files) => w.call(api.post(`/checks/${id}/sources`, form(files))).catch(fail);
-  const about = (s) => (s.supplied ? [s.publisher, s.date, s.kind.toUpperCase(), s.pages ? plural(s.pages, "page") : null, s.label ? `cited as ${s.label}` : null] : ["Not supplied. Sentences that rest on it cannot be checked"]).filter(Boolean).join(", ");
+  const about = (s) => (s.supplied ? [s.publisher, s.date, s.kind === "md" && c.origin ? null : s.kind.toUpperCase(), s.pages ? plural(s.pages, "page") : null, s.label ? `cited as ${s.label}` : null] : ["Not supplied. Sentences that rest on it cannot be checked"]).filter(Boolean).join(", ");
   return h("div", { class: "stack" }, h("div", {}, h("h2", {}, "Its sources"), h("p", { class: "soft" }, "The documents the report cites. A sentence is compared with these and nothing else.")),
-    c.sources.length ? h("ul", { class: "sources" }, c.sources.map((s) => h("li", { class: s.supplied ? "" : "missing" }, h("div", {}, h("b", {}, s.title), h("p", { class: "soft" }, `${about(s)}.`), s.notes?.length ? h("p", { class: "soft" }, s.notes.join(" ")) : null),
+    c.sources.length ? h("ul", { class: "sources" }, c.sources.map((s) => h("li", { class: s.supplied ? "" : "missing" }, h("div", {}, h("b", {}, s.title), h("p", { class: "soft" }, `${about(s)}.`), s.notes?.length && !c.origin ? h("p", { class: "soft" }, s.notes.join(" ")) : null),
       h("div", { class: "row tight" }, s.supplied ? button("Read", { kind: "small", onClick: () => openSource(w, s.id) }) : null, button("Edit", { kind: "small", "aria-label": `Edit ${s.title}`, onClick: () => editSource(w, s) }),
         button("", { kind: "small quiet danger", ic: "bin", "aria-label": `Remove ${s.title}`, onClick: () => w.call(api.del(`/checks/${id}/sources/${s.id}`), "Source removed.") }))))) : null,
     cf.uploads === "sample" ? locked(cf) : drop("Add documents", "PDF, Word, text, web page. Several at once is fine.", { accept: SOURCE_TYPES, multiple: true, onFiles: add, cls: "blue slim" }),

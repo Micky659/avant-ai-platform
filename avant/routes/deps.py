@@ -96,12 +96,12 @@ class Deps:
             d = settings.demo
             if not d.enabled:
                 raise HTTPException(400, "This server has no trial key. Add your own key in Settings.")
-            caps = {"plan": d.plans_per_client, "run": d.runs_per_client, "check": d.checks_per_client}
+            caps = {"plan": d.plans_per_client, "run": d.runs_per_client, "check": d.checks_per_client, "search": 3 * d.plans_per_client}
             if purpose in caps:
                 today, cap = date.today().isoformat(), caps[purpose]
                 people = (self.who(request), "ip:" + request.state.ip)
                 if any(store.quota_used(w, purpose, today) >= cap for w in people):
-                    raise HTTPException(402, f"The free trial allows {cap} {purpose}{'s' if cap != 1 else ''} a day for each "
+                    raise HTTPException(402, f"The free trial allows {cap} {purpose}{'' if cap == 1 else 'es' if purpose == 'search' else 's'} a day for each "
                                              "visitor. Add your own key in Settings to go on.")
                 total = {"run": d.runs_per_day, "check": d.checks_per_day}.get(purpose)
                 if total is not None and store.quota_used("global", purpose, today) >= total:

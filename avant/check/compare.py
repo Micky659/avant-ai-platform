@@ -267,6 +267,10 @@ def check_sums(claim: str, lang: str) -> list[Signal]:
 
 
 # ------------------------------------------------------------------------ names
+FURNITURE = {"journal", "proceedings", "vol", "volume", "figure", "fig", "table", "section", "chapter", "page", "pages", "abstract",
+             "keywords", "doi", "isbn", "issn", "abbildung", "tabelle", "band", "seite", "zeitschrift", "kapitel"}
+
+
 def names(text: str, lang: str) -> list[tuple[str, int, int]]:
     """Capitalised words and runs of them. German nouns are capitalised too, so there the rule is stricter later."""
     out: list[tuple[str, int, int]] = []
@@ -315,6 +319,9 @@ def check_names(src: Sources, claim: str, lang: str, hits: list[tuple[float, int
         absent = [p for p in parts if p.lower() not in near_words and stem(p, lang) not in near_stems]
         if len(absent) < len(parts):
             continue
+        if any(_akin(p, w) for p in absent for i in range(max(0, best - 3), min(len(src.lines), best + 4))
+               if src.lines[i].source == ln.source for w, _, _ in tokens(src.lines[i].text)):
+            continue  # “a Victorian analysis” and “Victoria, Newstead et al.” a line above name the same thing
         anywhere = any(p.lower() in src.words or stem(p, lang) in src.vocab for p in parts)
         if a == first[1] and " " not in name and not (name.lower() in PLACES or name.isupper() or name.lower() in src.names):
             continue  # any first word has a capital, so this is no sign of a name
@@ -332,6 +339,13 @@ def check_names(src: Sources, claim: str, lang: str, hits: list[tuple[float, int
     return out
 
 
+def _akin(a: str, b: str) -> bool:
+    """Victoria and Victorian are too far apart for the stemmer and the same for a reader."""
+    a, b = a.lower(), b.lower()
+    n = min(len(a), len(b))
+    return n >= 5 and a[:max(5, n - 1)] == b[:max(5, n - 1)]
+
+
 def _swap(src: Sources, ln: Line, claim: str, at: int, lang: str) -> tuple[str, int, int] | None:
     """The name in the source sentence that stands where the claim has another one."""
     claim_stems = {stem(w, lang) for w, _, _ in tokens(claim)}
@@ -340,7 +354,7 @@ def _swap(src: Sources, ln: Line, claim: str, at: int, lang: str) -> tuple[str, 
     best: tuple[float, tuple[str, int, int]] | None = None
     for name, a, b in names(ln.text, ln.lang):
         parts = [p for p in name.split(" ") if p.lower() not in STOP]
-        if not parts or any(stem(p, lang) in claim_stems for p in parts):
+        if not parts or parts[0].lower() in FURNITURE or any(stem(p, lang) in claim_stems for p in parts):
             continue
         if ln.lang == "de" and not _is_name(name, ln.text, a):
             continue

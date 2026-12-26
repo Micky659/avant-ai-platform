@@ -50,6 +50,8 @@ def step_prompts(step: dict[str, Any], plan: Plan) -> dict[str, dict[str, str]]:
         out["drivers"] = _prompt("drivers")
         out["scenarios"] = _prompt("scenarios")
         out["wildcard"] = _prompt("wildcard")
+    elif kind == "verify" and step.get("method") == "checker":
+        out["repair"] = _prompt("repair")
     elif kind == "report":
         out["report"] = _prompt("report", audience=plan.audience)
     return out

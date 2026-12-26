@@ -17,6 +17,7 @@ from . import __version__
 from .catalog import STEP_KINDS
 from .check import blocks as blk
 from .config import repo_url
+from .methods import GROUPS, KEYS, code_link
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "web" / "pages"
@@ -43,12 +44,6 @@ SHAPES = {
 
 def shape(kind: str, size: int = 18) -> str:
     return f'<svg viewBox="0 0 20 20" width="{size}" height="{size}" aria-hidden="true">{SHAPES[kind]}</svg>'
-
-
-def model_name(label: str) -> str:
-    """“openai · deepseek-flash · your key” names the protocol, the model and whose key it was. Only the model matters here."""
-    parts = [x.strip() for x in label.split("·")]
-    return parts[1] if len(parts) > 1 else label
 
 
 def _load(path: Path) -> dict:
@@ -96,7 +91,7 @@ def _passage(e: dict) -> str:
 
 @lru_cache(maxsize=1)
 def _hero() -> dict[str, str]:
-    from .routes.checks import RECORDED, SAMPLE_SOURCES, sample_bytes
+    from .routes.checks import RECORDED, SAMPLE_SOURCES, model_name, sample_bytes
     rec = _load(RECORDED)
     paper = blk.read("options_paper.docx", sample_bytes("options_paper.docx"))
     names = {}
@@ -165,6 +160,28 @@ def _steps() -> str:
     return "".join(rows)
 
 
+@lru_cache(maxsize=1)
+def _trace() -> dict[str, str]:
+    """One sentence of the recorded run and everything that led to it, read from the run itself."""
+    rec = _load(ROOT / "examples" / "recorded_run.json")
+    run, out = rec["run"], rec["outputs"]
+    checked = out["report"]["checked"]
+    s = next(s for sec in checked["sections"] for p in sec["paragraphs"] for s in p if "fell by 63 percent" in s["text"])
+    e = next(e for e in out["evidence"] if e["sid"] == s["cites"][0])
+    q = run["questions"][e["questions"][0]]
+    quote = re.search(r"[^.]*63 percent[^.]*\.", e["text"])
+    if not quote:
+        raise ValueError("The passage behind the example on the front page has changed.")
+    words = next(x["summary"]["queries"][q] for x in run["state"]["steps"].values() if q in x.get("summary", {}).get("queries", {}))
+    asked = next(c for c in rec["calls"].values() if c["task"] == "report")
+    usage = run["state"]["usage"]
+    return {"t_question": escape(q), "t_words": "".join(f"<li>{escape(w)}</li>" for w in words), "t_title": escape(e["doc_title"]),
+            "t_quote": escape(quote[0].strip()).replace("63 percent", "<mark>63 percent</mark>"), "t_text": escape(re.sub(r"\s*\[S[^\]]*\]", "", s["text"])),
+            "t_model": escape(str(asked.get("model") or "a model")), "t_mistakes": str(len(_load(ROOT / "examples" / "recorded_run_review.json")["mistakes"])),
+            "t_calls": str(usage["calls"]), "t_minutes": str(round(rec["seconds"] / 60)),
+            "t_date": _day(rec["date"]), "t_passages": str(len(out["evidence"])), "n_methods": str(len(KEYS))}
+
+
 def _fill(text: str, values: dict[str, str]) -> str:
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m[1], m[0]), text)
 
@@ -173,22 +190,34 @@ def _page(name: str, title: str, about: str, main: str, current: str = "", field
     layout = (PAGES / "layout.html").read_text(encoding="utf-8")
     values = {"title": escape(title), "about": escape(about), "main": main, "repo": escape(repo_url()), "version": __version__,
               "body": f"page-{name}" + (" has-field" if field else ""),
-              **{f"at_{k}": ' aria-current="page"' if k == current else "" for k in ("accuracy", "record", "terms")}}
+              **{f"at_{k}": ' aria-current="page"' if k == current else "" for k in ("accuracy", "methods", "record", "terms")}}
     return _fill(layout, values)
 
 
 def home() -> str:
-    values = {**_hero(), **_accuracy(), "steps": _steps(), "repo": escape(repo_url()),
+    values = {**_hero(), **_accuracy(), **_trace(), "steps": _steps(), "repo": escape(repo_url()),
               **{f"icon_{k}": shape(k) for k in SHAPES}}
     main = _fill((PAGES / "home.html").read_text(encoding="utf-8"), values)
-    return _page("home", "Avant AI Platform: check a report against its sources",
-                 "Drop in a finished report and the documents it cites. See which sentences the sources contradict, seal the report, "
-                 "and let the person who receives it test it.", main, field=True)
+    return _page("home", "Avant AI Platform: research reports you can defend",
+                 "Build a research report from sources you approve, or check one that somebody else wrote. Each sentence stands beside "
+                 "the passage it rests on, a person signs it off, and the reader can test it.", main, field=True)
 
 
 def accuracy() -> str:
     main = _fill((PAGES / "accuracy.html").read_text(encoding="utf-8"), {**_accuracy(), "repo": escape(repo_url())})
     return _page("accuracy", "How often Avant is wrong", "Results on 300 planted errors and 120 honest sentences, by kind of error.", main, "accuracy")
+
+
+def methods() -> str:
+    groups = []
+    for title, about, items in GROUPS:
+        rows = "".join(f'<div id="{k}"><dt>{escape(name)}</dt><dd><p>{escape(what)}</p><p class="where">Used in: {escape(where)}.</p>'
+                       f'<p class="paper-ref"><a href="{escape(link)}">{escape(paper)}</a></p></dd></div>' for k, (name, what, where, paper, link) in items.items())
+        groups.append(f'<section><h2>{escape(title)}</h2><p>{escape(about)} <a href="{escape(code_link(title))}">Read the code</a></p>'
+                      f'<dl class="methods">{rows}</dl></section>')
+    main = _fill((PAGES / "methods.html").read_text(encoding="utf-8"), {"groups": "".join(groups), "n_methods": str(len(KEYS))})
+    return _page("methods", "Methods and where they come from", "Every method Avant uses to build and check reports, in plain words, with the paper behind it.",
+                 main, "methods")
 
 
 def _document(name: str, file: str, title: str, about: str) -> str:

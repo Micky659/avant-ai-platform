@@ -9,11 +9,13 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
+import re
 import shutil
 import threading
 import time
 import zipfile
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -27,10 +29,13 @@ from ..check import NAME
 from ..check import blocks as blk
 from ..check import whole as whole_mod
 from ..check import word as word_mod
-from ..check.ask import contains, fingerprint
+from ..check.ask import contains, fingerprint, flat, within
 from ..check.engine import NOT_CHECKED, OTHERWISE, RESULTS, UNKNOWN, Checker, counts, match_old
 from ..check.find import source_id
+from ..check.split import sentences, squash
 from ..config import Limits, repo_url
+from ..data import discover
+from ..data.ingest import parse_file
 from ..data.scrape import download
 from ..guard.safety import UnsafeURL
 from ..record import build as build_mod
@@ -112,7 +117,7 @@ def new_doc(title: str) -> dict[str, Any]:
     return {"title": title, "status": "new", "report": None, "sources": [], "findings": [], "todo": [], "notes": [],
             "model": "", "fingerprint": "", "usage": {}, "progress": None, "error": "", "checked_sources": [], "checked_at": None,
             "history": [], "releases": [], "returned": [], "whole": None, "draws": [], "opened": [], "ai_statement": "",
-            "ai_systems": [], "recorded": None}
+            "ai_systems": [], "recorded": None, "origin": None, "watch": None}
 
 
 @lru_cache(maxsize=64)
@@ -176,6 +181,108 @@ def add_source(folder: Path, doc: dict[str, Any], name: str, data: bytes, limits
            "notes": source.notes}
     doc["sources"].append(row)
     return row
+
+
+# --------------------------------------------------------- a report that Avant wrote
+def report_text(out: dict[str, Any], evidence: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    """The report of a run as Markdown, and its documents in the order they are cited. A passage number says nothing to a
+    reader, so [S4] becomes the number of the document it was taken from."""
+    doc_of = {e["sid"]: e["doc_id"] for e in evidence}
+    order: list[str] = []
+
+    def cite(m: re.Match[str]) -> str:
+        numbers = []
+        for sid in re.findall(r"S\d+", m[0]):
+            if sid in doc_of:
+                if doc_of[sid] not in order:
+                    order.append(doc_of[sid])
+                numbers.append(order.index(doc_of[sid]) + 1)
+        return "[" + ", ".join(map(str, sorted(set(numbers)))) + "]" if numbers else ""
+
+    def numbered(text: str) -> str:
+        return re.sub(r"\s*\[(?:S\d+(?:\s*[,;]\s*)?)+\]", lambda m: f" {c}" if (c := cite(m)) else "", text)
+
+    def para(items: list[dict[str, Any]]) -> str:
+        return numbered(" ".join(s["text"] for s in items if not s["removed"]))
+
+    lines = [f"# {out['title']}", "", "## Summary", "", para(out["checked"]["summary"]), ""]
+    for sec in out["checked"]["sections"]:
+        body = [t for t in (para(p) for p in sec["paragraphs"]) if t.strip()]
+        lines += [f"## {sec['heading']}", "", *[x for t in body for x in (t, "")]] if body else []
+    if out.get("limitations"):
+        lines += ["## Limitations", ""] + [f"- {numbered(x)}" for x in out["limitations"]] + [""]
+    return "\n".join(lines), order
+
+
+def from_run(folder: Path, doc: dict[str, Any], out: dict[str, Any], evidence: list[dict[str, Any]], texts: dict[str, str],
+             metas: dict[str, dict[str, Any]], model: str, limits: Limits) -> None:
+    """Turn a finished pipeline report into a check: the draft in Word, and every document it cites as a labelled source."""
+    from .. import export
+    text, order = report_text(out, evidence)
+    set_draft(folder, doc, "report.docx", export.report_docx(out["title"], text, [], ""), limits)
+    info = {e["doc_id"]: e for e in evidence}
+    for n, did in enumerate(order[: limits.max_check_sources], 1):
+        e, meta = info[did], metas.get(did, {})
+        name = re.sub(r"[^\w-]+", "_", e["doc_title"]).strip("_")[:60] or f"source_{n}"
+        row = add_source(folder, doc, f"{name}.md", texts[did].encode("utf-8"), limits, link=e.get("url") or "", title=e["doc_title"],
+                         publisher=meta.get("publisher", ""), date=str(meta.get("year") or ""))
+        row.update(label=str(n), doi=meta.get("doi", ""), part=meta.get("part", ""), fetch=meta.get("file", ""))
+    doc["ai_statement"] = "The first draft was written by software from the listed sources. A person decided on every flagged sentence."
+    doc["ai_systems"] = [{"name": model, "version": "", "purpose": "Wrote the first draft"}]
+
+
+# ------------------------------------------------------------- are the sources still the same?
+def watch(folder: Path, doc: dict[str, Any], allow_private: bool, max_kb: int) -> dict[str, Any]:
+    """Fetch every linked source again and ask OpenAlex about retractions. For each source: the same, changed but the passages
+    are still there, passages gone, another text altogether, or not reachable. The sentences that rested on a missing passage are listed."""
+    supplied = [s for s in doc["sources"] if s["supplied"]]
+
+    def used(sid: str) -> list[tuple[str, str]]:
+        out = []
+        for f in doc["findings"]:
+            if f["is_fact"]:
+                out += [(f["id"], e["sentence"]) for e in f["evidence"] if e["source"] == sid and e.get("sentence")]
+                if (f.get("passage") or {}).get("source") == sid:
+                    out.append((f["id"], f["passage"]["text"]))
+        return out
+
+    def one(s: dict[str, Any]) -> dict[str, Any]:
+        row = {"id": s["id"], "state": "no_link", "claims": []}
+        if not s["link"] or s.get("part") == "abstract only":
+            return row
+        try:
+            name, data = download(s.get("fetch") or s["link"], allow_private, max_kb)
+            if sha256_hex(data) == s["sha256"]:
+                return {**row, "state": "same"}
+            old = parsed(folder / s["stored"]).text
+            # A source that Avant fetched is read again in the same way, or two readers of one PDF would look like a change.
+            fresh = blk.read("a.md", parse_file(name, data).encode()).text if s.get("fetch") else blk.read(name, data).text
+        except Exception:  # the many ways in which a page can fail all mean the same to the reader
+            return {**row, "state": "unreachable"}
+        if squash(fresh) == squash(old):
+            return {**row, "state": "same"}
+        new, was = flat(fresh), flat(old)
+        long = [x for x in sentences(old) if len(x) > 50]
+        sample = long[:: max(1, len(long) // 20)]
+        if sum(within(new, x) for x in sample) < 0.25 * len(sample):     # a summary page, a login page, a new document
+            return {**row, "state": "other", "claims": sorted({fid for fid, _ in used(s["id"])})}
+        gone = sorted({fid for fid, quote in used(s["id"]) if within(was, quote) and not within(new, quote)})
+        return {**row, "state": "gone" if gone else "changed", "claims": gone}
+
+    with ThreadPoolExecutor(6) as pool:
+        rows = list(pool.map(one, supplied))
+    dois = {s["id"]: s.get("doi") or discover.clean_doi(s["link"]) or (discover.clean_doi(parsed(folder / s["stored"]).text[:4000])
+            if s["kind"] == "pdf" else "") for s in supplied}
+    try:
+        known, asked = discover.retracted([x for x in dois.values() if x]), True
+    except Exception:
+        known, asked = {}, False
+    for r in rows:
+        if dois[r["id"]] in known:
+            r["retracted"] = known[dois[r["id"]]]
+            if r["retracted"]:
+                r["claims"] = sorted({fid for fid, _ in used(r["id"])})
+    return {"at": time.time(), "sources": rows, "retractions_asked": asked}
 
 
 def sources_changed(doc: dict[str, Any]) -> bool:
@@ -329,6 +436,12 @@ def findings_list(doc: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
+def model_name(label: str) -> str:
+    """“openai · deepseek-flash · your key” names the protocol, the model and whose key it was. Only the model matters here."""
+    parts = [x.strip() for x in label.split("·")]
+    return parts[1] if len(parts) > 1 else label
+
+
 def test_page() -> str:
     return repo_url() + "/tree/master/web/reader"
 
@@ -352,7 +465,7 @@ def page_image(path: Path, number: int, find: str) -> bytes:
     import pypdfium2 as pdfium
     from PIL import ImageDraw
 
-    with LOCK:  # PDFium is not safe for use from several threads
+    with blk.PDFIUM:
         pdf = pdfium.PdfDocument(path)
         try:
             if not 1 <= number <= len(pdf):
@@ -466,6 +579,61 @@ def routes(d: Deps) -> APIRouter:
         load_sample(folder(item["id"]), doc, limits, recorded=not empty)
         store.save_item(item["id"], doc, doc["title"])
         return view(store.item(item["id"]))  # type: ignore[arg-type]
+
+    @api.post("/from-run/{rid}")
+    def take_run(rid: str, request: Request):
+        """The step from building to checking: the report of a pipeline becomes a draft, its documents become the sources."""
+        if rid == "recorded":
+            from .lab import _recorded
+            rec = _recorded()
+            out, project, model = rec["outputs"], "", rec["run"]["state"]["model"]
+            files = {p.name: p.read_text(encoding="utf-8") for p in EXAMPLES.glob("0*.md")}
+            texts, metas = {e["doc_id"]: files[e["source_name"]] for e in out["evidence"]}, {}
+        else:
+            r, _ = d.run(rid, request)
+            out, project = r["state"].get("outputs", {}), r["project_id"]
+            if "report" not in out or r["status"] not in ("done", "awaiting_approval"):
+                raise HTTPException(409, "This run has no report to check.")
+            model = r["state"].get("model") or (store.spec(r["spec_id"]) or {}).get("model", "")
+            rows, base = {s["name"]: s for s in store.sources(project)}, d.folder("projects", project)
+            point = settings.data_dir / "runs" / rid / "checkpoint.json"
+            fetched = {x["id"]: x["text"] for x in json.loads(point.read_text(encoding="utf-8"))["docs"]} if point.is_file() else {}
+            texts, metas = {}, {}
+            for e in out["evidence"]:
+                row = rows.get(e["source_name"])
+                own = base / f"{row['id']}.txt" if row and row["kind"] != "url" else None
+                texts[e["doc_id"]] = own.read_text(encoding="utf-8") if own and own.is_file() else fetched.get(e["doc_id"], e["text"])
+                metas[e["doc_id"]] = row["meta"] if row else {}
+        doc = new_doc("")
+        item = store.add_item(KIND, d.who(request), "Report", doc)
+        try:
+            from_run(folder(item["id"]), doc, out["report"], out["evidence"], texts, metas, model_name(model), limits)
+        except blk.ReadError as exc:
+            store.delete_item(item["id"])
+            shutil.rmtree(folder(item["id"]), ignore_errors=True)
+            raise HTTPException(422, str(exc)) from exc
+        doc["origin"] = {"run": rid, "project": project}
+        store.save_item(item["id"], doc, doc["title"])
+        return view(store.item(item["id"]))  # type: ignore[arg-type]
+
+    @api.post("/{iid}/watch")
+    def look_again(iid: str, request: Request):
+        """Works after the release too, because that is when sources change."""
+        doc = get(iid, request)[0]["doc"]
+        if not doc["findings"]:
+            raise HTTPException(409, "Run the check first. Then Avant knows which passages the report rests on.")
+
+        def work(jid: str) -> dict[str, Any]:
+            store.job_progress(jid, "Opening the sources again")
+            got = watch(folder(iid), doc, settings.allow_private_urls, int(limits.max_check_mb * 1024))
+            with LOCK:
+                row = store.item(iid)
+                if row:
+                    row["doc"]["watch"] = got
+                    store.save_item(iid, row["doc"])
+            return {"check": iid}
+
+        return {"job": d.job("watch", work)}
 
     @api.get("/{iid}")
     def one(iid: str, request: Request):

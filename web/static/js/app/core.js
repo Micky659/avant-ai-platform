@@ -154,10 +154,12 @@ export function passage(e) {
 
 /* ------------------------------------------------------------------ settings and requests */
 const KEY = "avant.settings";
-const DEFAULTS = { mode: "simulation", provider: "anthropic", apiKey: "", model: "", baseUrl: "", embedProvider: "none", embedKey: "" };
+let cfg = null;
+const DEFAULTS = { mode: "", provider: "anthropic", apiKey: "", model: "", baseUrl: "", embedProvider: "none", embedKey: "" };
 export const PROVIDERS = { anthropic: "Anthropic", openai: "OpenAI", openrouter: "OpenRouter", groq: "Groq", together: "Together AI", custom: "Another compatible endpoint" };
 export const settings = {
-  get() { try { return { ...DEFAULTS, ...JSON.parse(sessionStorage.getItem(KEY) || "{}") }; } catch { return { ...DEFAULTS }; } },
+  // Until someone chooses, the free trial answers where the server has one. Without any model a pipeline can only copy sentences.
+  get() { let s = {}; try { s = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch { /* start afresh */ } s = { ...DEFAULTS, ...s }; s.mode ||= cfg?.demo.enabled ? "demo" : "simulation"; return s; },
   set(v) { sessionStorage.setItem(KEY, JSON.stringify(v)); document.dispatchEvent(new Event("avant:settings")); },
   hasModel: () => settings.get().mode !== "simulation",
 };
@@ -199,7 +201,6 @@ export const api = {
   },
 };
 export const form = (files, name = "files") => { const f = new FormData(); for (const x of files) f.append(name, x); return f; };
-let cfg = null;
 export async function config(fresh = false) { if (!cfg || fresh) cfg = await api.get("/config"); return cfg; }
 export function title(text) { document.title = text ? `${text} | Avant` : "Avant AI Platform"; }
 export function menu(label, items, { ic, small } = {}) {
@@ -214,6 +215,13 @@ export function menu(label, items, { ic, small } = {}) {
   return d;
 }
 document.addEventListener("pointerdown", (e) => { for (const d of document.querySelectorAll("details.menu[open]")) if (!d.contains(e.target)) d.open = false; });
+/* The path of a report. A check that starts from someone else's report enters at "Check". */
+const PATH = [["ask", "Ask"], ["plan", "Plan"], ["build", "Build"], ["check", "Check"], ["seal", "Seal"], ["test", "Test"]];
+export function path(now, links = {}, from = "ask") {
+  const steps = PATH.slice(PATH.findIndex(([k]) => k === from)), at = steps.findIndex(([k]) => k === now);
+  return h("nav", { class: "path", "aria-label": "Where this report stands" }, h("ol", {}, steps.map(([k, label], i) => h("li", { class: i < at ? "past" : i === at ? "now" : "" },
+    links[k] && i !== at ? h("a", { href: links[k] }, label) : h("span", { "aria-current": i === at ? "step" : null }, label)))));
+}
 export const go = (hash) => { location.hash = hash; };
 export function needModel(cf) {
   if (settings.hasModel()) return null;

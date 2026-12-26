@@ -38,14 +38,12 @@ def parse_file(name: str, data: bytes) -> str:
     if ext not in ALLOWED:
         raise IngestError(f"{ext or 'This file type'} is not supported. Use PDF, DOCX, HTML, MD, TXT, CSV or JSON.")
     if ext == ".pdf":
-        from pypdf import PdfReader
+        from ..check.blocks import ReadError, read_pdf
 
         try:
-            reader = PdfReader(io.BytesIO(data))
-            pages = [p.extract_text() or "" for p in reader.pages[:300]]
-        except Exception as exc:  # pypdf raises many types on damaged files
-            raise IngestError("The PDF could not be read.") from exc
-        text = "\n\n".join(pages)
+            text = read_pdf(data, name, 300).text
+        except ReadError as exc:
+            raise IngestError(str(exc)) from exc
         if len(text.strip()) < 50:
             raise IngestError("The PDF has no text layer (scanned image). OCR is not available in the hosted demo.")
         return normalise(text)

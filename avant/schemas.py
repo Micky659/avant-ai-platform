@@ -155,6 +155,25 @@ class PlanDraft(BaseModel):
 # -------------------------------------------------------------------- agent outputs
 
 
+class Repair(BaseModel):
+    n: int
+    text: str = Field("", max_length=1500, description="The new sentence with its citation. Empty to drop the sentence.")
+
+
+class RepairSet(BaseModel):
+    repairs: list[Repair] = Field(max_length=30)
+
+
+class Fit(BaseModel):
+    n: int
+    fits: Literal["yes", "partly", "no"]
+    why: str = Field(max_length=300)
+
+
+class Screening(BaseModel):
+    items: list[Fit] = Field(max_length=40)
+
+
 class QuerySet(BaseModel):
     queries: list[str] = Field(min_length=1, max_length=6)
 

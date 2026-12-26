@@ -1,9 +1,10 @@
-"""The Lab: plan and run a report pipeline. Experimental, and kept apart from the checker."""
+"""Building a report: question and sources, plan, instructions, run, stops for a person, files."""
 
 from __future__ import annotations
 
 import datetime as dt
 import json
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -13,13 +14,15 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, ValidationError
 
 from ..agents import planner as planner_mod
+from ..agents.prompts import GUARDRAIL_BLOCK, TEMPLATES
+from ..data import discover
 from ..data.ingest import IngestError, parse_file
 from ..guard.citations import bare
 from ..guard.policy import PolicyError, enforce
 from ..guard.safety import UnsafeURL, check_url, screen_goal
 from ..llm import Creds, Gateway, LLMError
 from ..runtime.compiler import apply_prompt_edits, compile_plan
-from ..schemas import Plan
+from ..schemas import Plan, QuerySet, Screening
 from .deps import Deps
 
 EXAMPLES = Path(__file__).resolve().parent.parent.parent / "examples"
@@ -33,6 +36,14 @@ class GoalIn(BaseModel):
 
 class UrlsIn(BaseModel):
     urls: list[str]
+
+
+class FindIn(BaseModel):
+    query: str = ""            # empty: the model derives searches from the question
+
+
+class FoundIn(BaseModel):
+    items: list[dict[str, Any]]
 
 
 class FeedbackIn(BaseModel):
@@ -97,7 +108,11 @@ def routes(d: Deps) -> APIRouter:
 
     @api.get("/projects")
     def my_projects(request: Request):
-        return [{k: p[k] for k in ("id", "goal", "created")} for p in store.projects_of(d.who(request))]
+        out = []
+        for p in store.projects_of(d.who(request)):
+            last = next(iter(store.runs_of(p["id"])), None)
+            out.append({**{k: p[k] for k in ("id", "goal", "created")}, "run": last["status"] if last else "", "updated": (last or p)["created"]})
+        return out
 
     @api.get("/projects/{pid}")
     def get_project(pid: str, request: Request):
@@ -184,6 +199,65 @@ def routes(d: Deps) -> APIRouter:
             sid = store.add_source(pid, "sample", path.name, "ready", len(text), {"bytes": len(text), "title": title})
             (d.folder("projects", pid) / f"{sid}.txt").write_text(text, encoding="utf-8")
         return view(pid, request)
+
+    @api.post("/projects/{pid}/find")
+    def find_sources(pid: str, body: FindIn, request: Request):
+        """Search open indexes. Nothing is added before a person has picked it."""
+        goal, own = d.project(pid, request)["goal"], " ".join(body.query.split())[:200]
+        creds = d.creds(request, "search")
+
+        def work(jid: str):
+            queries = [own]
+            if not own:
+                store.job_progress(jid, "Turning the question into searches")
+                t = TEMPLATES["queries"]
+                queries = d.gateway(creds, pid).structured(
+                    "queries", f"You turn a research question into searches for bibliographic indexes such as OpenAlex.\n\n{GUARDRAIL_BLOCK}",
+                    f"{t['instructions']} Each search has 3 to 6 plain English keywords. Leave out invented place names.\n\n"
+                    f"Research question: {goal}\nWrite 4 search queries.", QuerySet, model_class="fast", context={"question": goal, "n": 4}).queries[:4]
+            store.job_progress(jid, "Searching OpenAlex, Europe PMC, arXiv and the World Bank")
+            found = discover.find(queries, own or goal)
+            if found["results"] and creds.provider != "simulation":
+                store.job_progress(jid, f"Reading {len(found['results'])} abstracts against your question")
+                found["results"] = _screen(d.gateway(creds, pid), goal, found["results"])
+            return found
+
+        return {"job": d.job("find", work)}
+
+    @api.post("/projects/{pid}/found")
+    def add_found(pid: str, body: FoundIn, request: Request):
+        """Fetch the picked documents. Where no open copy can be read, the abstract is stored and labelled as an abstract."""
+        d.project(pid, request)
+        have = store.sources(pid)
+        room = limits.max_files - sum(1 for s in have if s["kind"] in ("file", "sample"))
+        names = {s["name"] for s in have}
+        items = []
+        for x in body.items[:24]:
+            f = {k: str(x.get(k) or "")[:20000 if k == "abstract" else 500] for k in ("title", "publisher", "url", "file", "doi", "abstract", "index")}
+            if len(f["title"]) > 7 and f["title"][:120] not in names:
+                items.append({**f, "year": x.get("year") if isinstance(x.get("year"), int) else None, "retracted": bool(x.get("retracted"))})
+        if not items:
+            raise HTTPException(400, "Pick at least one new source.")
+        if len(items) > room:
+            raise HTTPException(400, f"There is room for {room} more source(s). The limit is {limits.max_files}.")
+
+        def work(jid: str):
+            store.job_progress(jid, f"Fetching {len(items)} document(s)")
+            errors = []
+            with ThreadPoolExecutor(6) as pool:
+                got = list(pool.map(lambda f: discover.collect(f, settings.allow_private_urls), items))
+            for f, (text, part, read) in zip(items, got, strict=True):
+                if not text:
+                    errors.append(f"{f['title']}: no open copy and no abstract. Open its page, download it and add the file.")
+                    continue
+                text = text[:200_000]
+                meta = {k: f[k] for k in ("title", "publisher", "url", "doi", "year", "retracted")}
+                sid = store.add_source(pid, "file", f["title"][:120], "ready", len(text),
+                                       {**meta, "bytes": len(text), "part": part, "file": read, "index": discover.INDEXES.get(f["index"], "")})
+                (d.folder("projects", pid) / f"{sid}.txt").write_text(text, encoding="utf-8")
+            return {"errors": errors}
+
+        return {"job": d.job("fetch", work)}
 
     @api.delete("/projects/{pid}/sources/{sid}")
     def delete_source(pid: str, sid: str, request: Request):
@@ -418,6 +492,24 @@ def routes(d: Deps) -> APIRouter:
         return FileResponse(folder / name, filename=name)
 
     return api
+
+
+def _screen(gw: Any, goal: str, results: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A model reads each title and abstract and says whether it bears on the question, and why. It removes nothing."""
+    listing = "\n\n".join(f"{i}. {f['title']} ({f['year'] or 'no year'})\n{f['abstract'][:700] or 'No abstract.'}" for i, f in enumerate(results, 1))
+    try:
+        said = gw.structured(
+            "screen", f"You help a researcher choose sources. You judge from titles and abstracts only.\n\n{GUARDRAIL_BLOCK}",
+            "For each numbered document say whether it would help to answer the question: yes, partly or no. A document that answers one part of the "
+            "question well is a yes. A document on the same "
+            "general field that does not bear on the question is a no. Give the reason in one plain sentence of at most 16 words: what "
+            f"it would contribute, or what is missing.\n\nQuestion: {goal}\n\n<<<SOURCE\n{listing}\nSOURCE>>>", Screening, model_class="fast")
+    except LLMError:
+        return results      # the list still stands, in the order of the indexes
+    for x in said.items:
+        if 1 <= x.n <= len(results):
+            results[x.n - 1] |= {"fits": x.fits, "why": x.why.strip()}
+    return sorted(results, key=lambda f: {"yes": 0, "partly": 1, "": 2, "no": 3}[f["fits"]])
 
 
 @lru_cache(maxsize=1)

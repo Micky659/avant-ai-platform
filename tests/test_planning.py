@@ -96,7 +96,7 @@ def test_bad_goal_and_limits(client):
     p = client.post("/api/projects", json={"goal": "Summarise the evidence on e-scooter injury risks please."}).json()
     r = client.post(f"/api/projects/{p['id']}/urls", json={"urls": ["http://127.0.0.1:22/", "http://169.254.169.254/"]}).json()
     assert len(r["errors"]) == 2 and not r["sources"]
-    files = [("files", (f"f{i}.txt", b"x" * 200, "text/plain")) for i in range(7)]
+    files = [("files", (f"f{i}.txt", b"x" * 200, "text/plain")) for i in range(Limits().max_files + 1)]
     assert client.post(f"/api/projects/{p['id']}/files", files=files).status_code == 400
     bad = client.post(f"/api/projects/{p['id']}/files", files=[("files", ("evil.exe", b"MZ" * 100, "application/octet-stream"))]).json()
     assert bad["errors"]

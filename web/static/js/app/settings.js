@@ -15,9 +15,9 @@ export async function openSettings() {
   const row = (id, title, text, off) => h("label", { class: "choice" }, h("input", { type: "radio", name: "mode", checked: v.mode === id, disabled: off, onchange: () => { v.mode = id; ownBox.hidden = id !== "own"; } }),
     h("span", {}, h("b", {}, title), h("span", { class: "help" }, text)));
   mount(choices,
-    row("simulation", "No model", "The sample, the decision tools and the seal work without one. In the Lab a stand-in copies sentences from your sources, and its output is labelled as simulated."),
+    row("simulation", "No model", "The sample, the decision tools and the seal work without one. When you build a report, a stand-in copies sentences from your sources. Its output is labelled as simulated."),
     row("demo", "Free trial", cf.demo.enabled
-      ? `${cf.demo.model || cf.demo.provider}, paid for by this server. Today you have ${cf.demo.checks_left} checks, ${cf.demo.plans_left} plans and ${cf.demo.runs_left} Lab runs left.`
+      ? `${cf.demo.model || cf.demo.provider}, paid for by this server. Today you have ${cf.demo.checks_left} checks, ${cf.demo.plans_left} plans and ${cf.demo.runs_left} report ${cf.demo.runs_left === 1 ? "run" : "runs"} left.`
       : "This server offers no trial.", !cf.demo.enabled),
     row("own", "My own key", "Your text goes to the provider you choose, under its terms."));
   const model = input({ value: v.model, spellcheck: "false", oninput: (e) => { v.model = e.target.value.trim(); } });
@@ -31,7 +31,7 @@ export async function openSettings() {
     h("div", {}, field("Model", model), modelHelp)),
   field("API key", input({ type: "password", value: v.apiKey, autocomplete: "off", spellcheck: "false", oninput: (e) => { v.apiKey = e.target.value.trim(); } }),
     "Kept in this browser tab and sent with your requests. The server never writes it down."), base,
-  h("details", {}, h("summary", {}, "Embeddings for the Lab"), h("div", { class: "stack" },
+  h("details", {}, h("summary", {}, "Embeddings for building"), h("div", { class: "stack" },
     field("Method", select([["none", "Local vectors, no key"], ["openai", "OpenAI text-embedding-3-small"], ["jina", "Jina v3, late chunking"]], v.embedProvider, (x) => { v.embedProvider = x; })),
     field("Key for embeddings", input({ type: "password", value: v.embedKey, autocomplete: "off", oninput: (e) => { v.embedKey = e.target.value.trim(); } })))));
   sync();

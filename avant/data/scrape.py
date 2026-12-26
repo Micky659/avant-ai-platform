@@ -3,6 +3,7 @@ responses are size-capped, and only same-site links one level deep are followed.
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from urllib.parse import urldefrag, urljoin, urlparse
 
@@ -13,6 +14,7 @@ from ..guard.safety import PinnedTransport, UnsafeURL, check_url
 from .ingest import html_to_text, parse_file
 
 UA = "AvantBot/1.0 (fetches single pages that a user names)"
+PATIENCE = 20
 
 
 @dataclass
@@ -23,9 +25,10 @@ class Page:
 
 
 def _get(url: str, allow_private: bool, max_bytes: int) -> httpx.Response:
+    ends = time.monotonic() + PATIENCE
     for _ in range(5):
         check_url(url, allow_private)
-        with httpx.Client(transport=PinnedTransport(allow_private), headers={"User-Agent": UA}, timeout=20,
+        with httpx.Client(transport=PinnedTransport(allow_private), headers={"User-Agent": UA}, timeout=12,
                           follow_redirects=False) as client, client.stream("GET", url) as r:
             if r.is_redirect:
                 url = urljoin(url, r.headers.get("location", ""))
@@ -37,6 +40,8 @@ def _get(url: str, allow_private: bool, max_bytes: int) -> httpx.Response:
                 body.extend(part)
                 if len(body) > max_bytes:
                     raise UnsafeURL(f"{url} is larger than the page limit.")
+                if time.monotonic() > ends:     # a server that drips a few bytes a second never trips the timeout above
+                    raise UnsafeURL(f"{url} took longer than {PATIENCE} seconds.")
             r._content = bytes(body)  # keep the capped body on the response
             return r
     raise UnsafeURL("Too many redirects.")

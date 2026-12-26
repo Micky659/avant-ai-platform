@@ -1,21 +1,21 @@
-// Shell and router. Addresses: #/checks, #/check/{id}/{tab}, #/decide/{kind}/{id}, #/drill, #/lab/... A share link adds ?k=.
+// Shell and router. Addresses: #/start, #/build/..., #/checks, #/check/{id}/{tab}, #/decide/{kind}/{id}, #/drill. Old #/lab addresses still work. A share link adds ?k=.
 import { ApiError, api, button, config, fail, go, h, linkBtn, loading, mount, setShareKey, title } from "./core.js";
 import { modelLabel, openSettings, signIn } from "./settings.js";
 
 const view = document.getElementById("view"), rail = document.getElementById("rail"), menu = document.getElementById("menuBtn");
 const NAV = [
-  ["Reports", [["#/checks", "Checks"], ["#/drill", "Practice file"]]],
+  ["", [["#/start", "Start"], ["#/build", "Build a report"], ["#/checks", "Check a report"]]],
   ["Decisions", [["#/decide/options", "Options"], ["#/decide/vote", "Votes"], ["#/decide/envelope", "Sealed envelopes"], ["#/decide/positions", "Published positions"], ["#/decide/challenge", "Challenge rounds"]]],
-  ["Lab", [["#/lab", "Research pipelines"]]],
+  ["Learn", [["#/build/run/recorded", "A finished pipeline"], ["#/drill", "Practice file"], ["/methods", "Methods"]]],
 ];
 let leave = null, ticket = 0;
 
 async function drawRail(guest = false) {
-  const here = location.hash.split("?")[0].replace("#/check/", "#/checks/").replace(/^#\/sample/, "#/checks");
+  const here = location.hash.split("?")[0].replace("#/lab", "#/build").replace("#/check/", "#/checks/").replace(/^#\/sample/, "#/checks");
   const cf = await config().catch(() => null);
-  mount(rail, h("a", { class: "brand", href: "/" }, h("img", { src: "/static/img/logo.svg", width: 30, height: 30, alt: "" }), h("span", {}, "Avant ", h("i", {}, "AI Platform"))),
-    guest ? h("p", { class: "guest" }, "You opened a personal link. It shows this one item.") : NAV.map(([title, items]) => h("div", { class: "group" }, h("h2", {}, title), h("ul", {}, items.map(([href, label]) =>
-      h("li", {}, h("a", { href, "aria-current": here === href || here.startsWith(`${href}/`) ? "page" : null }, label)))))),
+  mount(rail, h("a", { class: "brand", href: "/" }, h("img", { src: new URL("../../img/logo.svg", import.meta.url).href, width: 30, height: 30, alt: "" }), h("span", {}, "Avant ", h("i", {}, "AI Platform"))),
+    guest ? h("p", { class: "guest" }, "You opened a personal link. It shows this one item.") : NAV.map(([title, items]) => h("div", { class: "group" }, title ? h("h2", {}, title) : null, h("ul", {}, items.map(([href, label]) =>
+      h("li", {}, h("a", { href, "aria-current": here === href || (here.startsWith(`${href}/`) && here !== "#/build/run/recorded") ? "page" : null }, label)))))),
     h("div", { class: "foot" }, guest ? null : h("button", { type: "button", class: "model", onclick: () => openSettings().catch(fail) }, h("span", {}, "Settings"), h("b", {}, modelLabel(cf))),
       h("a", { href: "/reader" }, "Reader page"), h("a", { href: "/accuracy" }, "How often it is wrong"), h("a", { href: "/terms" }, "Terms and limits")));
 }
@@ -46,14 +46,15 @@ async function route() {
     const lost = e instanceof ApiError && e.status === 404;
     if (!lost) console.error(e);
     mount(view, h("div", { class: "page narrow" }, h("h1", {}, lost ? "Nothing here" : "This page did not load"), h("p", { class: "lead" }, e.message),
-      h("div", { class: "row" }, linkBtn("Go to your checks", "#/checks", "primary"), button("Try again", { onClick: () => { route(); } }))));
+      h("div", { class: "row" }, linkBtn("Go to the start", "#/start", "primary"), button("Try again", { onClick: () => { route(); } }))));
   }
   view.focus({ preventScroll: true });
   scrollTo(0, 0);
 }
 
 async function open([first, a, b], cf, query) {
-  if (!first) return go("#/checks");
+  if (!first) return go("#/start");
+  if (first === "start") return (await import("./start.js")).start(view, cf);
   if (first === "sample") {
     const c = await api.post("/checks/sample");
     history.replaceState(null, "", `#/check/${c.id}`);
@@ -66,7 +67,7 @@ async function open([first, a, b], cf, query) {
   }
   if (first === "decide") { const m = await import("./decide.js"); return b ? m.item(view, cf, a, b) : m.list(view, cf, a || "options"); }
   if (first === "drill") return (await import("./drill.js")).drill(view, cf);
-  if (first === "lab") return (await import("./lab.js")).lab(view, cf, a, b);
+  if (first === "build" || first === "lab") return (await import("./lab.js")).lab(view, cf, a, b, query);
   throw new ApiError(404, "This address does not lead anywhere.");
 }
 

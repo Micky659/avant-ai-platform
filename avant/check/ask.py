@@ -94,7 +94,11 @@ def flat(text: str) -> str:
 
 def contains(haystack: str, quote: str) -> bool:
     """Is the quotation in the text? Parts around an ellipsis are looked up one by one."""
-    hay = flat(haystack)
+    return within(flat(haystack), quote)
+
+
+def within(hay: str, quote: str) -> bool:
+    """The same for a text that went through flat() once. Worth it when many quotations are looked up in one long document."""
     parts = [flat(p) for p in re.split(r"\.\.\.|…|\[\.\.\.\]", quote)]
     parts = [p for p in parts if len(p) >= 8]
     return bool(parts) and all(p in hay for p in parts)

@@ -1,9 +1,10 @@
 // A run: what it does now, where it waits for a person, and what came out.
-import { api, area, button, confirmBox, copy, dialog, fail, field, h, input, linkBtn, loading, menu, mount, nice, note, num, plural, secs, shape, tick, title, toast, when, withKey } from "./core.js";
+import { api, area, button, confirmBox, copy, dialog, fail, field, go, h, input, linkBtn, loading, menu, mount, nice, note, num, path, plural, secs, shape, tick, title, toast, when, withKey } from "./core.js";
 import { graph, route, routeKey } from "./lab-map.js";
-import { beta, runState } from "./lab.js";
+import { runState } from "./lab.js";
 import { tie } from "../tie.js";
 
+const bare = (t) => t.replace(/\s*\[S\d+(?:\s*,\s*S\d+)*\]/g, "");
 const LIVE = ["queued", "running", "awaiting_approval"];
 /* How a sentence of the report did in the check. Word counting is never called support. */
 const SAID = {
@@ -24,6 +25,9 @@ export async function run(view, cf, id) {
   const load = async () => { out = await api.get(`${url}/outputs`).catch(() => ({})); };
   if (!["queued", "running"].includes(r.status)) await load();
 
+  /* The draft becomes a check: every document it cites is compared in full, and it can be corrected, sealed and tested. */
+  const hand = async () => { const c = await api.post(`/checks/from-run/${id}`); go(`#/check/${c.id}`); };
+
   /* ------------------------------------------------------------ text with its passages */
   const openPassage = (sid) => { const e = by()[sid]; dialog(e ? e.doc_title : sid, e ? h("div", { class: "paper source doc pad" }, h("p", {}, e.text)) : h("p", {}, "This passage is not in the approved pack."), e?.url ? [linkBtn("Open the page", e.url, "", { target: "_blank", rel: "noopener noreferrer" })] : []); };
   const cited = (text) => String(text || "").split(/(\[S\d+(?:\s*,\s*S\d+)*\])/g).map((part) => (/^\[S\d/.test(part) ? h("span", { class: "cites" }, part.match(/S\d+/g).map((sid) => h("button", { type: "button", "aria-label": `Passage ${sid.slice(1)}`, onclick: () => openPassage(sid) }, sid.slice(1)))) : part));
@@ -41,10 +45,15 @@ export async function run(view, cf, id) {
       h("div", { class: "row" }, button(kind === "verify" ? "Release the report" : "Approve and go on", { kind: "primary", onClick: () => send(true) }), button(kind === "verify" ? "Return it" : "Stop the run", { kind: "danger", onClick: () => send(false) })), owner ? h("div", {}, button("Let someone else decide", { kind: "quiet small", ic: "link", onClick: share })) : null);
     if (kind === "verify" && out?.report) return h("div", { class: "decide" }, h("div", {}, report(true)), form);
     if (kind !== "retrieve") return h("div", { style: { maxWidth: "560px" } }, form);
-    return h("div", { class: "decide" }, h("section", { class: "stack", "aria-label": "Passages" }, pack.map((e) => { const box = h("article", { class: `paper source src pick${drop.has(e.sid) ? " out" : ""}` }, tick(h("b", {}, `${e.sid.slice(1)}. ${e.doc_title}`), !drop.has(e.sid), (on) => { on ? drop.delete(e.sid) : drop.add(e.sid); box.classList.toggle("out", !on); tell(); }), h("p", { class: "doc" }, e.text), h("p", { class: "from" }, `Found for: ${e.questions.map((q) => r.questions[q]).filter(Boolean).join(" ")}`)); return box; })), form);
+    const card = (e) => { const box = h("article", { class: `paper source src pick${drop.has(e.sid) ? " out" : ""}` }, tick(h("b", {}, `Passage ${e.sid.slice(1)}`), !drop.has(e.sid), (on) => { on ? drop.delete(e.sid) : drop.add(e.sid); box.classList.toggle("out", !on); tell(); }), h("p", { class: "doc" }, e.text), h("p", { class: "from" }, `Found for: ${e.questions.map((q) => r.questions[q]).filter(Boolean).join(" ")}`)); return box; };
+    const bySource = Map.groupBy ? Map.groupBy(pack, (e) => e.doc_title) : pack.reduce((m, e) => m.set(e.doc_title, [...(m.get(e.doc_title) || []), e]), new Map());
+    return h("div", { class: "decide" }, h("section", { class: "stack", "aria-label": "Passages" }, [...bySource].map(([name, list]) => {
+      const box = h("div", { class: "stack s2" }, list.map(card)), all = button("Take out this source", { kind: "small", onClick: () => { const out = !list.every((e) => drop.has(e.sid)); for (const e of list) out ? drop.add(e.sid) : drop.delete(e.sid); mount(box, list.map(card)); all.textContent = out ? "Put it back" : "Take out this source"; tell(); } });
+      return h("details", { class: "group", open: true }, h("summary", {}, `${name} `, h("span", { class: "soft" }, plural(list.length, "passage"))), h("div", { class: "row tools" }, all, list[0].url ? h("a", { href: list[0].url, target: "_blank", rel: "noopener noreferrer" }, "Open the source") : null), box);
+    })), form);
   }
   async function share() {
-    const { key } = await api.post(`${url}/share`), link = `${location.origin}/app#/lab/run/${id}?k=${key}`;
+    const { key } = await api.post(`${url}/share`), link = `${location.origin}/app#/build/run/${id}?k=${key}`;
     const d = dialog("Link for a second person", h("div", { class: "stack" }, h("p", {}, "Better if the one who releases is not the one who ran it. Send this link yourself. Whoever has it can read this run and decide."), field("Link", input({ value: link, readonly: true, onfocus: (e) => e.target.select() }))), [button("Withdraw the link", { kind: "danger", onClick: async () => { await api.del(`${url}/share`); d.close(); toast("The link no longer works."); } }), button("Copy link", { kind: "primary", ic: "copy", onClick: async () => { await copy(link, "Link copied."); d.close(); } })]);
   }
 
@@ -57,9 +66,20 @@ export async function run(view, cf, id) {
       const [k, said] = SAID[s.status] || ["aside", "Advice or a linking sentence. It was not compared with the sources."];
       kind = k;
       const list = s.cites.map((sid) => ev[sid]).filter(Boolean), q = s.quote;
-      mount(side, h("div", { class: "mobile-only" }, button("Back to the sentence", { kind: "small", ic: "prev", onClick: () => el.scrollIntoView({ block: "center" }) })), h("p", { class: `st ${k}` }, shape(k), h("span", {}, said)), s.note ? h("p", {}, s.note) : null, s.removed ? h("p", { class: "soft" }, "This sentence was taken out of the report.") : null,
+      mount(side, h("div", { class: "mobile-only" }, button("Back to the sentence", { kind: "small", ic: "prev", onClick: () => el.scrollIntoView({ block: "center" }) })), h("p", { class: `st ${k}` }, shape(k), h("span", {}, said)), s.note ? h("p", {}, s.note) : null, s.removed ? h("p", { class: "soft" }, "This sentence was taken out of the report.") : null, origin(s, list),
         list.map((e) => { const i = q ? e.text.indexOf(q) : -1; return h("article", { class: "paper source src" }, h("p", { class: "from" }, `${e.sid.slice(1)}. ${e.doc_title}`), h("p", { class: "doc" }, i < 0 ? e.text : [e.text.slice(0, i), h("mark", {}, q), e.text.slice(i + q.length)])); }), list.length ? null : h("p", { class: "soft" }, "There is no passage to show."));
       requestAnimationFrame(() => line?.draw(animate));
+    };
+    /* From the sentence back to the question: who searched for what, which document, which request, what the check did. */
+    const origin = (s, list) => {
+      const asked = [...new Set(list.flatMap((e) => e.questions))].map((i) => r.questions[i]).filter(Boolean), found = r.state.steps[r.steps.find((x) => x.kind === "queries")?.id]?.summary?.queries || {};
+      const wrote = (r.calls || []).filter((x) => x.task === "report" && x.ok).at(-1), fixed = (c.repairs || []).find((x) => x.after === s.text), words = asked.flatMap((q) => found[q] || []);
+      if (!list.length && !wrote) return null;
+      return h("details", { class: "origin" }, h("summary", {}, "How this sentence came about"), h("ol", {},
+        asked.length ? h("li", {}, h("b", {}, "Question"), h("p", {}, asked.join(" "))) : null, words.length ? h("li", {}, h("b", {}, "Searched for"), h("p", {}, words.slice(0, 5).join("; "))) : null,
+        list.length ? h("li", {}, h("b", {}, "Found in"), h("p", {}, [...new Set(list.map((e) => e.doc_title))].join("; "))) : null,
+        wrote ? h("li", {}, h("b", {}, "Written"), h("p", {}, "In one request to the model. ", h("button", { type: "button", class: "linklike", onclick: () => readCall(wrote.id).catch(fail) }, "Read the request and the answer"))) : null,
+        fixed ? h("li", {}, h("b", {}, "Repaired after the check"), h("p", {}, h("del", {}, bare(fixed.before)))) : null, h("li", {}, h("b", {}, "Compared with the passage"), h("p", {}, (SAID[s.status] || ["", "Not a statement of fact"])[1]))));
     };
     const sentence = (s) => { const k = SAID[s.status]?.[0] || ""; const el = h("span", { class: `s ${k}${s.removed ? " gone" : ""}`, role: "button", tabindex: "0", "aria-pressed": "false", onclick: () => { pick(el, s); if (matchMedia("(max-width: 960px)").matches) side.scrollIntoView({ block: "start" }); }, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(el, s); } } }, s.text.replace(/\s*\[S\d+(?:\s*,\s*S\d+)*\]/g, "")); marks.push([el, s]); return [el, " "]; };
     const sheet = h("article", { class: "paper doc report-sheet" }, h("h1", {}, out.report.title), (out.report.notices || []).map((n) => h("p", { class: "soft notice" }, n)), h("h2", {}, "Summary"), h("p", {}, c.summary.map(sentence)), c.sections.map((s) => [h("h2", {}, s.heading), s.paragraphs.map((p) => h("p", {}, p.map(sentence)))]), out.report.limitations?.length ? [h("h2", {}, "Limits"), h("ul", {}, out.report.limitations.map((l) => h("li", {}, l)))] : null);
@@ -71,8 +91,9 @@ export async function run(view, cf, id) {
     const first = marks.find(([, s]) => ["source_says_otherwise", "invalid_ref"].includes(s.status)) || marks.find(([, s]) => s.status === "worth_a_look") || marks.find(([, s]) => s.cites.length);
     if (first) setTimeout(() => pick(first[0], first[1], false), 0);
     const bad = r.review?.mistakes || [];
-    return h("div", { class: "stack" }, bad.length ? h("section", { class: "paper pad stack s2 known" }, h("h2", {}, `Mistakes we found in this report: ${bad.length}`), h("p", { class: "soft" }, r.review.how, " ", r.review.before),
+    return h("div", { class: "stack" }, bad.length ? h("details", { class: "paper pad known" }, h("summary", {}, `Mistakes found in this report by reading it: ${bad.length}`), h("p", { class: "soft" }, r.review.how, " ", r.review.before),
       h("ul", {}, bad.map((m) => h("li", {}, h("p", { class: "doc" }, m.sentence), h("div", {}, h("p", {}, m.wrong), h("p", { class: "soft" }, OWN[m.status] || "Avant’s own check had marked it.")))))) : null,
+      c.repairs?.length ? h("details", { class: "paper pad" }, h("summary", {}, `Repaired before you saw it: ${plural(c.repairs.length, "sentence")}`), h("ul", { class: "plainlist repairs" }, c.repairs.map((x) => h("li", {}, h("p", { class: "doc" }, h("del", {}, bare(x.before)), x.after ? [" ", h("ins", {}, bare(x.after))] : null), h("p", { class: "soft" }, `${x.why || "It named no source."} ${x.after ? "The new wording was checked again." : "No passage supported it, so it was dropped."}`))))) : null,
       h("ul", { class: "tally" }, tally, n.removed ? h("li", { class: "soft" }, `${plural(n.removed, "sentence")} taken out`) : null), h("p", { class: "help" }, "Select a sentence to see its passage. Software wrote this draft. Check it like any other report."), box);
   }
 
@@ -136,13 +157,13 @@ export async function run(view, cf, id) {
   function draw(keep) {
     if (dead) return;
     const y = scrollY, waits = r.status === "awaiting_approval" && r.steps.find((s) => s.id === r.state.awaiting), done = r.status === "done";
-    const tabs = [...(waits ? [["gate", "Your decision"]] : []), ...(out?.report && !waits ? [["report", "Report"]] : []), ...(out?.evidence?.length && !(waits && waits.kind === "retrieve") ? [["evidence", "Passages"]] : []), ...(out?.kg ? [["graph", "Graph"]] : []), ...(out?.council?.objections ? [["critics", "Simulated critics"]] : []), ...(out?.scenarios ? [["scenarios", "Scenarios"]] : []), ...(done && !recorded && out?.files?.length ? [["files", "Files"]] : []), ["work", "How it ran"]];
+    const tabs = [...(waits ? [["gate", "Your decision"]] : []), ...(out?.report && !waits ? [["report", "Report"]] : []), ...(out?.evidence?.length && !(waits && waits.kind === "retrieve") ? [["evidence", "Passages"]] : []), ...(out?.kg ? [["graph", "Graph"]] : []), ...(out?.council?.objections ? [["critics", "Simulated critics"]] : []), ...(out?.scenarios ? [["scenarios", "Scenarios"]] : []), ...(done && !recorded && out?.files?.length ? [["files", "Files"]] : []), ["work", LIVE.includes(r.status) && !waits ? "Progress" : "How it ran"]];
     if (!tabs.some(([t]) => t === tab)) tab = tabs[0][0];
     line?.stop(); line = null;
     title(r.title);
     const body = { gate: () => decide(waits), report, evidence, graph: network, critics, scenarios, files, work }[tab]();
-    mount(view, h("div", { class: "page wide" }, h("div", { class: "head" }, h("div", {}, h("h1", {}, r.title), h("p", { class: "soft", style: { marginTop: "6px" }, role: "status" }, h("b", {}, recorded ? "Finished" : runState(r.status)), `. ${r.state.simulated ? "No model was used: the sentences are copied from the sources to show how a pipeline works." : `Written with ${String(r.state.model || "").split("·").map((x) => x.trim()).filter((x) => !/(your|demo) key/.test(x)).at(-1) || "a model"}.`} `, beta())),
-      h("div", { class: "row" }, owner && LIVE.includes(r.status) ? button("Stop", { kind: "danger", ic: "stop", onClick: async () => { if (await confirmBox("Stop this run?", "What is finished stays in the record.", "Stop the run", "danger")) { await api.post(`${url}/cancel`); await poll(true); } } }) : null, owner && r.status === "interrupted" ? button("Continue", { kind: "primary", ic: "play", onClick: async () => { await api.post(`${url}/resume`); start(); } }) : null, done && !recorded ? linkBtn("Download all", withKey(`/api${url}/files/avant_outputs.zip`), "primary", { download: "avant_outputs.zip" }) : null, owner ? menu("More", [{ label: "Change the plan", href: `#/lab/plan/${r.plan_id}` }, { label: "Question and sources", href: `#/lab/project/${r.project_id}` }, { label: "Link for a second person", onClick: share }]) : null)),
+    mount(view, h("div", { class: "page wide" }, path("build", owner ? { ask: `#/build/project/${r.project_id}`, plan: `#/build/plan/${r.plan_id}` } : {}), h("div", { class: "head" }, h("div", {}, h("h1", {}, r.title), h("p", { class: "soft", style: { marginTop: "6px" }, role: "status" }, h("b", {}, recorded ? "Finished" : runState(r.status)), `. ${r.state.simulated ? "No model was used: the sentences are copied from the sources to show how a pipeline works." : `Written with ${String(r.state.model || "").split("·").map((x) => x.trim()).filter((x) => !/(your|demo) key/.test(x)).at(-1) || "a model"}.`}`)),
+      h("div", { class: "row" }, owner && LIVE.includes(r.status) ? button("Stop", { kind: "danger", ic: "stop", onClick: async () => { if (await confirmBox("Stop this run?", "What is finished stays in the record.", "Stop the run", "danger")) { await api.post(`${url}/cancel`); await poll(true); } } }) : null, owner && r.status === "interrupted" ? button("Continue", { kind: "primary", ic: "play", onClick: async () => { await api.post(`${url}/resume`); start(); } }) : null, out?.report && done && !guest ? button(recorded ? "Check this report yourself" : "Check it and seal it", { kind: "primary", onClick: hand }) : null, done && !recorded ? linkBtn("Download all", withKey(`/api${url}/files/avant_outputs.zip`), "", { download: "avant_outputs.zip" }) : null, owner ? menu("More", [{ label: "Change the plan", href: `#/build/plan/${r.plan_id}` }, { label: "Question and sources", href: `#/build/project/${r.project_id}` }, { label: "Link for a second person", onClick: share }]) : null)),
     r.state.error ? note("bad", `${r.state.error.step ? `${r.steps.find((s) => s.id === r.state.error.step)?.title || r.state.error.step}: ` : ""}${r.state.error.message}`) : null, recorded ? note("plain", r.about) : null, guest ? note("plain", "You were asked to decide on this run. You see its passages and the draft.") : null, r.status === "rejected" ? note("plain", "A person returned this run. The report stays closed.") : null,
     h("div", { class: "tabs inpage", role: "group", "aria-label": "Parts of this run" }, tabs.map(([t, l]) => h("button", { type: "button", "aria-current": t === tab ? "page" : null, onclick: () => { tab = t; picked = null; draw(); } }, l))), body));
     if (keep) scrollTo(0, y); else if (keep === false) scrollTo(0, 0);

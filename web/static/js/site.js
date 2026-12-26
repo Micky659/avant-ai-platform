@@ -8,6 +8,10 @@ menu?.addEventListener("click", () => {
 });
 nav?.addEventListener("click", () => { nav.classList.remove("open"); menu?.setAttribute("aria-expanded", "false"); });
 
+/* The question travels to the app in this tab's storage, never in an address. */
+const ask = document.getElementById("ask");
+ask?.addEventListener("submit", (e) => { e.preventDefault(); sessionStorage.setItem("avant.goal", ask.querySelector("textarea").value); location.href = "/app#/build/new"; });
+
 const bench = document.getElementById("bench");
 if (bench) {
   const report = document.getElementById("reportSheet"), sources = document.getElementById("sourceSheet");

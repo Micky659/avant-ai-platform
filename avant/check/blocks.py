@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import io
 import re
+import threading
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -326,7 +327,15 @@ def _pdf_paragraphs(text: str) -> list[str]:
     return [p for p in (squash(x) for x in out) if p]
 
 
+PDFIUM = threading.RLock()     # the library is not safe to use from two threads at once
+
+
 def read_pdf(data: bytes, name: str = "", max_pages: int = 400) -> Document:
+    with PDFIUM:
+        return _read_pdf(data, name, max_pages)
+
+
+def _read_pdf(data: bytes, name: str, max_pages: int) -> Document:
     import pypdfium2 as pdfium
 
     try:

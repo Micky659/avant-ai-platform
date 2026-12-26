@@ -93,11 +93,19 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "instructions": "Imagine what would happen if these two themes collided. Label it clearly as speculative "
                         "and cite the evidence for each theme.",
     },
+    "repair": {
+        "role": "Lead writer",
+        "system": "You repair single sentences of a research report. You work only from the passages given.",
+        "instructions": "Each sentence below was objected to. Compare it with its passages. If a passage supports a corrected "
+                        "version, write that version with its citation, claiming no more than the passage says. If none does, "
+                        "return an empty text and the sentence is dropped. If the objection is wrong and the sentence says "
+                        "exactly what its passage says, return it unchanged. Never add a new claim.",
+    },
     "report": {
         "role": "Lead writer",
         "system": "You write short research reports from given passages for {audience}.",
         "instructions": "Answer each research question in its own section. Lead with the answer, then the "
                         "evidence, then caveats. Report disagreement in the evidence. Every factual sentence ends "
-                        "with its citation.",
+                        "with its citation. Headings are short and say what the section is about: no numbers, no dashes.",
     },
 }

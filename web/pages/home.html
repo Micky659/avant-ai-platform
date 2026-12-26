@@ -1,25 +1,77 @@
 <section class="hero on-petrol">
   <div class="wrap">
-    <div class="pitch">
-      <h1>Check a report against its sources, sentence by sentence.</h1>
-      <div>
-        <p>Drop in a finished Word file and the documents it cites. Avant shows you the sentences your sources contradict and gives you your file back with comments and corrections. The person who receives the report can draw sentences at random and test them.</p>
-        <p class="acts"><a class="btn mark big" href="/app#/sample">Open the sample check</a><a class="btn on-field big" href="/app#/checks/new">Check your own report</a></p>
-      </div>
+    <h1>Research reports you can defend, sentence by sentence.</h1>
+    <p class="promise">Avant builds reports from sources you approve and checks reports that others wrote. Each statement stands beside the passage it rests on. A person signs it off, and your reader can test it.</p>
+  </div>
+  <div class="wrap doors">
+    <form class="paper door" id="ask">
+      <h2><label for="goal">Build a report</label></h2>
+      <textarea class="textarea" id="goal" rows="3" minlength="12" maxlength="4000" required placeholder="What do you want to find out? For example: Do lower speed limits in cities reduce serious injuries, and what do they cost?"></textarea>
+      <p>Avant looks for research on your question, or you bring your own documents. You approve the sources, the plan and the result.</p>
+      <p class="acts"><button class="btn primary big" type="submit">Find sources and plan</button><a href="/app#/build/run/recorded">See a finished one</a></p>
+    </form>
+    <div class="paper source door">
+      <h2>Check a report</h2>
+      <p>Bring a finished report and the documents it cites, whoever or whatever wrote it. You see which sentences the sources contradict, and get your Word file back with comments and corrections.</p>
+      <p class="acts"><a class="btn primary big" href="/app#/checks/new">Choose your report</a><a href="/app#/sample">Try it with the sample</a></p>
     </div>
   </div>
-  <div class="wrap bench" id="bench">
+</section>
+
+<section class="wrap show" id="show">
+  <h2>A sentence, and the passage that decides it</h2>
+  <div class="bench" id="bench">
     <div class="paper report" id="reportSheet">
-      <header><h2>What should Lindenfeld do about shared e-scooters?</h2><p>The report. Select an underlined sentence.</p></header>
+      <header><h3>What should Lindenfeld do about shared e-scooters?</h3><p>Select an underlined sentence.</p></header>
       <div class="doc">{{sheet}}</div>
     </div>
     <div class="sources" id="sourceSheet" aria-live="polite">{{panels}}</div>
   </div>
+  <p class="caption"><span>An invented options paper with seven planted mistakes, checked on {{date}} with {{model}}. It holds {{facts}} factual sentences. The sources contradict {{otherwise}} of them, {{look}} more are worth a look, and the comparison raised nothing on {{clear}}. No person has confirmed those, and red flags are still in <a href="/accuracy">beta</a>.</span></p>
 </section>
-<p class="wrap caption">An invented options paper with seven planted mistakes, checked on {{date}} with {{model}}. It holds {{facts}} factual sentences. The sources contradict {{otherwise}} of them, {{look}} more are worth a look, and the comparison raised nothing on {{clear}}. No person has confirmed those, and red flags are still in <a href="/accuracy">beta</a>.</p>
 
-<section class="wrap how" id="how">
-  <h2>From draft to tested report</h2>
+<section class="wrap way" id="way">
+  <h2>One way through, two places to start</h2>
+  <ol class="route">
+    <li class="enter"><b>Ask</b><p>Your question, and sources from open research indexes, links or your own files.</p><span>Start here to build</span></li>
+    <li><b>Plan</b><p>A model proposes the steps with a reason for each. You change what you like.</p></li>
+    <li><b>Build</b><p>You approve the passages first. The report may use nothing else.</p></li>
+    <li class="enter blue"><b>Check</b><p>Each sentence beside its source. You decide every doubtful case.</p><span>Start here with a report you have</span></li>
+    <li><b>Seal</b><p>A person puts a name to it. After that no character can change unnoticed.</p></li>
+    <li><b>Test</b><p>The reader draws sentences at random and compares them. Later, Avant looks whether the sources still say the same.</p></li>
+  </ol>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="say">
+      <h2>Follow a finished sentence back to its question</h2>
+      <p>In a report built with Avant you can open any sentence and see how it came about: who asked, what was searched, which passage was found and approved, what the model was told, and what the check made of it.</p>
+      <p>This one is from a real run on {{t_date}}: {{t_calls}} model calls, {{t_minutes}} minutes, {{t_passages}} approved passages about an invented city.</p>
+      <p>An AI assistant then read that report against its sources and found {{t_mistakes}} mistakes. They are listed with it.</p>
+      <p class="acts"><a class="btn mark big" href="/app#/build/run/recorded">Open the run and its mistakes</a></p>
+    </div>
+    <ol class="trace">
+      <li class="paper"><h3>The sentence</h3><p class="doc">{{t_text}}</p></li>
+      <li class="paper source"><h3>The passage it rests on</h3><p class="from">{{t_title}}</p><p class="doc">{{t_quote}}</p></li>
+      <li class="plain"><h3>What was searched</h3><ul>{{t_words}}</ul></li>
+      <li class="plain"><h3>The question behind it</h3><p>{{t_question}}</p></li>
+    </ol>
+  </div>
+  <div class="wrap engine">
+    <div>
+      <h3>What runs underneath</h3>
+      <p>Up to sixteen steps, most with a method you can change. The filled ones always run. The dashed ones are yours to add: a graph of the subject, simulated critics, scenarios. At the yellow ones the work stops until you have read it.</p>
+      <p>After the check, sentences that failed are written again and checked again. You see both wordings.</p>
+      <p><a href="/methods">{{n_methods}} published methods, explained in plain words</a></p>
+    </div>
+    <ol class="flow">{{steps}}</ol>
+  </div>
+</section>
+
+<section class="wrap how" id="check">
+  <h2>Check it, seal it, let the reader test it</h2>
+  <p class="lead">The same for a report from Avant, from another tool or from a colleague.</p>
   <ol class="stages">
     <li>
       <div class="say">
@@ -65,6 +117,21 @@
         <figcaption>One drawn sentence on the reader page</figcaption>
       </figure>
     </li>
+    <li>
+      <div class="say">
+        <h3>Avant looks again later</h3>
+        <p>Pages change, and papers get retracted. Avant opens each linked source again and looks for the passages your report rests on. It asks OpenAlex whether a cited paper was withdrawn.</p>
+        <p>You see which of your sentences are affected. You press the button. Nothing runs behind your back.</p>
+      </div>
+      <figure class="paper slip aged">
+        <ul>
+          <li><b>City parking statistics</b><p class="st clear">{{icon_clear}}<span>Unchanged</span></p></li>
+          <li><b>Guidance on night-time speed</b><p class="st otherwise">{{icon_otherwise}}<span>A passage you use is no longer in it. 2 sentences rest on it.</span></p></li>
+          <li><b>Head injuries and helmets</b><p class="st otherwise">{{icon_otherwise}}<span>This paper has been retracted. 1 sentence rests on it.</span></p></li>
+        </ul>
+        <figcaption>An example, not real sources</figcaption>
+      </figure>
+    </li>
   </ol>
 </section>
 
@@ -80,6 +147,19 @@
   </div>
 </section>
 
+<section class="wrap ask" id="ask-any">
+  <h2>Six questions to ask of any AI report</h2>
+  <p class="lead">A footnote is not proof. In a <a href="https://arxiv.org/abs/2605.06635">study from May 2026</a> more than 94 percent of the links from the strongest models worked, but only 39 to 77 percent of the cited statements were right by their source. Here is what Avant answers.</p>
+  <dl>
+    <div><dt>Which passage backs this sentence?</dt><dd>Select it and the passage opens beside it, with the deciding words marked.</dd></div>
+    <div><dt>Was it compared with that passage, or only linked to it?</dt><dd>Compared, after the writing and in a separate request. Code confirms that each quotation is really there.</dd></div>
+    <div><dt>What was left unchecked?</dt><dd>Listed before the release and in the record that travels with the report.</dd></div>
+    <div><dt>Who answers for it?</dt><dd>A person with a name who says what they read. Software cannot release a report.</dd></div>
+    <div><dt>How often is the check itself wrong?</dt><dd>It missed {{missed_n}} of {{planted}} planted errors. You can <a href="/accuracy">read every one</a>.</dd></div>
+    <div><dt>What if a source changes next month?</dt><dd>Look again with one button. You see which sentences are affected.</dd></div>
+  </dl>
+</section>
+
 <section class="wrap together" id="together">
   <h2>When the report has to become a decision</h2>
   <p class="lead">Five tools for the people around the table. A model may help you prepare. It never votes, and no figure mixes people with software.</p>
@@ -91,18 +171,6 @@
     <div><dt><a href="/app#/decide/challenge">Challenge round</a></dt><dd>Invite people to challenge single sentences of a sealed report. Each challenge gets a named answer before the round can close.</dd></div>
     <div><dt><a href="/app#/drill">Practice file</a></dt><dd>Twelve sentences, some of them wrong. Find out how good you are at this yourself.</dd></div>
   </dl>
-</section>
-
-<section class="lab" id="lab">
-  <div class="wrap">
-    <div class="say">
-      <h2>The Lab: plan a research pipeline, then run it</h2>
-      <p>This part is an experiment. Describe a goal and add documents or links. A planning model proposes the steps, the method for each one and the tools it may use, with its reasons. A second pass looks for gaps. You edit all of it before the main run starts.</p>
-      <p>While it runs you see each step, each model call with its prompt and answer, and what it cost. Two review steps are on by default: one for the evidence and one for the finished report. The output is a draft from your documents, in Word, PDF and Markdown.</p>
-      <p><a class="btn" href="/app#/lab/run/recorded">Read a recorded run and its mistakes</a> <a class="btn on-field" href="/app#/lab">Open the Lab</a></p>
-    </div>
-    <ol class="flow">{{steps}}</ol>
-  </div>
 </section>
 
 <section class="wrap last">

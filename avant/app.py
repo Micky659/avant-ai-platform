@@ -6,12 +6,15 @@ written to the database, the trace or the logs.
 
 from __future__ import annotations
 
+import hashlib
+import re
 import shutil
 import threading
 import time
 from collections import defaultdict, deque
 from collections.abc import Callable
 from datetime import date
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
@@ -36,6 +39,21 @@ READER_CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe
               "object-src blob:; frame-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 
+@lru_cache(maxsize=1)
+def assets_version() -> str:
+    """One fingerprint over every script and style sheet. It is part of their address, so a browser can never combine a new page
+    with a file it kept from an older version."""
+    h = hashlib.sha256()
+    for f in sorted((WEB / "static").rglob("*")):
+        if f.is_file():
+            h.update(f.relative_to(WEB).as_posix().encode() + f.read_bytes())
+    return h.hexdigest()[:12]
+
+
+def stamped(html: str) -> str:
+    return re.sub(r'(href|src)="/static/', rf'\1="/static/v-{assets_version()}/', html)
+
+
 def create_app(settings: Settings = SETTINGS) -> FastAPI:
     d = Deps(settings)
     store, runs, limits = d.store, d.runs, d.limits
@@ -55,7 +73,12 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
 
     @app.middleware("http")
     async def guard_mw(request: Request, call_next):
-        path, ip = request.url.path, client_ip(request)
+        # /static/v-<fingerprint>/js/main.js is /static/js/main.js. Imports inside the scripts are relative and keep the fingerprint.
+        stamp = re.match(r"/static/v-([0-9a-f]{12})/", request.url.path)
+        if stamp:
+            request.scope["path"] = "/static/" + request.url.path[stamp.end():]
+            request.scope["raw_path"] = request.scope["path"].encode()
+        path, ip = request.scope["path"], client_ip(request)
         api = path.startswith("/api/")
         if api:
             window, now = hits[ip], time.time()
@@ -95,7 +118,8 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
         if api:
             response.headers["Cache-Control"] = "no-store"
         elif path.startswith("/static/"):
-            response.headers["Cache-Control"] = "public, max-age=86400" if "/fonts/" in path or "/vendor/" in path else "no-cache"
+            current = stamp and stamp[1] == assets_version()
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable" if current else "no-cache"
         return response
 
     # ------------------------------------------------------------------ meta
@@ -134,15 +158,15 @@ def create_app(settings: Settings = SETTINGS) -> FastAPI:
         def view(request: Request) -> HTMLResponse:
             # The picture shown with a shared link needs a full address.
             text = page().replace('content="/static/', f'content="{escape(str(request.base_url), quote=True)}static/', 1)
-            return HTMLResponse(text, headers={"Cache-Control": "no-cache"})
+            return HTMLResponse(stamped(text), headers={"Cache-Control": "no-cache"})
         return view
 
-    for path, page in (("/", pages.home), ("/accuracy", pages.accuracy), ("/record", pages.record), ("/terms", pages.terms)):
+    for path, page in (("/", pages.home), ("/accuracy", pages.accuracy), ("/methods", pages.methods), ("/record", pages.record), ("/terms", pages.terms)):
         app.add_api_route(path, show(page), response_class=HTMLResponse, include_in_schema=False)
 
     @app.get("/app", response_class=HTMLResponse, include_in_schema=False)
     def application():
-        return HTMLResponse((WEB / "app.html").read_text(encoding="utf-8"), headers={"Cache-Control": "no-cache"})
+        return HTMLResponse(stamped((WEB / "app.html").read_text(encoding="utf-8")), headers={"Cache-Control": "no-cache"})
 
     @app.get("/reader", include_in_schema=False)
     def reader():

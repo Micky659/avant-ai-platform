@@ -3,7 +3,7 @@
 ## What it is
 A tool for people who write or receive research reports. The author compares every sentence of a finished report with its sources, decides
 what to do about each conflict, and releases the report under a name. The recipient opens one offline page, draws sentences at random and
-tests each beside its passage. An experimental lab, kept apart, plans and runs research pipelines that draft reports.
+tests each beside its passage. The same person can start one step earlier and build the report here: a question, sources found and approved, a plan, a draft in which each statement points to its passage. Building and checking are two doors into one path.
 
 ## Who uses it
 - **Author:** a policy adviser or analyst with a Word file due this week. Desktop, daylight, Word open beside the browser. Tired of the text.
@@ -11,7 +11,7 @@ tests each beside its passage. An experimental lab, kept apart, plans and runs r
 - **Visitor:** a recruiter or engineer with two minutes, often on a phone. Has to see at once what it does and that it is real.
 
 ## Modes
-Landing page: Persuade. Checks, release, lab, decision tools: Operate. "How often it is wrong", terms, record format: Read.
+Landing page: Persuade. Building, checks, release, decision tools: Operate. "How often it is wrong", terms, record format: Read.
 
 ## Truths the interface has to keep
 - Never "verified". "No problem found" always carries "by software only".

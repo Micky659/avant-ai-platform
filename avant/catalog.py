@@ -32,9 +32,9 @@ TOOLS: dict[str, dict[str, str]] = {
         "risk": "medium",
     },
     "search_corpus": {
-        "label": "Corpus search",
-        "description": "Hybrid search over your indexed sources. Returns passages with source ids "
-        "that an agent must cite.",
+        "label": "Search in the passages",
+        "description": "Searches your sources and returns numbered passages that have "
+        "to be cited.",
         "risk": "low",
     },
     "read_source": {
@@ -51,25 +51,21 @@ TOOLS: dict[str, dict[str, str]] = {
 
 MODULES = {
     "evidence": {
-        "label": "Evidence retrieval",
-        "description": "Ingest, clean, chunk, index and retrieve passages for each research question. "
-        "Always on: every other module cites what it finds.",
+        "label": "Report with citations",
+        "description": "Finds passages for each question and writes the report from them. Always on.",
         "locked": True,
     },
     "knowledge_graph": {
-        "label": "Knowledge graph",
-        "description": "Builds an entity graph from the corpus, finds communities (themes), central "
-        "concepts and bridges between themes.",
+        "label": "Graph of the subject",
+        "description": "Shows which terms and themes belong together, which ones connect them, and where your sources leave a gap.",
     },
     "council": {
-        "label": "Stakeholder council",
-        "description": "Simulated stakeholders assess options from their own perspective with their "
-        "own evidence; a chair synthesises agreement and dissent.",
+        "label": "Simulated critics",
+        "description": "Invented roles read the evidence and say where they would push back. For your preparation, never in the report.",
     },
     "scenarios": {
         "label": "Scenarios",
-        "description": "Turns themes into drivers, picks the two most important and uncertain as axes "
-        "and writes four contrasting futures plus a wildcard.",
+        "description": "Four pictures of the future along the two most uncertain and important drivers, and one that fits no box.",
     },
 }
 
@@ -84,6 +80,7 @@ PROTOCOLS: dict[str, dict[str, Any]] = {
     },
     "structured_debate": {
         "label": "Debate (frozen)",
+        "ref": "debate",
         "description": "As above, then each role reads what the others argued and may revise. Not developed further.",
         "stages": ["Separate positions", "Rebuttal", "List of objections"],
         "when": "Only for comparison with earlier runs.",
@@ -91,6 +88,7 @@ PROTOCOLS: dict[str, dict[str, Any]] = {
     },
     "delphi": {
         "label": "Delphi rounds (frozen)",
+        "ref": "delphi",
         "description": "As above, but the roles see the others' arguments without names. Not developed further.",
         "stages": ["Separate positions", "Revision rounds", "List of objections"],
         "when": "Only for comparison with earlier runs.",
@@ -115,10 +113,10 @@ ROLE_LIBRARY = [
 
 STEP_KINDS: dict[str, dict[str, Any]] = {
     "ingest": {
-        "title": "Ingest sources",
+        "title": "Read the sources",
         "category": "data",
         "function": "steps.ingest",
-        "description": "Reads uploaded files and fetches the supplied URLs into a normalised document set.",
+        "description": "Reads your files, the documents you picked and the pages behind your links.",
         "tools": ["file_reader", "web_fetch"],
         "params": [
             {"name": "max_pages_per_url", "type": "int", "default": 3, "min": 1, "max": 4,
@@ -126,21 +124,20 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         ],
     },
     "clean": {
-        "title": "Clean and shield",
+        "title": "Clean and screen",
         "category": "guard",
         "function": "steps.clean",
-        "description": "Repairs text, strips repeated boilerplate, removes near-duplicates and quarantines passages that look like "
-        "prompt injections, so retrieved text is always treated as data.",
+        "description": "Removes repeated headers and duplicate passages, and sets aside text that reads like an order to a model.",
         "params": [
             {"name": "dedup_threshold", "type": "float", "default": 0.9, "min": 0.7, "max": 0.99,
              "label": "Near-duplicate threshold", "help": "Cosine similarity above which a document is a duplicate."},
         ],
     },
     "chunk": {
-        "title": "Chunk documents",
+        "title": "Cut into passages",
         "category": "data",
         "function": "steps.chunk",
-        "description": "Splits documents into retrievable passages.",
+        "description": "Cuts each document into passages that can be found, quoted and shown to you.",
         "methods": {
             "fixed": {"label": "Fixed window", "description": "Equal word windows with overlap. Predictable, "
                       "but cuts through sentences."},
@@ -148,28 +145,28 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
                          "limit. Good default for news and reports."},
             "semantic": {"label": "Semantic", "description": "Starts a new chunk where the topic shifts "
                          "(similarity drop between sentences). Best for long, mixed documents."},
-            "late": {"label": "Late chunking", "description": "Embeds chunks with their document context. "
+            "late": {"label": "Late chunking", "ref": "late", "description": "Embeds chunks with their document context. "
                      "Uses Jina's true late chunking with a Jina key, otherwise a local contextual-pooling "
                      "approximation. Best when passages rely on surrounding context (pronouns, abbreviations)."},
         },
         "default_method": "sentence",
         "params": [
-            {"name": "size", "type": "int", "default": 120, "min": 60, "max": 400, "label": "Chunk size (words)"},
+            {"name": "size", "type": "int", "default": 120, "min": 60, "max": 400, "label": "Words per passage"},
             {"name": "overlap", "type": "int", "default": 30, "min": 0, "max": 100, "label": "Overlap (words)",
              "help": "Used by the fixed window only."},
         ],
     },
     "index": {
-        "title": "Build the index",
+        "title": "Prepare the search",
         "category": "retrieval",
         "function": "steps.index",
-        "description": "Builds a BM25 keyword index and a vector index over all chunks.",
+        "description": "Makes the passages searchable twice: by the words they use and by what they are about.",
         "methods": {
-            "local": {"label": "Local vectors (LSA)", "description": "Hashed TF-IDF projected with "
+            "local": {"label": "Local vectors (LSA)", "ref": "lsa", "description": "Hashed TF-IDF projected with "
                       "randomised SVD. No external calls, no cost; semantic quality is moderate."},
             "openai": {"label": "OpenAI embeddings", "description": "text-embedding-3-small through your "
                        "OpenAI key. Strong multilingual semantics."},
-            "jina": {"label": "Jina v3 (late chunking)", "description": "jina-embeddings-v3 with late "
+            "jina": {"label": "Jina v3 (late chunking)", "ref": "late", "description": "jina-embeddings-v3 with late "
                      "chunking through your Jina key. Context-aware chunk vectors."},
         },
         "default_method": "local",
@@ -179,45 +176,44 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         ],
     },
     "queries": {
-        "title": "Plan search queries",
+        "title": "Plan the searches",
         "category": "agent",
         "function": "steps.queries",
         "agent": "Query strategist",
-        "description": "An agent turns each research question into precise search queries, including "
-        "synonyms and opposing viewpoints, so retrieval is not one-sided.",
+        "description": "A model turns each question into several searches, with synonyms and the opposite view, so that the "
+        "result is not one-sided.",
         "params": [
-            {"name": "per_question", "type": "int", "default": 3, "min": 1, "max": 5, "label": "Queries per question"},
+            {"name": "per_question", "type": "int", "default": 3, "min": 1, "max": 5, "label": "Searches per question"},
         ],
     },
     "retrieve": {
-        "title": "Retrieve evidence",
+        "title": "Find the passages",
         "category": "retrieval",
         "function": "steps.retrieve",
-        "description": "Runs the queries and assembles a numbered evidence pack [S1], [S2], ... that every "
-        "later agent must cite.",
+        "description": "Runs the searches and numbers the best passages. You read them and take out what does not belong. The "
+        "report may use nothing else.",
         "tools": ["search_corpus"],
         "methods": {
-            "hybrid": {"label": "Hybrid (BM25 + vectors, RRF)", "description": "Fuses keyword and vector "
-                       "rankings with Reciprocal Rank Fusion. Robust default."},
-            "dense": {"label": "Vectors only", "description": "Semantic matches; misses exact names and numbers."},
-            "bm25": {"label": "Keywords only (BM25)", "description": "Exact terms; misses paraphrases."},
+            "hybrid": {"label": "Words and meaning together", "ref": "rrf", "description": "Joins a keyword "
+                       "ranking (BM25) and a vector ranking by reciprocal rank. A good default."},
+            "dense": {"label": "Meaning only", "description": "Vector search. Misses exact names and numbers."},
+            "bm25": {"label": "Words only", "ref": "bm25", "description": "Keyword search, BM25. Misses the same idea in other words."},
         },
         "default_method": "hybrid",
         "params": [
-            {"name": "top_k", "type": "int", "default": 6, "min": 2, "max": 12, "label": "Passages per query"},
+            {"name": "top_k", "type": "int", "default": 6, "min": 2, "max": 12, "label": "Passages per search"},
             {"name": "max_per_doc", "type": "int", "default": 3, "min": 1, "max": 8,
-             "label": "Max passages per document", "help": "Keeps one source from dominating."},
-            {"name": "max_evidence", "type": "int", "default": 40, "min": 10, "max": 80, "label": "Evidence pack size"},
+             "label": "At most from one document", "help": "Keeps one source from dominating."},
+            {"name": "max_evidence", "type": "int", "default": 40, "min": 10, "max": 80, "label": "Passages in all"},
         ],
     },
     "kg_build": {
-        "title": "Build knowledge graph",
+        "title": "Draw a graph of the subject",
         "category": "analysis",
         "function": "steps.kg_build",
-        "description": "Extracts entities and their relations into a weighted graph whose every edge "
-        "keeps the passages it came from.",
+        "description": "Links terms that belong together. Each link keeps the passages it came from.",
         "methods": {
-            "cooccurrence": {"label": "Co-occurrence (statistical)", "description": "Entities linked when "
+            "cooccurrence": {"label": "Co-occurrence (statistical)", "ref": "backbone", "description": "Entities linked when "
                              "they appear in the same passage, weighted by PMI and pruned to a significance "
                              "backbone. Deterministic and cheap."},
             "llm_relations": {"label": "LLM relation extraction", "description": "An agent extracts typed "
@@ -227,8 +223,8 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         },
         "default_method": "cooccurrence",
         "params": [
-            {"name": "max_terms", "type": "int", "default": 80, "min": 30, "max": 200, "label": "Max entities"},
-            {"name": "min_cooccurrence", "type": "int", "default": 2, "min": 1, "max": 10, "label": "Min co-occurrence"},
+            {"name": "max_terms", "type": "int", "default": 80, "min": 30, "max": 200, "label": "Terms in the graph"},
+            {"name": "min_cooccurrence", "type": "int", "default": 2, "min": 1, "max": 10, "label": "Passages two terms must share"},
             {"name": "backbone_alpha", "type": "float", "default": 0.3, "min": 0.01, "max": 1.0,
              "label": "Backbone significance", "help": "Disparity filter; lower keeps fewer edges."},
             {"name": "relation_passages", "type": "int", "default": 6, "min": 2, "max": 12,
@@ -236,34 +232,32 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         ],
     },
     "kg_analyze": {
-        "title": "Analyse graph structure",
+        "title": "Find its themes",
         "category": "analysis",
         "function": "steps.kg_analyze",
-        "description": "Finds communities (Louvain), central concepts (PageRank) and bridge concepts "
-        "between themes (betweenness). Pure code, no LLM.",
+        "description": "Finds groups of terms, the central ones and those that connect two groups. Code only, no model.",
         "params": [
             {"name": "resolution", "type": "float", "default": 1.0, "min": 0.3, "max": 2.5,
              "label": "Community resolution", "help": "Higher gives more, smaller themes."},
         ],
     },
     "themes": {
-        "title": "Interpret themes",
+        "title": "Name the themes",
         "category": "agent",
         "function": "steps.themes",
         "agent": "Theme analyst",
-        "description": "An agent names and explains each community using only the passages behind it.",
+        "description": "A model names and explains each group, using only the passages behind it.",
         "tools": ["kg_neighbors", "search_corpus"],
         "params": [
             {"name": "max_themes", "type": "int", "default": 5, "min": 2, "max": 8, "label": "Themes to interpret"},
         ],
     },
     "council_positions": {
-        "title": "Council: positions",
+        "title": "Simulated critics read",
         "category": "council",
         "function": "council.positions",
         "agent": "Council roles",
-        "description": "Each stakeholder agent gathers its own evidence with its permitted tools, then "
-        "assesses every option.",
+        "description": "Each simulated role looks things up with the tools you allow and then judges every option.",
         "tools": ["search_corpus", "read_source", "kg_neighbors"],
         "params": [
             {"name": "tool_turns", "type": "int", "default": 2, "min": 0, "max": 3,
@@ -271,20 +265,19 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         ],
     },
     "council_rounds": {
-        "title": "Council: deliberation rounds",
+        "title": "Simulated critics answer",
         "category": "council",
         "function": "council.rounds",
         "agent": "Council roles",
-        "description": "Rebuttal (debate) or anonymous revision (Delphi) rounds. Stance changes are logged.",
+        "description": "The roles react to each other, by name or without names. Every change of mind is logged.",
         "params": [],
     },
     "council_synthesis": {
-        "title": "Council: synthesis",
+        "title": "Collect the objections",
         "category": "council",
         "function": "council.synthesis",
         "agent": "Chair",
-        "description": "Verdicts and agreement are computed in code from the positions; the chair "
-        "writes the narrative and must list dissent explicitly.",
+        "description": "Merges what the critics said into at most eight objections. They stay outside the report.",
         "params": [],
     },
     "scenarios": {
@@ -303,33 +296,35 @@ STEP_KINDS: dict[str, dict[str, Any]] = {
         "category": "agent",
         "function": "steps.report",
         "agent": "Lead writer",
-        "description": "Writes the deliverable from the evidence pack and earlier results. Every factual "
-        "sentence must cite [S#].",
+        "description": "A model writes the report from the approved passages. Each factual sentence has to name its passage.",
         "params": [
             {"name": "style", "type": "enum", "default": "brief", "options": ["brief", "detailed"], "label": "Style"},
             {"name": "max_words", "type": "int", "default": 900, "min": 300, "max": 2000, "label": "Length (words)"},
         ],
     },
     "verify": {
-        "title": "Check the report",
+        "title": "Check and repair the report",
         "category": "guard",
         "function": "guard.verify",
-        "description": "Compares every sentence with the approved passages. Sentences that a passage contradicts, or that cite "
-        "a passage outside the pack, are taken out.",
+        "agent": "Lead writer",
+        "description": "Compares every sentence with the approved passages. Doubtful sentences go back to the writer with the "
+        "objection, and the changed report is checked again. What a passage still contradicts is taken out.",
         "methods": {
-            "checker": {"label": "Claim checker", "description": "A model reads the report beside the passages; code confirms "
+            "checker": {"label": "Claim checker", "ref": "cove", "description": "A model reads the report beside the passages; code confirms "
                         "each quotation and compares numbers and names. One call for every 60 sentences."},
             "words": {"label": "Word counting", "description": "Counts shared words. Free, and it says nothing about meaning."},
         },
         "default_method": "checker",
-        "params": [],
+        "params": [
+            {"name": "repair_rounds", "type": "int", "default": 1, "min": 0, "max": 2, "label": "Repair rounds",
+             "help": "How often doubtful sentences go back to the writer. 0 only checks."},
+        ],
     },
     "render": {
-        "title": "Render outputs",
+        "title": "Make the files",
         "category": "output",
         "function": "steps.render",
-        "description": "Produces the report (Word, PDF, HTML, Markdown), the evidence table, graph and council data, "
-        "and a zip with the plan and the full trace.",
+        "description": "Writes the report as Word, PDF, web page and text, and packs the passages, the plan and every model call.",
         "params": [],
     },
 }
@@ -357,7 +352,7 @@ def estimate_calls(kind: str, plan_like: dict[str, Any]) -> int:
     if kind == "report":
         return 1
     if kind == "verify":
-        return 1 if plan_like.get("_methods", {}).get(kind) == "checker" else 0
+        return 1 + 2 * int(params.get("repair_rounds", 1)) if plan_like.get("_methods", {}).get(kind) == "checker" else 0
     return 0
 
 

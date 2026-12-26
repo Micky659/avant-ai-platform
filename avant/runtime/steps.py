@@ -21,7 +21,7 @@ from ..data.vectors import JinaEmbedder, LocalEmbedder, OpenAIEmbedder, contextu
 from ..guard import citations
 from ..guard.safety import UnsafeURL, looks_like_injection
 from ..record.seal import sha256_hex
-from ..schemas import DriverSet, QuerySet, RelationSet, ReportDraft, ScenarioSet, Theme
+from ..schemas import DriverSet, QuerySet, RelationSet, RepairSet, ReportDraft, ScenarioSet, Theme
 from .context import RunContext
 
 
@@ -39,7 +39,7 @@ def ingest(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
             path = project_dir / f"{src['id']}.txt"
             if path.exists():
                 ctx.docs.append({"id": f"d{len(ctx.docs) + 1}", "title": src["meta"].get("title") or src["name"],
-                                 "text": path.read_text(encoding="utf-8"), "url": "", "source_name": src["name"]})
+                                 "text": path.read_text(encoding="utf-8"), "url": src["meta"].get("url", ""), "source_name": src["name"]})
         elif src["kind"] == "url":
             if "web_fetch" not in step["tools"]:
                 skipped += 1
@@ -131,14 +131,25 @@ def clean(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
             "boilerplate_sentences_removed": removed_boiler}
 
 
+def _is_prose(text: str) -> bool:
+    """At least half of the words are made of letters. A table that explains its figures passes, a bare axis does not."""
+    if text.count("....") > 2:      # a table of contents
+        return False
+    words = text.split()
+    return sum(bool(re.search(r"[^\W\d_]{2,}", w)) for w in words) >= 0.5 * len(words)
+
+
 def chunk(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     p = step["params"]
     ctx.chunks = chunk_documents(ctx.docs, step["method"], int(p["size"]), int(p["overlap"]),
                                  ctx.settings.limits.max_chunks)
     if not ctx.chunks:
         raise RuntimeError("Chunking produced no passages.")
+    prose = [c for c in ctx.chunks if _is_prose(c["text"])]     # axis labels and number columns from a PDF are no evidence
+    dropped = len(ctx.chunks) - len(prose) if prose else 0
+    ctx.chunks = prose or ctx.chunks
     lengths = [len(c["text"].split()) for c in ctx.chunks]
-    return {"method": step["method"], "chunks": len(ctx.chunks), "mean_words": round(float(np.mean(lengths)), 1),
+    return {"without_sentences": dropped, "method": step["method"], "chunks": len(ctx.chunks), "mean_words": round(float(np.mean(lengths)), 1),
             "example": shorten(ctx.chunks[0]["text"], 220)}
 
 
@@ -375,11 +386,62 @@ def report(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     return {"title": draft.title, "sections": [s.heading for s in draft.sections], "words": words}
 
 
+REPAIR = ("source_says_otherwise", "worth_a_look", "uncited", "invalid_ref")
+
+
+def _repair(ctx: RunContext, step: dict[str, Any], checked: dict[str, Any]) -> list[dict[str, Any]]:
+    """The writer gets its doubtful sentences back, each with the objection and the approved passages, and may reword or drop
+    them. The changed draft is then checked again from the start, so a repair earns nothing by being a repair."""
+    parts = [checked["summary"]] + [p for s in checked["sections"] for p in s["paragraphs"]]
+    bad = [s for part in parts for s in part if s["status"] in REPAIR][:24]
+    if not bad:
+        return []
+    pack = {e["sid"]: e for e in ctx.active_evidence()}
+    rows, shown = [], {}
+    for n, s in enumerate(bad, 1):
+        near = [c for c in s["cites"] if c in pack] or [e["sid"] for e in ctx.search_pack(s["text"], top_k=3)]
+        shown.update({c: pack[c] for c in near})
+        rows.append(f"SENTENCE {n}: {s['text']}\nOBJECTION: {s['note'] or citations.STATUS_TEXT[s['status']]}\nPASSAGES: {', '.join(near) or 'none'}")
+    system, instructions = ctx.prompt(step, "repair")
+    user = (f"{instructions}\n\n" + "\n\n".join(rows) + "\n\nEVIDENCE:\n"
+            + ctx.render_evidence(sorted(shown.values(), key=lambda e: int(e["sid"][1:]))))
+    answer = ctx.gw.structured("repair", system, user, RepairSet, model_class="deep", max_tokens=6000,
+                               context={"sentences": [s["text"] for s in bad]})
+    done, d = [], ctx.report_draft
+    for r in answer.repairs:
+        if not 1 <= r.n <= len(bad):
+            continue
+        old, new = bad[r.n - 1], " ".join(r.text.split())
+        if new == old["text"]:
+            continue
+        places = [(d, "executive_summary")] + [(p, "text") for sec in d["sections"] for p in sec["paragraphs"]]
+        for holder, key in places:
+            if old["text"] in holder[key]:
+                holder[key] = re.sub(r"  +", " ", holder[key].replace(old["text"], new, 1)).strip()
+                done.append({"before": old["text"], "after": new, "status": old["status"], "why": old["note"]})
+                break
+    for sec in d["sections"]:
+        sec["paragraphs"] = [p for p in sec["paragraphs"] if p["text"]]
+    return done
+
+
 def verify(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     g = ctx.guardrails
     gw = ctx.gw if step["method"] == "checker" and not ctx.creds.simulated else None
     pack = ctx.active_evidence()  # an excluded passage counts as unknown, so sentences that cite it are removed
     checked = citations.verify(ctx.report_draft, pack, g["citation_policy"], float(g["min_shared"]), gw)
+    repairs: list[dict[str, Any]] = []
+    for _ in range(int(step["params"].get("repair_rounds", 0)) if gw and "repair" in step["prompts"] else 0):
+        done = _repair(ctx, step, checked)
+        if not done:
+            break
+        repairs += done
+        ctx.log(step["id"], f"{len(done)} doubtful sentences went back to the writer. Checking the whole report again.")
+        checked = citations.verify(ctx.report_draft, pack, g["citation_policy"], float(g["min_shared"]), gw)
+    now = {s["text"]: s["status"] for part in [checked["summary"]] + [p for s in checked["sections"] for p in s["paragraphs"]] for s in part}
+    for r in repairs:
+        r["result"] = now.get(r["after"], "") if r["after"] else "dropped"
+    checked["repairs"] = repairs
     for part in [checked["summary"]] + [p for s in checked["sections"] for p in s["paragraphs"]]:
         for s in part:
             if s["removed"]:
@@ -387,7 +449,7 @@ def verify(ctx: RunContext, step: dict[str, Any]) -> dict[str, Any]:
     ctx.checked = checked
     put_report(ctx)
     c = checked["counts"]
-    return {"result": citations.summary_line(checked), "removed": c["removed"], "uncited": c["uncited"],
+    return {"result": citations.summary_line(checked), "removed": c["removed"], "uncited": c["uncited"], "repaired": len(repairs),
             "gate_hint": "Read the full report below. Approve it to release the files, or return it. Your name goes on it."}
 
 
